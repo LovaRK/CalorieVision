@@ -1,23 +1,25 @@
+import Testing
 import Foundation
-import XCTest
 import CVDomain
 import CVNutrition
 
-final class GoldenTests: XCTestCase {
+struct GoldenTests {
 
     private struct GoldenFixture: Decodable {
         let note: String
         let cases: [GoldenCase]
     }
 
-    private struct GoldenCase: Decodable {
+    struct GoldenCase: Sendable, Decodable, CustomTestStringConvertible {
         let name: String
         let food: FoodRecord
         let amount: NutritionAmount
         let expected: Expected?
         let expectedError: String?
 
-        struct Expected: Decodable {
+        var testDescription: String { name }
+
+        struct Expected: Sendable, Decodable {
             let kilocalories: String
             let proteinGrams: String
             let carbohydratesGrams: String
@@ -27,52 +29,35 @@ final class GoldenTests: XCTestCase {
         }
     }
 
-    private var fixture: GoldenFixture!
+    private static let cases: [GoldenCase] = {
+        let url = Bundle.module.url(forResource: "golden_cases", withExtension: "json", subdirectory: "Fixtures")!
+        let data = try! Data(contentsOf: url)
+        return try! JSONDecoder().decode(GoldenFixture.self, from: data).cases
+    }()
 
-    override func setUpWithError() throws {
-        let data = try Data(contentsOf: Self.fixtureURL())
-        fixture = try JSONDecoder().decode(GoldenFixture.self, from: data)
-    }
-
-    func testGoldenCases() throws {
+    @Test(arguments: cases)
+    func check(_ c: GoldenCase) throws {
         let calculator = NutritionCalculator()
 
-        for goldenCase in fixture.cases {
-            do {
-                let result = try calculator.calculate(food: goldenCase.food, amount: goldenCase.amount)
-                let expected = try XCTUnwrap(goldenCase.expected, "case '\(goldenCase.name)' expected a result")
+        if let expected = c.expected {
+            let result = try calculator.calculate(food: c.food, amount: c.amount)
 
-                XCTAssertEqual(result.kilocalories, Decimal(string: expected.kilocalories), goldenCase.name)
-                XCTAssertEqual(result.proteinGrams, Decimal(string: expected.proteinGrams), goldenCase.name)
-                XCTAssertEqual(result.carbohydratesGrams, Decimal(string: expected.carbohydratesGrams), goldenCase.name)
-                XCTAssertEqual(result.fatGrams, Decimal(string: expected.fatGrams), goldenCase.name)
-                XCTAssertEqual(result.fiberGrams, Decimal(string: expected.fiberGrams), goldenCase.name)
-                XCTAssertEqual(result.gramsUsed, Decimal(string: expected.gramsUsed), goldenCase.name)
-                XCTAssertEqual(result.calculationVersion, NutritionCalculator.calculationVersion, goldenCase.name)
-                XCTAssertEqual(
-                    result.provenance,
-                    "\(goldenCase.food.sourceProvenance)@\(goldenCase.food.databaseVersion)",
-                    goldenCase.name
-                )
+            #expect(result.kilocalories == Decimal(string: expected.kilocalories))
+            #expect(result.proteinGrams == Decimal(string: expected.proteinGrams))
+            #expect(result.carbohydratesGrams == Decimal(string: expected.carbohydratesGrams))
+            #expect(result.fatGrams == Decimal(string: expected.fatGrams))
+            #expect(result.fiberGrams == Decimal(string: expected.fiberGrams))
+            #expect(result.gramsUsed == Decimal(string: expected.gramsUsed))
+            #expect(result.sourceProvenance == c.food.sourceProvenance)
+            #expect(result.databaseVersion == c.food.databaseVersion)
+            #expect(result.calculationVersion == NutritionCalculator.calculationVersion)
+        } else if let expectedError = c.expectedError {
+            do {
+                _ = try calculator.calculate(food: c.food, amount: c.amount)
+                #expect(Bool(false), "Expected error \(expectedError), but no error was thrown")
             } catch {
-                if let expectedError = goldenCase.expectedError {
-                    XCTAssertEqual(
-                        (error as? NutritionCalculatorError)?.errorCode,
-                        expectedError,
-                        "case '\(goldenCase.name)' threw the wrong error"
-                    )
-                } else {
-                    XCTFail("case '\(goldenCase.name)' threw unexpectedly: \(error)")
-                }
+                #expect((error as? NutritionCalculatorError)?.errorCode == expectedError)
             }
         }
-    }
-
-    private static func fixtureURL() -> URL {
-        let thisFile = URL(fileURLWithPath: #filePath)
-        return thisFile
-            .deletingLastPathComponent()
-            .appendingPathComponent("Fixtures", isDirectory: true)
-            .appendingPathComponent("golden_cases.json")
     }
 }

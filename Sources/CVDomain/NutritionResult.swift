@@ -9,7 +9,8 @@ public struct NutritionResult: Sendable, Codable, Equatable {
     public let fiberGrams: Decimal
     public let gramsUsed: Decimal
     public let calculationVersion: String
-    public let provenance: String
+    public let sourceProvenance: String
+    public let databaseVersion: String
 
     public init(
         kilocalories: Decimal,
@@ -19,7 +20,8 @@ public struct NutritionResult: Sendable, Codable, Equatable {
         fiberGrams: Decimal,
         gramsUsed: Decimal,
         calculationVersion: String,
-        provenance: String
+        sourceProvenance: String,
+        databaseVersion: String
     ) {
         self.kilocalories = kilocalories
         self.proteinGrams = proteinGrams
@@ -28,6 +30,7 @@ public struct NutritionResult: Sendable, Codable, Equatable {
         self.fiberGrams = fiberGrams
         self.gramsUsed = gramsUsed
         self.calculationVersion = calculationVersion
-        self.provenance = provenance
+        self.sourceProvenance = sourceProvenance
+        self.databaseVersion = databaseVersion
     }
 }

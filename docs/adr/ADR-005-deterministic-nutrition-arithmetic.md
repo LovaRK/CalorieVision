@@ -7,7 +7,7 @@
 
 Implement nutrition calculation in a pure, dependency-light Swift package
 (`CVNutrition`) using `Decimal` arithmetic exclusively (never `Double`/`Float`).
-Every result is versioned and carries provenance. Outputs are rounded half-up:
+Every result is versioned and carries `sourceProvenance`, `databaseVersion`, and `calculationVersion` as separate fields. Outputs are rounded half-up:
 kilocalories to whole numbers, macronutrients (protein/carbohydrates/fat/fiber)
 and `gramsUsed` to 0.1 g.
 

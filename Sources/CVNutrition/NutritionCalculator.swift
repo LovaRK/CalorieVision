@@ -25,7 +25,8 @@ public struct NutritionCalculator: NutritionCalculating {
             fiberGrams: Self.round(food.fiberPer100g * factor, scale: 1),
             gramsUsed: Self.round(grams, scale: 1),
             calculationVersion: Self.calculationVersion,
-            provenance: "\(food.sourceProvenance)@\(food.databaseVersion)"
+            sourceProvenance: food.sourceProvenance,
+            databaseVersion: food.databaseVersion
         )
     }
 
