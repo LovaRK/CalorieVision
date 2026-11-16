@@ -122,6 +122,11 @@ public final class MealStore {
         DailyNutritionSummary(meals: meals.filter { calendar.isDate($0.createdAt, inSameDayAs: now()) })
     }
 
+    /// The last seven local calendar days ending today, oldest first (ADR-015).
+    public func weeklyTrend(calendar: Calendar = .current) -> WeeklyTrend {
+        WeeklyTrend(meals: meals, endingOn: now(), calendar: calendar)
+    }
+
     public func saveDailyGoal(_ goal: DailyGoal) throws {
         try goal.validate()
         do {

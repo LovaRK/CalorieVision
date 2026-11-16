@@ -17,6 +17,7 @@ struct TodayView: View {
                     total("Fat", summary.fatGrams, store.dailyGoal.fatGrams)
                     LabeledContent("Fiber", value: MealFormatting.grams(summary.fiberGrams))
                 }
+                WeeklyTrendSection(trend: store.weeklyTrend(), calorieGoal: store.dailyGoal.kilocalories)
                 Section {
                     Text("Totals update as you log, edit, or delete meals.")
                         .font(.footnote).foregroundStyle(.secondary)

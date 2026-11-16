@@ -1,6 +1,6 @@
 # CalorieVision — Project Status (single source of truth)
 
-- **Updated:** 2026-11-16 · **Commit:** `3dd2d4b` · **Updated by:** Codex
+- **Updated:** 2026-11-16 · **Branch:** `agent/claude/weekly-trends` · **Updated by:** Claude Code
 - Every agent: read this + `AGENTS.md` before starting. Update the tables when you finish a task (with evidence in `docs/AGENT_LOG.md`).
 - The reconstructed, shared product requirements are in `docs/PRD.md`. The capability table below remains the delivery-status source of truth.
 
@@ -8,10 +8,10 @@
 
 | Scope | Done | Left |
 |---|---|---|
-| First release: iPhone + iPad (offline) | **~66%** | ~34% |
-| Full PRD (all platforms, sync, Watch, LiDAR R&D) | **~46%** | ~54% |
+| First release: iPhone + iPad (offline) | **~67%** | ~33% |
+| Full PRD (all platforms, sync, Watch, LiDAR R&D) | **~48%** | ~52% |
 
-How the % is calculated: weighted capabilities × completion (table 2). First release: 56 weighted points completed of 85 in-scope points ≈ 66%. Full PRD: 46.5 weighted points of 100 ≈ 46%. Estimates, not measurements.
+How the % is calculated: weighted capabilities × completion (table 2). First release: 57 weighted points completed of 85 in-scope points ≈ 67%. Full PRD: 47.5 weighted points of 100 ≈ 48%. Estimates, not measurements.
 
 ## 2. Capabilities
 
@@ -27,25 +27,26 @@ How the % is calculated: weighted capabilities × completion (table 2). First re
 | 8 | Apple ecosystem: HealthKit, widgets, App Intents, Watch | 8 | Not started | 0% |
 | 9 | Sync, accounts, backend | 10 | Not started — needs backend decision | 0% |
 | 10 | macOS / visionOS / Android / Web | 8 | Core package already builds for macOS; no other targets | 5% |
-| — | Cross-cutting: Today totals + goals, onboarding, settings, privacy/export, Hindi/Telugu, accessibility, App Store readiness, CI | 10 | Today totals/goals and meal edit/delete done; remaining scope not started | 35% |
+| — | Cross-cutting: Today totals + goals, onboarding, settings, privacy/export, Hindi/Telugu, accessibility, App Store readiness, CI | 10 | Today totals/goals, meal edit/delete and 7-day calorie trend done; remaining scope not started | 45% |
 
 ## 3. Requirements covered (verified)
 
 - Offline-first: everything works with no network (food DB bundled, all AI on device)
 - Deterministic calories: `Decimal`, half-up rounding, golden tests (ADR-005)
 - Food data: 12,863 foods (USDA FNDDS, Foundation, SR Legacy — CC0), FTS search, 68 curated Indian foods (ADR-009)
-- Logging by grams or servings; history saved in SQLite (GRDB 7.12.0, append-only migrations v1–v3)
+- Logging by grams or servings; history saved in SQLite (GRDB 7.12.0, append-only migrations v1–v4)
 - Relog uses current food data; provenance + DB version stored per meal
 - Packet label OCR → user food; barcode link stored as GTIN-14 (ADR-010)
 - Photo → suggestions (Apple on-device classifier), user confirms; honest failure states (ADR-011)
 - Correction memory with decay + guardrails; favorites; recent foods; meal templates (ADR-012)
 - Katori/½ cup/tbsp from USDA cup weights; ½-piece counts; live preview; last-used amount (ADR-013)
 - Today's local totals, optional calorie/macro goals, and edit/delete meals (ADR-014)
+- Last-7-days calorie chart: local days, unlogged ≠ 0, average over logged days, goal line, tap a bar for a day (ADR-015)
 - iPhone + iPad layouts (iOS 18+)
 
 ## 4. Requirements NOT covered yet
 
-- Weekly trends
+- Macro trends, 30-day/monthly ranges, streaks
 - Barcode verified on a real device; packaged-food database (Open Food Facts = ODbL licence decision pending)
 - Food-specific recognition model + frozen Indian-food benchmark; multi-food plates; live camera viewfinder
 - Photo-based portions (count pieces, bowl size, depth/LiDAR)
@@ -123,7 +124,6 @@ How the % is calculated: weighted capabilities × completion (table 2). First re
 
 1. Device testing session (barcode, recognition, camera)
 2. HealthKit + widget
-3. Weekly trends
-4. Export golden vectors JSON → decide Android/Web approach
-5. Food-specific model + Indian-food benchmark
-6. Sync/backend decision
+3. Export golden vectors JSON → decide Android/Web approach
+4. Food-specific model + Indian-food benchmark
+5. Sync/backend decision

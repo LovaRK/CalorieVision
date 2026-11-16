@@ -119,3 +119,18 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Branch: agent/codex/review-fixes
 - Evidence: lines > 120 chars 0, semicolon-packed code lines 0 in both files; `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 90 / 0 failures, Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS build → 0 Swift warnings; Simulator: History → Edit opens Edit Meal (Roti, 2 × small, 161 kcal) as before.
 - Next: fast-forward `main` to this branch (owner approved "tidy and merge").
+
+### 2026-11-16 17:00 · CLAIM · Claude Code
+- Task: First-release requirement (PRD §6) — weekly trend view
+- Branch: agent/claude/weekly-trends
+- Files: Sources/CVDomain/DailyTracking.swift, Sources/CVLogFeature/MealStore.swift, App/TodayView.swift, Tests/CVLogFeatureTests/WeeklyTrendTests.swift, docs/adr/ADR-015-weekly-trend.md, docs/PROJECT_STATUS.md, docs/AGENT_LOG.md
+
+### 2026-11-16 16:43 · DONE · Claude Code
+- Task: First-release requirement (PRD §6) — weekly trend view (ADR-015)
+- Branch: agent/claude/weekly-trends
+- Files (differs from CLAIM): new `Sources/CVDomain/WeeklyTrend.swift` (not DailyTracking.swift) and new `App/WeeklyTrendSection.swift`; plus MealStore.swift, TodayView.swift, WeeklyTrendTests.swift, ADR-015, PROJECT_STATUS.md, AGENT_LOG.md
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 96 / 0 failures (90 + 6 new WeeklyTrendTests: 7 days oldest first, Asia/Kolkata midnight boundary, out-of-window ignored, average over logged days 150.5 → 151, New York DST week, store follows edit/delete), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS clean build (iPhone 17 Simulator) → 0 Swift warnings.
+- Simulator: Today → "Last 7 days": bars Sun 726 / Mon 456 (match SQL day sums), Tue–Sat "Not logged", gray dashed goal line at 1,800; caption "Average 591 kcal on 2 logged days. Dashed line: goal 1,800 kcal."; tap Sun bar → "Yesterday: 726 kcal · 3 meals" and Mon dimmed; tap again → back to average.
+- Found and fixed during check: `.chartXSelection` only holds the selection while the finger is down on iOS, so a tap showed nothing → replaced with a tap gesture via `chartOverlay` (tap again or an empty day clears it).
+- Status: first release ≈ 67% (was 66%), full PRD ≈ 48% (was 46%); cross-cutting 35% → 45%.
+- Not verified: VoiceOver walkthrough of the chart; Dynamic Type at largest sizes; iPad layout; real iPhone.
