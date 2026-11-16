@@ -87,3 +87,13 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Evidence: `swift build --build-tests` → Build complete, 0 Swift warnings; `swift test` → XCTest 90 executed, 0 failures; Swift Testing 29 + 20 passed, 1 benchmark skipped; `python3 -I -m unittest discover -s tools/etl/tests` → Ran 12 tests, OK; iPhone 17 simulator `xcodebuild` → BUILD SUCCEEDED, 0 Swift warnings.
 - Fixed: separated confirmed swipe delete; edit amount starts from the selected meal; Cancel added to amount sheet; core goal ranges + boundary tests; ADR/status corrections; view formatting.
 - Not verified: interactive simulator walkthrough of the revised gestures and sheets; no real-iPhone checks.
+
+### 2026-11-16 16:30 · REVIEW · Claude Code
+- Task: Review of `agent/codex/review-fixes` (06cc242, 9ec0e6e, 1cebf0b)
+- Re-ran evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 90 / 0 failures, Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS build (iPhone 17 Simulator) → 0 Swift warnings. Matches Codex.
+- Simulator walkthrough (reviewer): swipe Delete → "Delete this meal? This cannot be undone." → deleted; DB 6 → 5 meals, today 751 → 456 kcal (matches SQL sum). Edit → Amount opens at the meal's own 250 g and has Cancel; cancelling changed nothing. Goal 100 kcal rejected with "Calories must be between 500 and 10,000 kcal."; stored goal stayed 1,800.
+- Fixed and verified: 1 (swipe delete), 2 (edit starts at meal amount + Cancel), 3 (goal ranges in core + tests), 5 (ADR wording), 6 (status % with arithmetic: full ≈ 46%, first release ≈ 66%).
+- Verdict: **reopened (small)** — 2 items before merge:
+  - A. NEW bug: `MealStore.saveDailyGoal` puts validation errors into `storeError`, so after cancelling the goal sheet the app-wide storage warning banner shows "Calories must be between 500 and 10,000 kcal." (confirmed in Simulator). Validation errors must not set `storeError`; only storage failures should.
+  - B. Fix 4 incomplete: `App/EditMealView.swift` still has 8 lines > 120 chars and 9 semicolon-packed lines (init, body, sheets, save/delete, FoodPicker). `TodayView.swift` OK apart from indentation inside `Form`/`.toolbar`.
+  - Minor: when editing, the amount sheet footer says "Same amount as last time." — should say e.g. "Current amount for this meal."
