@@ -12,6 +12,7 @@ struct EditMealView: View {
 
     @State private var food: FoodRecord
     @State private var amount: NutritionAmount
+    @State private var eatenAt: Date
     @State private var pickFood = false
     @State private var pickAmount = false
     @State private var confirmDelete = false
@@ -21,6 +22,7 @@ struct EditMealView: View {
         self.meal = meal
         _food = State(initialValue: meal.food)
         _amount = State(initialValue: meal.amount)
+        _eatenAt = State(initialValue: meal.createdAt)
     }
 
     var body: some View {
@@ -37,6 +39,7 @@ struct EditMealView: View {
                     } label: {
                         LabeledContent("Amount", value: MealFormatting.amount(amount, food: food, units: store.displayUnits))
                     }
+                    DatePicker("When", selection: $eatenAt, in: ...Date.now.addingTimeInterval(60))
                     if let result = store.preview(food: food, amount: amount) {
                         LabeledContent("Calories", value: store.displayUnits.energy(result.kilocalories))
                     }
@@ -92,7 +95,7 @@ struct EditMealView: View {
 
     private func save() {
         do {
-            try store.edit(meal, food: food, amount: amount)
+            try store.edit(meal, food: food, amount: amount, at: eatenAt)
             dismiss()
         } catch {
             self.error = error.localizedDescription
