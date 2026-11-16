@@ -76,8 +76,24 @@ public final class MealStore {
         storeError = message
     }
 
-    public func log(food: FoodRecord, amount: NutritionAmount) throws {
-        let meal = try logger.makeMeal(food: food, amount: amount)
+    /// How far back a meal may be logged, and how far ahead of "now" counts as now (clock drift).
+    static let maximumBackdating: TimeInterval = 366 * 24 * 3600
+    static let futureTolerance: TimeInterval = 60
+
+    /// Checks a user-chosen meal time (ADR-020). `nil` means "now".
+    private func validatedTime(_ time: Date?) throws -> Date? {
+        guard let time else { return nil }
+        let current = now()
+        if time > current.addingTimeInterval(Self.futureTolerance) { throw MealLoggingError.timeInFuture }
+        if time < current.addingTimeInterval(-Self.maximumBackdating) { throw MealLoggingError.timeTooOld }
+        return min(time, current)
+    }
+
+    /// Logs a meal now, or at `time` (earlier today or a previous day, up to a year back).
+    public func log(food: FoodRecord, amount: NutritionAmount, at time: Date? = nil) throws {
+        let chosen = try validatedTime(time)
+        let meal = try chosen.map { try logger.makeMeal(food: food, amount: amount, id: UUID(), createdAt: $0) }
+            ?? logger.makeMeal(food: food, amount: amount)
         do {
             try repository.add(meal)
         } catch {
@@ -101,10 +117,13 @@ public final class MealStore {
         refresh()
     }
 
-    /// Replaces an existing meal while preserving its identity and logged time.
-    /// Its nutrition is always recalculated from the chosen food and amount.
-    public func edit(_ meal: MealEntry, food: FoodRecord, amount: NutritionAmount) throws {
-        let replacement = try logger.makeMeal(food: food, amount: amount, id: meal.id, createdAt: meal.createdAt)
+    /// Replaces an existing meal while preserving its identity; the logged time is kept unless a new
+    /// `time` is given. Its nutrition is always recalculated from the chosen food and amount.
+    public func edit(_ meal: MealEntry, food: FoodRecord, amount: NutritionAmount, at time: Date? = nil) throws {
+        // An unchanged time is always accepted (an old meal stays editable); only a new time is validated.
+        var createdAt = meal.createdAt
+        if let time, time != meal.createdAt { createdAt = try validatedTime(time) ?? meal.createdAt }
+        let replacement = try logger.makeMeal(food: food, amount: amount, id: meal.id, createdAt: createdAt)
         do {
             try repository.replace(replacement)
         } catch {

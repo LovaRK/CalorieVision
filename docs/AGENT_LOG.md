@@ -219,3 +219,12 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 
 ### 2026-11-16 17:49 · MERGED · Claude Code (integrator)
 - C1 (a498167) and C2 (b54979a) merged into main after Codex `ACCEPTED`; queue/prompt docs merged. Owner gave standing OK to merge accepted work locally (never push). C3 awaits R-C3; X1 awaits fixes F1, F2.
+
+### 2026-11-16 17:52 · DONE · Claude Code
+- Task: C4 — log or edit a meal at an earlier time/date (ADR-020)
+- Branch: agent/claude/log-earlier (based on main 4b55d6a; independent of C3)
+- Files: `Sources/CVLogFeature/MealStore.swift`, `MealLoggingError.swift`, `App/NutritionResultView.swift`, `App/EditMealView.swift`, new `Tests/CVLogFeatureTests/LogEarlierTests.swift`, ADR-020, docs.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 122 / 0 failures (112 + 10 new), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS build (iPhone 17 Simulator) → 0 Swift warnings.
+- Simulator (iPhone 17): Log › Roti / Chapati › Continue → save screen shows **When**; the calendar greys out every future day; chose Nov 15, saved → DB row `created_at` 2026-11-15 17:52 (yesterday), 81 kcal; Today stays 0.
+- Not verified: the Edit Meal picker in the UI (logic covered by tests), VoiceOver on the picker, template/Siri paths (they still log "now").
+- Next: Codex review R-C4. Points (+0.5) only after `ACCEPTED` and merge.

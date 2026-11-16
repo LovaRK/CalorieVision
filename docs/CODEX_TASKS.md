@@ -69,3 +69,10 @@ Do one task at a time, in the order given. If blocked, park it (WORK_PLAN §4.8)
 - F2 (low): add `timeout-minutes: 45` to the job and `concurrency` with `cancel-in-progress: true`; keep `on: push` (no secrets used).
 - Note (no change needed): `brew install xcodegen` is unpinned; acceptable for now, record it in the DONE entry as a known drift risk.
 
+## R-C4 — Review Claude's C4 (log/edit a meal at an earlier time)
+- Review branch `agent/claude/log-earlier` (read-only; based on `main`; diff `main...agent/claude/log-earlier`).
+- Scope: `MealStore.log(at:)` / `edit(at:)` / `validatedTime`, `MealLoggingError` additions, `App/NutritionResultView.swift`, `App/EditMealView.swift`, `Tests/CVLogFeatureTests/LogEarlierTests.swift`, ADR-020.
+- Re-run: `swift build --build-tests`, `swift test` once (XCTest should be 118 + 10 new on this branch's base: 112 + 10 = 122, 0 failures), iOS build (0 warnings).
+- Check: can a future or >1-year time be saved by any path (UI, Siri intent relog, template log)? Does an edit with an unchanged time ever change the stored time? DST/midnight behaviour of "earlier today"? Anything in the picker flow that surprises the user (default time, 60 s rule)?
+- Output as in R-C1, branch `agent/codex/review-c4`.
+
