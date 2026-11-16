@@ -219,3 +219,22 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 
 ### 2026-11-16 17:49 · MERGED · Claude Code (integrator)
 - C1 (a498167) and C2 (b54979a) merged into main after Codex `ACCEPTED`; queue/prompt docs merged. Owner gave standing OK to merge accepted work locally (never push). C3 awaits R-C3; X1 awaits fixes F1, F2.
+
+### 2026-11-16 18:03 · CLAIM · Claude Code
+- Task: C5 — Today: calories remaining + macro progress bars against goals
+- Branch: agent/claude/goal-progress (based on main)
+- Files: Sources/CVDomain/GoalProgress.swift (new), Tests/CVLogFeatureTests/GoalProgressTests.swift (new), App/TodayView.swift, docs/adr/ADR-021*.md, PROJECT_STATUS, AGENT_LOG
+- Reviewer: Codex
+
+### 2026-11-16 18:05 · NOTE · Claude Code
+- Follow-up candidate (not started, owner decision needed on behaviour): one malformed saved meal makes the whole history fail to load ("A saved meal could not be read") and shows an empty list; found when a hand-made test row had an invalid id. Safer behaviour: load the good meals, skip and report the bad row. Persistence is Codex-owned (QUEUE.md §1); proposed as X8.
+
+### 2026-11-16 18:05 · DONE · Claude Code
+- Task: C5 — Today goal progress (ADR-021)
+- Branch: agent/claude/goal-progress (based on main 4b55d6a; independent of C3, C4)
+- Files: new `Sources/CVDomain/GoalProgress.swift`, `Tests/CVLogFeatureTests/GoalProgressTests.swift`, ADR-021; edit `App/TodayView.swift`; docs.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` (once; no shared store code touched) → XCTest 118 / 0 failures (112 + 6 new on this base), Swift Testing 29 + 1 + 20 passed (earlier run, unchanged); iOS build → 0 Swift warnings.
+- Simulator (iPhone 17, seeded DB: goal 300 kcal / 20 g P / 100 g C / 10 g F, 4 meals today): Calories "324 / 300 kcal", orange bar, "24 kcal over your goal"; Protein "8.4 / 20 g" bar part-way, "11.6 g left"; Carbs "50.4 g left"; Fat at goal "0.0 g left"; fiber has no bar; no goal → no bar (seen before seeding: first screenshot with an unset goal showed plain totals).
+- Seeding mistake (mine): first seed used invalid meal ids, which produced the "could not be read" banner; fixed the seed (valid UUIDs). Logged as follow-up X8 candidate (one bad row hides all meals).
+- Not verified: VoiceOver reading of the combined row, largest text size on the new rows, real iPhone.
+- Next: Codex review R-C5. Points (+0.3) after `ACCEPTED` and merge.

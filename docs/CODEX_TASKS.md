@@ -69,3 +69,10 @@ Do one task at a time, in the order given. If blocked, park it (WORK_PLAN §4.8)
 - F2 (low): add `timeout-minutes: 45` to the job and `concurrency` with `cancel-in-progress: true`; keep `on: push` (no secrets used).
 - Note (no change needed): `brew install xcodegen` is unpinned; acceptable for now, record it in the DONE entry as a known drift risk.
 
+## R-C5 — Review Claude's C5 (goal progress on Today)
+- Review branch `agent/claude/goal-progress` (read-only; based on `main`; diff `main...agent/claude/goal-progress`).
+- Scope: `Sources/CVDomain/GoalProgress.swift`, `App/TodayView.swift` (`total`, `remainingText`), `Tests/CVLogFeatureTests/GoalProgressTests.swift`, ADR-021.
+- Re-run: `swift build --build-tests`, `swift test` once (expect 6 new XCTest cases, 0 failures), iOS build (0 warnings).
+- Check: any Double in an amount shown as text? Divide-by-zero or negative goal paths? Is "over your goal" wording neutral enough? Does the row still read sensibly to VoiceOver (combined element)?
+- Output as in R-C1, branch `agent/codex/review-c5`.
+
