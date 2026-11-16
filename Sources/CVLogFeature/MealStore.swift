@@ -124,6 +124,7 @@ public final class MealStore {
 
     public func saveDailyGoal(_ goal: DailyGoal) throws {
         do {
+            try goal.validate()
             try goals.saveDailyGoal(goal)
             dailyGoal = try goals.dailyGoal()
         } catch {

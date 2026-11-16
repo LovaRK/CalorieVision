@@ -8,10 +8,10 @@
 
 | Scope | Done | Left |
 |---|---|---|
-| First release: iPhone + iPad (offline) | **~70%** | ~30% |
-| Full PRD (all platforms, sync, Watch, LiDAR R&D) | **~49%** | ~51% |
+| First release: iPhone + iPad (offline) | **~66%** | ~34% |
+| Full PRD (all platforms, sync, Watch, LiDAR R&D) | **~46%** | ~54% |
 
-How the % is calculated: weighted capabilities × completion (table 2). Estimates, not measurements.
+How the % is calculated: weighted capabilities × completion (table 2). First release: 56 weighted points completed of 85 in-scope points ≈ 66%. Full PRD: 46.5 weighted points of 100 ≈ 46%. Estimates, not measurements.
 
 ## 2. Capabilities
 

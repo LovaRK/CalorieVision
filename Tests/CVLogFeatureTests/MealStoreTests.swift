@@ -140,6 +140,18 @@ final class MealStoreTests: XCTestCase {
         XCTAssertEqual(store.dailyGoal, goal)
     }
 
+    @MainActor
+    func testDailyGoalRejectsValuesOutsideApprovedRanges() throws {
+        let store = MealStore(foodRepository: InMemoryFoodRepository(foods: []))
+        XCTAssertThrowsError(try store.saveDailyGoal(DailyGoal(kilocalories: 499))) { error in
+            XCTAssertEqual(error as? DailyGoalError, .caloriesOutOfRange)
+        }
+        XCTAssertThrowsError(try store.saveDailyGoal(DailyGoal(proteinGrams: 1_001))) { error in
+            XCTAssertEqual(error as? DailyGoalError, .macroOutOfRange)
+        }
+        XCTAssertNoThrow(try store.saveDailyGoal(DailyGoal(kilocalories: 500, proteinGrams: 1, carbohydratesGrams: 1_000, fatGrams: 1_000)))
+    }
+
     private final class SequenceClock: @unchecked Sendable {
         private var values: [Date]
         init(_ values: [Date]) { self.values = values }

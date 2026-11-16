@@ -21,8 +21,8 @@ optional, so an unset goal is never displayed as a misleading zero target.
 
 ## Storage
 
-Migration `v4` adds a singleton `daily_goal` row whose JSON payload preserves
-`Decimal` values as text. Meal replacement and deletion use the existing
+Migration `v4` adds a singleton `daily_goal` row whose JSON payload uses numeric
+values; tests verify its `Decimal` values round-trip exactly. Meal replacement and deletion use the existing
 `meal_entry` table. The migration is append-only.
 
 ## Consequences

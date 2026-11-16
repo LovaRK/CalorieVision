@@ -8,7 +8,10 @@ struct EditMealView: View {
     let meal: MealEntry
     @State private var food: FoodRecord
     @State private var amount: NutritionAmount
-    @State private var pickFood = false; @State private var pickAmount = false; @State private var confirmDelete = false; @State private var error: String?
+    @State private var pickFood = false
+    @State private var pickAmount = false
+    @State private var confirmDelete = false
+    @State private var error: String?
     init(meal: MealEntry) { self.meal = meal; _food = State(initialValue: meal.food); _amount = State(initialValue: meal.amount) }
     var body: some View { NavigationStack { Form {
         Section("Meal") {
@@ -22,7 +25,7 @@ struct EditMealView: View {
         ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
         ToolbarItem(placement: .confirmationAction) { Button("Save") { save() } }
     }.sheet(isPresented: $pickFood) { FoodPicker { selected in food = selected; if case .servings = amount { amount = .grams(meal.result.gramsUsed) }; pickFood = false } }
-    .sheet(isPresented: $pickAmount) { NavigationStack { AmountEntryView(food: food) { amount = $0; pickAmount = false } } }
+    .sheet(isPresented: $pickAmount) { NavigationStack { AmountEntryView(food: food, initialAmount: amount) { amount = $0; pickAmount = false }.toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { pickAmount = false } } } } }
     .confirmationDialog("Delete this meal?", isPresented: $confirmDelete, titleVisibility: .visible) { Button("Delete meal", role: .destructive) { delete() }; Button("Cancel", role: .cancel) {} }
     } }
     private func save() { do { try store.edit(meal, food: food, amount: amount); dismiss() } catch { self.error = error.localizedDescription } }

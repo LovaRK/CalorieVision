@@ -28,10 +28,14 @@ struct TodayView: View {
         }
     }
 
-    @ViewBuilder private func total(_ title: String, _ value: Decimal, _ goal: Decimal?, unit: String = "g") -> some View {
+    @ViewBuilder
+    private func total(_ title: String, _ value: Decimal, _ goal: Decimal?, unit: String = "g") -> some View {
         LabeledContent(title) {
-            if let goal { Text("\(MealFormatting.kcal(value)) / \(MealFormatting.kcal(goal)) \(unit)") }
-            else { Text(unit == "kcal" ? "\(MealFormatting.kcal(value)) kcal" : MealFormatting.grams(value)) }
+            if let goal {
+                Text("\(MealFormatting.kcal(value)) / \(MealFormatting.kcal(goal)) \(unit)")
+            } else {
+                Text(unit == "kcal" ? "\(MealFormatting.kcal(value)) kcal" : MealFormatting.grams(value))
+            }
         }
     }
 }
@@ -40,10 +44,14 @@ private struct DailyGoalEditor: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(MealStore.self) private var store
     let goal: DailyGoal
-    @State private var kcal = ""; @State private var protein = ""; @State private var carbs = ""; @State private var fat = ""
+    @State private var kcal = ""
+    @State private var protein = ""
+    @State private var carbs = ""
+    @State private var fat = ""
     @State private var error: String?
     var body: some View {
-        NavigationStack { Form {
+        NavigationStack {
+            Form {
             Section("Daily goals") {
                 TextField("Calories (kcal)", text: $kcal).keyboardType(.decimalPad)
                 TextField("Protein (g)", text: $protein).keyboardType(.decimalPad)
@@ -51,17 +59,33 @@ private struct DailyGoalEditor: View {
                 TextField("Fat (g)", text: $fat).keyboardType(.decimalPad)
             }
             if let error { Text(error).foregroundStyle(.red) }
-        }.navigationTitle("Daily Goals").toolbar {
+            }
+            .navigationTitle("Daily Goals")
+            .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             ToolbarItem(placement: .confirmationAction) { Button("Save") { save() } }
-        }.onAppear {
-            kcal = goal.kilocalories.map { "\($0)" } ?? ""; protein = goal.proteinGrams.map { "\($0)" } ?? ""
-            carbs = goal.carbohydratesGrams.map { "\($0)" } ?? ""; fat = goal.fatGrams.map { "\($0)" } ?? ""
-        } }
+            }
+            .onAppear {
+                kcal = goal.kilocalories.map { "\($0)" } ?? ""
+                protein = goal.proteinGrams.map { "\($0)" } ?? ""
+                carbs = goal.carbohydratesGrams.map { "\($0)" } ?? ""
+                fat = goal.fatGrams.map { "\($0)" } ?? ""
+            }
+        }
     }
-    private func value(_ text: String) -> Decimal? { text.isEmpty ? nil : parseGrams(text).flatMap { $0 > 0 ? $0 : nil } }
+    private func value(_ text: String) -> Decimal? {
+        text.isEmpty ? nil : parseGrams(text).flatMap { $0 > 0 ? $0 : nil }
+    }
     private func save() {
-        guard (kcal.isEmpty || value(kcal) != nil), (protein.isEmpty || value(protein) != nil), (carbs.isEmpty || value(carbs) != nil), (fat.isEmpty || value(fat) != nil) else { error = "Goals must be positive numbers."; return }
-        do { try store.saveDailyGoal(DailyGoal(kilocalories: value(kcal), proteinGrams: value(protein), carbohydratesGrams: value(carbs), fatGrams: value(fat))); dismiss() } catch { self.error = error.localizedDescription }
+        guard (kcal.isEmpty || value(kcal) != nil), (protein.isEmpty || value(protein) != nil), (carbs.isEmpty || value(carbs) != nil), (fat.isEmpty || value(fat) != nil) else {
+            error = "Goals must be positive numbers."
+            return
+        }
+        do {
+            try store.saveDailyGoal(DailyGoal(kilocalories: value(kcal), proteinGrams: value(protein), carbohydratesGrams: value(carbs), fatGrams: value(fat)))
+            dismiss()
+        } catch {
+            self.error = error.localizedDescription
+        }
     }
 }

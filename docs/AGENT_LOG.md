@@ -74,3 +74,8 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Files: docs/reviews/codex-full-review.md, docs/AGENT_LOG.md
 - Reviewer verdict: **reopened** — P1 History swipe Delete routes to Edit rather than deletion confirmation; P2 older-meal amount is not passed into the editor. See `docs/reviews/codex-full-review.md` for all findings and suggested fixes.
 - Evidence: `swift build --build-tests` → Build complete, no Swift warnings; `swift test` → passed; Python ETL → 12 OK; iPhone 17 simulator build → BUILD SUCCEEDED, no Swift warnings.
+
+### 2026-11-16 16:45 · CLAIM · Codex
+- Task: Fix daily-tracking review findings
+- Branch: agent/codex/review-fixes
+- Files: App/HistoryView.swift, App/EditMealView.swift, App/AmountEntryView.swift, App/TodayView.swift, Sources/CVDomain/DailyTracking.swift, Sources/CVLogFeature/MealStore.swift, tests, docs/adr/ADR-014-daily-tracking.md, docs/PROJECT_STATUS.md, docs/AGENT_LOG.md

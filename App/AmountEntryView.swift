@@ -5,6 +5,7 @@ import CVNutrition
 
 struct AmountEntryView: View {
     let food: FoodRecord
+    let initialAmount: NutritionAmount?
     let onContinue: (NutritionAmount) -> Void
 
     @Environment(MealStore.self) private var store
@@ -22,6 +23,12 @@ struct AmountEntryView: View {
     @State private var lastAmount: NutritionAmount?
     @State private var didSetUp = false
     @FocusState private var isGramsFocused: Bool
+
+    init(food: FoodRecord, initialAmount: NutritionAmount? = nil, onContinue: @escaping (NutritionAmount) -> Void) {
+        self.food = food
+        self.initialAmount = initialAmount
+        self.onContinue = onContinue
+    }
 
     private var count: Decimal { Decimal(halfCount) / 2 }
 
@@ -117,7 +124,7 @@ struct AmountEntryView: View {
         selectedServingID = food.servings.first?.id
         mode = food.servings.isEmpty ? .grams : .servings
 
-        lastAmount = store.lastAmount(for: food)
+        lastAmount = initialAmount ?? store.lastAmount(for: food)
         switch lastAmount {
         case .grams(let grams)?:
             mode = .grams

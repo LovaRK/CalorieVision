@@ -11,6 +11,7 @@ struct HistoryView: View {
     @State private var templateName = ""
     @State private var confirmForget = false
     @State private var editingMeal: MealEntry?
+    @State private var deletingMeal: MealEntry?
 
     var body: some View {
         NavigationStack {
@@ -42,7 +43,7 @@ struct HistoryView: View {
                 }
                 .swipeActions(edge: .trailing) {
                     Button("Edit") { editingMeal = meal }.tint(.blue)
-                    Button("Delete", role: .destructive) { editingMeal = meal }
+                    Button("Delete", role: .destructive) { deletingMeal = meal }
                 }
             }
             .environment(\.editMode, .constant(selecting ? .active : .inactive))
@@ -78,6 +79,13 @@ struct HistoryView: View {
                 Text(alert?.message ?? "")
             }
             .sheet(item: $editingMeal) { EditMealView(meal: $0) }
+            .confirmationDialog("Delete this meal?", isPresented: .init(get: { deletingMeal != nil }, set: { if !$0 { deletingMeal = nil } }), titleVisibility: .visible, presenting: deletingMeal) { meal in
+                Button("Delete meal", role: .destructive) {
+                    do { try store.delete(meal) } catch { alert = ("Couldn't delete meal", error.localizedDescription) }
+                    deletingMeal = nil
+                }
+                Button("Cancel", role: .cancel) { deletingMeal = nil }
+            } message: { _ in Text("This cannot be undone.") }
         }
     }
 
