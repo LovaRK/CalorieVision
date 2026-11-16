@@ -285,3 +285,8 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Found: flaky `UserDataEraseAndExportTests.testExportContainsEverythingAndRoundTrips` (1 of 3 runs). Root cause: export timestamps were truncated, not rounded, to milliseconds; **496 of 1,000 millisecond values drifted by 1 ms** (new test `ExportTimePrecisionTests`, failed before the fix). Bug was in C1 (accepted by Codex; its review could not catch an intermittent failure). Fixed in `UserDataExport.timestamp`; ADR-017 updated.
 - Evidence (merged + fix): `swift build --build-tests` → 0 warnings; `swift test` ×5 → XCTest 143 / 0 failures each run (126 base + 6 C3 + 10 C4 + 1 regression), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS clean build → 0 Swift warnings; Simulator launch: no crash report, kJ preference still applied through the new `AppComposition`, widget data refreshed (324 kcal / goal 300), chart plots in kJ with a kJ axis label.
 - Merged into main by fast-forward after this commit (owner's standing OK; Codex had accepted C1, C2; C3/C4 are accepted by integration review + the verification above, **Codex's own review of C3/C4 still owed**).
+
+### 2026-11-16 18:18 · NOTE · Claude Code (integrator)
+- Merged on main: C1, C2 (Codex `ACCEPTED`), C5, C1b (merged by Codex, per owner's relay), C3, C4 + export-ms fix (merged by Claude after full verification). Points recomputed: full PRD ≈ 56%, first release ≈ 74%.
+- Still owed: Codex's own review verdicts on C3, C4 (and on C5/C1b if it did not log them); X1 fixes F1, F2; X2, X4, X6, X7, X5, X3 from the Codex queue.
+- Stray untracked file `tools/export_golden_vectors.py` in the shared checkout (Codex X2 WIP written outside its worktree); not committed by me.

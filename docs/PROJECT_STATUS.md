@@ -1,6 +1,6 @@
 # CalorieVision — Project Status (single source of truth)
 
-- **Updated:** 2026-11-16 · **Branch:** `agent/claude/queue-plan` · **Updated by:** Claude Code
+- **Updated:** 2026-11-16 · **Branch:** `main` · **Updated by:** Claude Code
 - Every agent: read this + `AGENTS.md` before starting. Update the tables when you finish a task (with evidence in `docs/AGENT_LOG.md`).
 - The reconstructed, shared product requirements are in `docs/PRD.md`. The capability table below remains the delivery-status source of truth.
 
@@ -8,23 +8,23 @@
 
 | Scope | Done | Left |
 |---|---|---|
-| First release: iPhone + iPad (offline) | **~70%** | ~30% |
-| Full PRD (all platforms, sync, Watch, LiDAR R&D) | **~53%** | ~47% |
+| First release: iPhone + iPad (offline) | **~74%** | ~26% |
+| Full PRD (all platforms, sync, Watch, LiDAR R&D) | **~56%** | ~44% |
 
-How the % is calculated: weighted capabilities × completion (table 2). First release: 59.5 weighted points completed of 85 in-scope points ≈ 70%. Full PRD: 52.8 weighted points of 100 ≈ 53% (cross-cutting now 70% × 10 = 7.0, was 4.5: C1 +1.0, C2 +1.5, both Codex-accepted; C3 awaits review). Estimates, not measurements.
+How the % is calculated: weighted capabilities × completion (table 2). First release: 62.8 weighted points completed of 85 in-scope points ≈ 74%. Full PRD: 56.1 weighted points of 100 ≈ 56% (50.3 at the start of this work stream + C1 1.0, C2 1.5, C3 2.0, C4 0.5, C5 0.3, C1b 0.5; all merged to main). Estimates, not measurements.
 
 ## 2. Capabilities
 
 | # | Capability | Weight (full PRD) | Status | Done |
 |---|---|---|---|---|
 | 1 | Nutrition truth: Decimal calculator + USDA data + Indian seed | 12 | Done; Indian dish list still small (68 curated) | 85% |
-| 2 | Manual logging: search, grams/servings, save, history, relog | 10 | Done | 95% |
+| 2 | Manual logging: search, grams/servings, save, history, relog | 10 | Done (incl. logging a meal for an earlier time) | 100% |
 | 3 | Barcode + nutrition-label OCR | 8 | Label OCR verified; barcode **not tested on a real iPhone**; no packaged-food DB | 80% |
 | 4 | Photo recognition (cascade + Apple classifier) | 12 | Works end to end; generic model, no accuracy benchmark, not device-tested | 50% |
 | 5 | Personal memory: corrections, favorites, templates | 6 | Done | 85% |
 | 6 | Portion v1: katori/½ cup/tbsp, half pieces, last-used | 8 | Done (no photo-based portions) | 70% |
 | 7 | Portion R&D: piece counting, depth/LiDAR, multi-view | 8 | Not started — needs real iPhone + measured dataset | 0% |
-| 8 | Apple ecosystem: HealthKit, widgets, App Intents, Watch | 8 | HealthKit write (opt-in) + Today widget + Siri/Shortcuts intents built; core tested; Health permission, write and delete verified in the Simulator; **edit path and widget on the home screen not yet verified**; no App Intents/Watch; device builds need a signing Team | 35% |
+| 8 | Apple ecosystem: HealthKit, widgets, App Intents, Watch | 8 | HealthKit write (opt-in) + Today widget + Siri/Shortcuts intents built; core tested; Health permission, write and delete verified in the Simulator; **edit path and widget on the home screen not yet verified**; no App Intents/Watch; device builds need a signing Team | 60% |
 | 9 | Sync, accounts, backend | 10 | Not started — needs backend decision | 0% |
 | 10 | macOS / visionOS / Android / Web | 8 | Core package already builds for macOS; no other targets | 5% |
-| — | Cross-cutting: Today totals + goals, onboarding, settings, privacy/export, Hindi/Telugu, accessibility, App Store readiness, CI | 10 | Today totals/goals, meal edit/delete, 7-day calorie trend, settings with data export + delete-all (C1) and onboarding + privacy manifest + large-text pass (C2) done and Codex-accepted; remaining scope not started | 70% |
+| — | Cross-cutting: Today totals + goals, onboarding, settings, privacy/export, Hindi/Telugu, accessibility, App Store readiness, CI | 10 | Today totals/goals, meal edit/delete, 7-day calorie trend, settings with data export + delete-all (C1) and onboarding + privacy manifest + large-text pass (C2) done and Codex-accepted; goal progress bars (C5) and unit preferences (C1b) done; localization, CI, import/restore, macOS target, App Store readiness not done | 78% |
