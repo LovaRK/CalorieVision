@@ -4,6 +4,7 @@ import CVLogFeature
 
 struct TodayView: View {
     @Environment(MealStore.self) private var store
+    @Environment(HealthKitSync.self) private var health
     @State private var editingGoals = false
 
     var body: some View {
@@ -18,6 +19,7 @@ struct TodayView: View {
                     LabeledContent("Fiber", value: MealFormatting.grams(summary.fiberGrams))
                 }
                 WeeklyTrendSection(trend: store.weeklyTrend(), calorieGoal: store.dailyGoal.kilocalories)
+                healthSection
                 Section {
                     Text("Totals update as you log, edit, or delete meals.")
                         .font(.footnote).foregroundStyle(.secondary)
@@ -26,6 +28,36 @@ struct TodayView: View {
             .navigationTitle("Today")
             .toolbar { Button("Goals", systemImage: "target") { editingGoals = true } }
             .sheet(isPresented: $editingGoals) { DailyGoalEditor(goal: store.dailyGoal) }
+        }
+    }
+
+    @ViewBuilder
+    private var healthSection: some View {
+        switch health.state {
+        case .unavailable:
+            EmptyView()
+        case .off, .on:
+            Section {
+                Toggle("Save meals to Apple Health", isOn: Binding(
+                    get: { health.state == .on },
+                    set: { wantsOn in
+                        if wantsOn { Task { await health.enable(store: store) } } else { health.disable() }
+                    }
+                ))
+            } footer: {
+                Text("Copies meals you log from now on (calories, protein, carbs, fat, fiber). "
+                    + "Edits and deletes are copied too. Nothing is read from Health.")
+            }
+        case .denied:
+            Section {
+                Text("Apple Health access is off. Allow CalorieVision to write Dietary data in Settings › Health › Data Access.")
+                    .foregroundStyle(.secondary)
+            }
+        case .failed(let message):
+            Section {
+                Text("Apple Health sync stopped: \(message)").foregroundStyle(.red)
+                Button("Try again") { Task { await health.enable(store: store) } }
+            }
         }
     }
 

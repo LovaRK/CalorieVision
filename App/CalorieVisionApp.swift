@@ -6,6 +6,7 @@ import CVPersistence
 @main
 struct CalorieVisionApp: App {
     @State private var store: MealStore
+    @State private var health: HealthKitSync
 
     init() {
         // Composition root.
@@ -59,13 +60,23 @@ struct CalorieVisionApp: App {
         if !problems.isEmpty {
             store.reportPersistenceFailure(problems.joined(separator: " "))
         }
+        // Publish to the widget and Apple Health after every change. Neither can affect saving.
+        let healthSync = HealthKitSync()
+        store.onDataChanged = { store in
+            WidgetPublisher.publish(store.widgetSnapshot())
+            Task { await healthSync.sync(store: store) }
+        }
+        WidgetPublisher.publish(store.widgetSnapshot())
         _store = State(initialValue: store)
+        _health = State(initialValue: healthSync)
     }
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environment(store)
+                .environment(health)
+                .task { await health.sync(store: store) }
         }
     }
 }

@@ -30,6 +30,10 @@ public final class MealStore {
     public private(set) var templates: [MealTemplate] = []
     public private(set) var dailyGoal = DailyGoal()
 
+    /// Called after meals or the goal change (log, edit, delete, goal save, reload).
+    /// Used to publish to Apple Health and the widget; it never affects saving.
+    @ObservationIgnored public var onDataChanged: (@MainActor (MealStore) -> Void)?
+
     public init(
         repository: MealRepository = InMemoryMealRepository(),
         foodRepository: FoodRepository,
@@ -127,6 +131,16 @@ public final class MealStore {
         WeeklyTrend(meals: meals, endingOn: now(), calendar: calendar)
     }
 
+    /// What the Today widget shows right now (ADR-016).
+    public func widgetSnapshot(calendar: Calendar = .current) -> WidgetSnapshot {
+        WidgetSnapshot(trend: weeklyTrend(calendar: calendar), goal: dailyGoal, generatedAt: now())
+    }
+
+    /// Plan for syncing meals to Apple Health; see `HealthSyncPlan`.
+    public func healthSyncPlan(written: [UUID: String], since: Date) -> HealthSyncPlan {
+        HealthSyncPlan(meals: meals, written: written, since: since)
+    }
+
     public func saveDailyGoal(_ goal: DailyGoal) throws {
         try goal.validate()
         do {
@@ -136,6 +150,7 @@ public final class MealStore {
             storeError = error.localizedDescription
             throw error
         }
+        onDataChanged?(self)
     }
 
     public func preview(food: FoodRecord, amount: NutritionAmount) -> NutritionResult? {
@@ -320,6 +335,7 @@ public final class MealStore {
         } catch {
             storeError = error.localizedDescription
         }
+        onDataChanged?(self)
     }
 
     public func clearError() {

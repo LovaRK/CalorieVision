@@ -134,3 +134,17 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Found and fixed during check: `.chartXSelection` only holds the selection while the finger is down on iOS, so a tap showed nothing → replaced with a tap gesture via `chartOverlay` (tap again or an empty day clears it).
 - Status: first release ≈ 67% (was 66%), full PRD ≈ 48% (was 46%); cross-cutting 35% → 45%.
 - Not verified: VoiceOver walkthrough of the chart; Dynamic Type at largest sizes; iPad layout; real iPhone.
+
+### 2026-11-16 16:48 · CLAIM · Claude Code
+- Task: Apple ecosystem v1 (PRD §7) — HealthKit export of logged meals + Today widget
+- Branch: agent/claude/healthkit-widget
+- Files: Sources/CVDomain/HealthExport.swift, Sources/CVDomain/WidgetSnapshot.swift, Sources/CVLogFeature/MealStore.swift, App/HealthKitExporter.swift, App/CalorieVisionApp.swift, Widget/*, project.yml, Tests/CVLogFeatureTests/*, docs/adr/ADR-016-healthkit-widget.md, docs/PROJECT_STATUS.md, docs/AGENT_LOG.md
+
+### 2026-11-16 16:55 · DONE (partly verified) · Claude Code
+- Task: Apple ecosystem v1 — opt-in HealthKit export + Today widget (ADR-016)
+- Branch: agent/claude/healthkit-widget
+- Files (differs from CLAIM): new `Sources/CVDomain/HealthSyncPlan.swift`, `WidgetSnapshot.swift`; `App/HealthKitSync.swift`, `App/WidgetPublisher.swift`, `App/CalorieVision.entitlements`, `Widget/*`; edits to MealStore.swift, CalorieVisionApp.swift, TodayView.swift, project.yml, PROJECT_STATUS.md; tests `HealthAndWidgetTests.swift`
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 105 / 0 failures (96 + 9 new), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS clean build (iPhone 17 Simulator, app + embedded widget extension) → BUILD SUCCEEDED, 0 Swift warnings.
+- Simulator: app group container receives `widget-snapshot.json` with today 456 kcal, goal 1800, 7 days (726 / 456 logged); "Save meals to Apple Health" toggle renders on Today.
+- Found and fixed: XcodeGen overwrote entitlements files with empty ones (path without properties) → entitlements now declared in project.yml; builds without entitlements gave "client is not entitled" for the App Group.
+- **Not verified:** (1) tapping the Health toggle in the Simulator did not reach HealthKit (no authorization request in healthd, no setting saved; cause unknown: tap automation or a bug), so Health write/edit/delete against a real Health store is untested; (2) widget never viewed on a Simulator home screen; (3) real iPhone; device builds need a signing Team (HealthKit capability + App Group on an App ID).

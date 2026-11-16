@@ -1,6 +1,6 @@
 # CalorieVision — Project Status (single source of truth)
 
-- **Updated:** 2026-11-16 · **Branch:** `agent/claude/weekly-trends` · **Updated by:** Claude Code
+- **Updated:** 2026-11-16 · **Branch:** `agent/claude/healthkit-widget` · **Updated by:** Claude Code
 - Every agent: read this + `AGENTS.md` before starting. Update the tables when you finish a task (with evidence in `docs/AGENT_LOG.md`).
 - The reconstructed, shared product requirements are in `docs/PRD.md`. The capability table below remains the delivery-status source of truth.
 
@@ -9,9 +9,9 @@
 | Scope | Done | Left |
 |---|---|---|
 | First release: iPhone + iPad (offline) | **~67%** | ~33% |
-| Full PRD (all platforms, sync, Watch, LiDAR R&D) | **~48%** | ~52% |
+| Full PRD (all platforms, sync, Watch, LiDAR R&D) | **~50%** | ~50% |
 
-How the % is calculated: weighted capabilities × completion (table 2). First release: 57 weighted points completed of 85 in-scope points ≈ 67%. Full PRD: 47.5 weighted points of 100 ≈ 48%. Estimates, not measurements.
+How the % is calculated: weighted capabilities × completion (table 2). First release: 57 weighted points completed of 85 in-scope points ≈ 67%. Full PRD: 49.9 weighted points of 100 ≈ 50% (capability 8 now 30% × 8 = 2.4 points, was 0). Estimates, not measurements.
 
 ## 2. Capabilities
 
@@ -24,7 +24,7 @@ How the % is calculated: weighted capabilities × completion (table 2). First re
 | 5 | Personal memory: corrections, favorites, templates | 6 | Done | 85% |
 | 6 | Portion v1: katori/½ cup/tbsp, half pieces, last-used | 8 | Done (no photo-based portions) | 70% |
 | 7 | Portion R&D: piece counting, depth/LiDAR, multi-view | 8 | Not started — needs real iPhone + measured dataset | 0% |
-| 8 | Apple ecosystem: HealthKit, widgets, App Intents, Watch | 8 | Not started | 0% |
+| 8 | Apple ecosystem: HealthKit, widgets, App Intents, Watch | 8 | HealthKit write (opt-in) + Today widget built; core tested, **Health permission flow and widget display not yet verified**; no App Intents/Watch; device builds need a signing Team | 30% |
 | 9 | Sync, accounts, backend | 10 | Not started — needs backend decision | 0% |
 | 10 | macOS / visionOS / Android / Web | 8 | Core package already builds for macOS; no other targets | 5% |
 | — | Cross-cutting: Today totals + goals, onboarding, settings, privacy/export, Hindi/Telugu, accessibility, App Store readiness, CI | 10 | Today totals/goals, meal edit/delete and 7-day calorie trend done; remaining scope not started | 45% |
@@ -41,6 +41,7 @@ How the % is calculated: weighted capabilities × completion (table 2). First re
 - Correction memory with decay + guardrails; favorites; recent foods; meal templates (ADR-012)
 - Katori/½ cup/tbsp from USDA cup weights; ½-piece counts; live preview; last-used amount (ADR-013)
 - Today's local totals, optional calorie/macro goals, and edit/delete meals (ADR-014)
+- Opt-in Apple Health export (write-only) and Today widget fed through an App Group snapshot (ADR-016; logic tested, UI flow not yet verified)
 - Last-7-days calorie chart: local days, unlogged ≠ 0, average over logged days, goal line, tap a bar for a day (ADR-015)
 - iPhone + iPad layouts (iOS 18+)
 
@@ -50,7 +51,7 @@ How the % is calculated: weighted capabilities × completion (table 2). First re
 - Barcode verified on a real device; packaged-food database (Open Food Facts = ODbL licence decision pending)
 - Food-specific recognition model + frozen Indian-food benchmark; multi-food plates; live camera viewfinder
 - Photo-based portions (count pieces, bowl size, depth/LiDAR)
-- HealthKit, widgets, Siri/App Intents, Apple Watch
+- Verified Health permission flow + widget on screen; Siri/App Intents; Apple Watch; signing Team for device builds
 - Accounts, sync, backup/restore, data export, delete-all-data
 - macOS app target, visionOS, Android, Web
 - Onboarding, settings, units, localization (Hindi/Telugu…), full accessibility audit
@@ -122,8 +123,7 @@ How the % is calculated: weighted capabilities × completion (table 2). First re
 
 ## 9. Next steps (proposed order)
 
-1. Device testing session (barcode, recognition, camera)
-2. HealthKit + widget
-3. Export golden vectors JSON → decide Android/Web approach
-4. Food-specific model + Indian-food benchmark
-5. Sync/backend decision
+1. Device testing session (barcode, recognition, camera, Health, widget)
+2. Export golden vectors JSON → decide Android/Web approach
+3. Food-specific model + Indian-food benchmark
+4. Sync/backend decision

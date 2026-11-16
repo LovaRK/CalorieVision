@@ -11,7 +11,15 @@ targets:
     platform: iOS
     sources:
       - App
+    entitlements:
+      path: App/CalorieVision.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.security.application-groups:
+          - group.com.plovark.calorievision
     dependencies:
+      - target: CalorieVisionWidget
+        embed: true
       - package: CalorieVisionKit
         product: CVDomain
       - package: CalorieVisionKit
@@ -29,11 +37,47 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.plovark.calorievision
         SWIFT_VERSION: "6.0"
         SWIFT_STRICT_CONCURRENCY: complete
-        CODE_SIGNING_ALLOWED: "NO"
-        CODE_SIGN_IDENTITY: ""
+        # Ad-hoc signing: the Simulator reads HealthKit / App Group entitlements from the
+        # signature. A real Team + provisioning come with App Store setup; device builds need them.
+        CODE_SIGNING_ALLOWED: "YES"
+        CODE_SIGN_IDENTITY: "-"
         GENERATE_INFOPLIST_FILE: "YES"
         INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+        INFOPLIST_KEY_NSHealthUpdateUsageDescription: "CalorieVision can save the meals you log (calories, protein, carbs, fat, fiber) to Apple Health. It never reads your Health data."
         INFOPLIST_KEY_NSCameraUsageDescription: "CalorieVision uses the camera to read barcodes and nutrition labels on food packets and to suggest foods from meal photos. Photos are processed on this iPhone and are not uploaded."
         TARGETED_DEVICE_FAMILY: "1,2"
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
+  CalorieVisionWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+    entitlements:
+      path: Widget/CalorieVisionWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.plovark.calorievision
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: CalorieVision
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    dependencies:
+      - package: CalorieVisionKit
+        product: CVDomain
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.plovark.calorievision.widget
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        CODE_SIGNING_ALLOWED: "YES"
+        CODE_SIGN_IDENTITY: "-"
+        GENERATE_INFOPLIST_FILE: "NO"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SKIP_INSTALL: "YES"
