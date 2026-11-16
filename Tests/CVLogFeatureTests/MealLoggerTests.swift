@@ -33,7 +33,9 @@ final class MealLoggerTests: XCTestCase {
 
     func testParseGrams() {
         XCTAssertEqual(parseGrams("75.5"), Decimal(string: "75.5"))
-        XCTAssertEqual(parseGrams("1,5", locale: Locale(identifier: "de_DE")), Decimal(string: "1.5"))
+        XCTAssertEqual(parseGrams("1,5"), Decimal(string: "1.5"))
+        XCTAssertNil(parseGrams("7.5.5"))
+        XCTAssertNil(parseGrams("200200"))
         XCTAssertNil(parseGrams(""))
         XCTAssertNil(parseGrams("-5"))
         XCTAssertNil(parseGrams("abc"))
