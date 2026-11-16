@@ -1,0 +1,38 @@
+# Codex task briefs
+
+Read first: `AGENTS.md`, `docs/WORK_PLAN.md` (rules §4, rubric §5), `docs/PROJECT_STATUS.md`, `docs/AGENT_LOG.md`.
+Work in a **git worktree** (not the shared checkout): `git worktree add ../CalorieVision-codex-<id> -b agent/codex/<id> main`.
+Claim in `docs/AGENT_LOG.md` before starting. Commit as `PL <plovark@gmail.com>`. No push. Finish with a `DONE` entry (evidence per `AGENTS.md` §5).
+Do one task at a time, in the order given. If blocked, park it (WORK_PLAN §4.8) and say why in one line.
+
+## X1 — CI workflow (file only)
+- Branch `agent/codex/ci`. Touch only `.github/workflows/ci.yml` and a short `docs/adr/` note if a choice needs one.
+- Jobs on macOS: `swift build --build-tests`, `swift test`, `python3 -I -m unittest discover -s tools/etl/tests`, `xcodegen generate` + `xcodebuild … -destination 'platform=iOS Simulator,name=iPhone 17' build`.
+- Pin action versions by full commit SHA or exact tag. No secrets, no signing, no network calls beyond fetching packages and tools.
+- The workflow must not run unless pushed; do not push. Validate the YAML locally (`python3 -c "import yaml…"` or `actionlint` if installed) and list every command's expected summary line.
+- Accept: YAML parses, commands match `AGENTS.md` §5 exactly, reviewer finds no step that needs a secret.
+
+## X2 — Golden vectors JSON
+- Branch `agent/codex/golden-vectors`. Touch `tools/` (export script or test helper) and `Tests/CVNutritionTests`.
+- Export the existing golden food-and-amount cases to `docs/golden/nutrition-vectors.json` (id, food per-100 g values, amount, expected result). Values come from the calculator and existing tests, never typed by hand. Numbers stay decimal strings, not JSON floats.
+- Add a test that loads the JSON and recomputes every vector with `NutritionCalculator`; it must fail if one value changes.
+- Add a one-paragraph README in `docs/golden/` saying how Android/Web should consume it.
+- Accept: test fails when a vector is edited; JSON round-trips; no Double anywhere on the path.
+
+## X4 — More Indian foods (names/aliases only)
+- Branch `agent/codex/indian-foods`. Touch `tools/etl/indian_seed.json`, `tools/etl/tests`, `docs/data-sources.md` if needed.
+- Add curated display names and search aliases mapped to **existing** USDA records. No new nutrition values, no new data source.
+- For each added food, record which USDA food it maps to and why that is a fair proxy; mark weak proxies `weak` and list them in the DONE entry.
+- Target: at least 60 new entries from common Indian home meals (dals, sabzis, breads, rice dishes, snacks, sweets, drinks) plus Hindi and Telugu transliterated aliases for search.
+- Accept: Python tests pass; rebuilt DB search finds each new entry by name and one alias; all existing Swift tests still pass; the reviewer spot-checks 10 mappings against the USDA names.
+- Park if a mapping would need a value that USDA does not provide.
+
+## X3 — Localization (start only when the log shows C1–C3 `ACCEPTED` and merged)
+- Branch `agent/codex/localization`. Move user-facing strings in `App/` to a String Catalog; add `hi` and `te`.
+- Do not translate nutrition names from the database. Mark every machine-written translation `needs native review`.
+- Accept: app builds, English unchanged, Hindi and Telugu show in the Simulator with the language switched, no clipped text at the largest Dynamic Type.
+
+## X5 — macOS target (start only when C1–C3 are merged)
+- Branch `agent/codex/macos`. Add a macOS app target in `project.yml` that reuses the Swift core and shared views.
+- Camera/Vision capture screens may be stubbed on macOS with a clear message; logging, search, history, Today, goals, export must work.
+- Accept: `xcodebuild` for macOS succeeds with 0 warnings, the app launches, a meal can be logged and appears in Today.
