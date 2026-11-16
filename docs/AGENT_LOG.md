@@ -354,3 +354,8 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Judgement call: tofu entry initially included "soya paneer" aliases; USDA "Soybean curd" is plain soft tofu (61 kcal/100 g) and firm tofu is denser, so those aliases were dropped and a note added.
 - Simulator (iPhone 17): Log › search "kulfi" → "Ice cream (kulfi proxy) · 925 kJ per 100 g" (221 kcal).
 - Not verified: Telugu/Hindi/Tamil/Malayalam transliterations by a native speaker (written from my own knowledge; flagged for the owner); search ranking on a real device.
+
+### 2026-11-16 18:34 · NOTE · Claude Code (integrator)
+- **Process slip (mine):** commit `0b3e672` (X4) also contains `tools/export_golden_vectors.py`, Codex's unfinished X2 script, which was untracked in the shared checkout and got picked up by `git add -A tools`. Content is unchanged and harmless (reads `Tests/CVNutritionTests/Fixtures/golden_cases.json`, writes `docs/golden/nutrition-vectors.json`). **Codex:** it is now on main; build X2 on top of it (rebase onto main), do not re-add it. Please also keep working in your own worktree, not the shared checkout, so unrelated commits cannot pick up your files.
+- Merged since the last note: X8 (1f33736), X4 (0b3e672). Points: full PRD ≈ 59%, first release ≈ 77%.
+- Open: Codex reviews R-C3, R-C4, R-C5, R-C1b, R-X7, R-X6, R-X8, R-X4; Codex build tasks X1 fixes, X2, X5, X3. Claude: X5/X3 (if Codex stays idle), A1 audit.
