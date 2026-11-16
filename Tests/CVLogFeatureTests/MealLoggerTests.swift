@@ -72,7 +72,10 @@ final class MealLoggerTests: XCTestCase {
             carbohydratesPer100g: Decimal(string: "46.5")!,
             fatPer100g: Decimal(string: "1.6")!,
             fiberPer100g: Decimal(string: "4.8")!,
-            servings: [Serving(id: "roti", name: "One Roti (TEST VALUE)", grams: Decimal(string: "50")!)],
+            servings: [
+                Serving(id: "roti", name: "One Roti (TEST VALUE)", grams: Decimal(string: "50")!),
+                Serving(id: "small", name: "1 small roti (TEST VALUE)", grams: Decimal(string: "27")!),
+            ],
             sourceProvenance: "TEST VALUE",
             databaseVersion: "test-1.0.0"
         )
@@ -80,6 +83,10 @@ final class MealLoggerTests: XCTestCase {
         XCTAssertEqual(
             MealFormatting.amount(.servings(count: Decimal(2), servingID: "roti"), food: roti),
             "2 x One Roti (TEST VALUE)"
+        )
+        XCTAssertEqual(
+            MealFormatting.amount(.servings(count: Decimal(2), servingID: "small"), food: roti),
+            "2 x small roti (TEST VALUE)"
         )
         XCTAssertEqual(
             MealFormatting.amount(.grams(Decimal(string: "75.5")!), food: roti),

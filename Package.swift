@@ -36,7 +36,8 @@ let package = Package(
         .testTarget(name: "CVLogFeatureTests", dependencies: ["CVLogFeature"]),
         .testTarget(
             name: "CVPersistenceTests",
-            dependencies: ["CVPersistence", "CVDomain"]
+            dependencies: ["CVPersistence", "CVDomain"],
+            resources: [.copy("Fixtures")]
         )
     ],
     swiftLanguageModes: [.v6]

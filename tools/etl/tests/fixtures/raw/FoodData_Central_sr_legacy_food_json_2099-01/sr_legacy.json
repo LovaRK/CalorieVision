@@ -1,0 +1,77 @@
+{
+ "SRLegacyFoods": [
+  {
+   "fdcId": 3001,
+   "description": "Rice, white, cooked (TEST VALUE)",
+   "foodCategory": {
+    "description": "Cereal Grains"
+   },
+   "foodNutrients": [
+    {
+     "nutrient": {
+      "number": "208",
+      "name": "Energy",
+      "unitName": "kcal"
+     },
+     "amount": 130
+    },
+    {
+     "nutrient": {
+      "number": "203",
+      "name": "Protein",
+      "unitName": "g"
+     },
+     "amount": 2.69
+    },
+    {
+     "nutrient": {
+      "number": "205",
+      "name": "Carbohydrate, by difference",
+      "unitName": "g"
+     },
+     "amount": 28.17
+    },
+    {
+     "nutrient": {
+      "number": "204",
+      "name": "Total lipid (fat)",
+      "unitName": "g"
+     },
+     "amount": 0.28
+    },
+    {
+     "nutrient": {
+      "number": "291",
+      "name": "Fiber, total dietary",
+      "unitName": "g"
+     },
+     "amount": 0.4
+    }
+   ],
+   "foodPortions": [
+    {
+     "id": 41,
+     "value": 1.0,
+     "amount": 1.0,
+     "measureUnit": {
+      "name": "undetermined"
+     },
+     "modifier": "cup",
+     "gramWeight": 158,
+     "sequenceNumber": 1
+    },
+    {
+     "id": 42,
+     "value": 0.0,
+     "amount": 0.0,
+     "measureUnit": {
+      "name": "undetermined"
+     },
+     "modifier": "zero weight",
+     "gramWeight": 0,
+     "sequenceNumber": 2
+    }
+   ]
+  }
+ ]
+}

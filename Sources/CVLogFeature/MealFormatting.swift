@@ -16,7 +16,12 @@ public enum MealFormatting {
         case .grams(let grams):
             return grams.formatted(.number.precision(.fractionLength(1))) + " g"
         case .servings(let count, let servingID):
-            let name = food.servings.first { $0.id == servingID }?.name ?? servingID.rawValue
+            var name = food.servings.first { $0.id == servingID }?.name ?? servingID.rawValue
+            // USDA portion names usually start with "1 " ("1 small chappatti or roti");
+            // drop it so "2 x 1 small ..." reads "2 x small ...".
+            if name.hasPrefix("1 ") {
+                name.removeFirst(2)
+            }
             return count.formatted(.number.precision(.fractionLength(0))) + " x " + name
         }
     }

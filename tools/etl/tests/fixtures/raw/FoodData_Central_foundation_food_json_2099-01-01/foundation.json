@@ -1,0 +1,74 @@
+{
+ "FoundationFoods": [
+  {
+   "fdcId": 2001,
+   "description": "Hummus, Atwater only (TEST VALUE)",
+   "foodCategory": {
+    "description": "Legumes"
+   },
+   "foodNutrients": [
+    {
+     "nutrient": {
+      "number": "958",
+      "name": "Energy",
+      "unitName": "kcal"
+     },
+     "amount": 229
+    },
+    {
+     "nutrient": {
+      "number": "203",
+      "name": "Protein",
+      "unitName": "g"
+     },
+     "amount": 7.35
+    },
+    {
+     "nutrient": {
+      "number": "205",
+      "name": "Carbohydrate, by difference",
+      "unitName": "g"
+     },
+     "amount": 14.9
+    },
+    {
+     "nutrient": {
+      "number": "204",
+      "name": "Total lipid (fat)",
+      "unitName": "g"
+     },
+     "amount": 15.9
+    },
+    {
+     "nutrient": {
+      "number": "291",
+      "name": "Fiber, total dietary",
+      "unitName": "g"
+     },
+     "amount": 5.4
+    },
+    {
+     "nutrient": {
+      "number": "957",
+      "name": "Energy (Atwater General Factors)",
+      "unitName": "kcal"
+     },
+     "amount": 237
+    }
+   ],
+   "foodPortions": [
+    {
+     "id": 31,
+     "value": 2.0,
+     "amount": 2.0,
+     "measureUnit": {
+      "name": "tablespoon"
+     },
+     "modifier": "",
+     "gramWeight": 33.9,
+     "sequenceNumber": 1
+    }
+   ]
+  }
+ ]
+}

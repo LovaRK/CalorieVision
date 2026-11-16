@@ -1,5 +1,6 @@
 import SwiftUI
 import CVDomain
+import CVLogFeature
 
 struct LogFlowView: View {
     enum Route: Hashable {
@@ -7,24 +8,34 @@ struct LogFlowView: View {
         case result(food: FoodRecord, amount: NutritionAmount)
     }
 
+    @Environment(MealStore.self) private var store
     @State private var path: [Route] = []
     @State private var searchText = ""
+    @State private var results: [FoodRecord] = []
     @State private var showSaved = false
-
-    private var filteredFoods: [FoodRecord] {
-        guard !searchText.isEmpty else { return FoodCatalog.foods }
-        return FoodCatalog.foods.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
-    }
 
     var body: some View {
         NavigationStack(path: $path) {
-            List(filteredFoods, id: \.id) { food in
+            List(results, id: \.id) { food in
                 NavigationLink(value: Route.amount(food)) {
-                    Text(food.name)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(food.name)
+                        Text(MealFormatting.kcal(food.kilocaloriesPer100g) + " kcal per 100 g")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .overlay {
+                if results.isEmpty, !searchText.trimmingCharacters(in: .whitespaces).isEmpty {
+                    ContentUnavailableView.search(text: searchText)
                 }
             }
             .navigationTitle("Choose Food")
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search foods")
+            .task(id: searchText) {
+                results = store.searchFoods(searchText)
+            }
             .navigationDestination(for: Route.self) { route in
                 switch route {
                 case .amount(let food):

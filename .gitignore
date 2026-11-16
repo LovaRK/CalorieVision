@@ -7,3 +7,7 @@ xcuserdata/
 build/
 DerivedData/
 Package.resolved
+
+# USDA raw downloads (~270 MB); rebuild instructions in tools/etl/README.md
+tools/etl/data/raw/
+__pycache__/

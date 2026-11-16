@@ -1,0 +1,30 @@
+{
+ "note": "TEST VALUES ONLY",
+ "foods": [
+  {
+   "fdc_id": 1001,
+   "display_name": "Roti / Chapati (TEST VALUE)",
+   "aliases": [
+    "roti",
+    "chapati",
+    "Chapati "
+   ]
+  },
+  {
+   "fdc_id": 3001,
+   "display_name": "Rice, white, cooked (TEST VALUE)",
+   "aliases": [
+    "rice",
+    "chawal"
+   ]
+  },
+  {
+   "fdc_id": 1002,
+   "display_name": "Dal (TEST VALUE)",
+   "aliases": [
+    "dal",
+    "daal"
+   ]
+  }
+ ]
+}

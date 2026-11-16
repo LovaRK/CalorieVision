@@ -52,7 +52,7 @@ public final class MealStore {
     }
 
     public func relog(_ meal: MealEntry) throws {
-        guard let currentFood = foodRepository.food(id: meal.food.id) else {
+        guard let currentFood = try foodRepository.food(id: meal.food.id) else {
             throw MealLoggingError.foodNotFound(meal.food.id)
         }
         let newMeal = try logger.makeMeal(food: currentFood, amount: meal.amount)
@@ -67,6 +67,17 @@ public final class MealStore {
 
     public func preview(food: FoodRecord, amount: NutritionAmount) -> NutritionResult? {
         logger.preview(food: food, amount: amount)
+    }
+
+    /// Foods matching `query` (featured foods when empty). A catalog failure
+    /// is surfaced in `storeError` and yields no results instead of crashing.
+    public func searchFoods(_ query: String, limit: Int = 50) -> [FoodRecord] {
+        do {
+            return try foodRepository.search(query, limit: limit)
+        } catch {
+            storeError = error.localizedDescription
+            return []
+        }
     }
 
     /// Reloads meals from the repository. Clears `storeError` on success.

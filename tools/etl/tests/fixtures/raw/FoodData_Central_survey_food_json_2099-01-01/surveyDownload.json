@@ -1,0 +1,187 @@
+{
+ "SurveyFoods": [
+  {
+   "fdcId": 1001,
+   "description": "Bread, chappatti or roti (TEST VALUE)",
+   "wweiaFoodCategory": {
+    "wweiaFoodCategoryDescription": "Breads"
+   },
+   "foodNutrients": [
+    {
+     "nutrient": {
+      "number": "208",
+      "name": "Energy",
+      "unitName": "kcal"
+     },
+     "amount": 299
+    },
+    {
+     "nutrient": {
+      "number": "203",
+      "name": "Protein",
+      "unitName": "g"
+     },
+     "amount": 7.85
+    },
+    {
+     "nutrient": {
+      "number": "205",
+      "name": "Carbohydrate, by difference",
+      "unitName": "g"
+     },
+     "amount": 46.1
+    },
+    {
+     "nutrient": {
+      "number": "204",
+      "name": "Total lipid (fat)",
+      "unitName": "g"
+     },
+     "amount": 9.2
+    },
+    {
+     "nutrient": {
+      "number": "291",
+      "name": "Fiber, total dietary",
+      "unitName": "g"
+     },
+     "amount": 9.7
+    }
+   ],
+   "foodPortions": [
+    {
+     "id": 11,
+     "portionDescription": "Quantity not specified",
+     "gramWeight": 40,
+     "sequenceNumber": 1
+    },
+    {
+     "id": 12,
+     "portionDescription": "1 medium chappatti or roti (7\")",
+     "gramWeight": 40,
+     "sequenceNumber": 2
+    },
+    {
+     "id": 13,
+     "portionDescription": "1 surface inch",
+     "gramWeight": 1,
+     "sequenceNumber": 3
+    },
+    {
+     "id": 14,
+     "portionDescription": "1 large chappatti or roti (8\")",
+     "gramWeight": 52.5,
+     "sequenceNumber": 4
+    },
+    {
+     "id": 15,
+     "portionDescription": "Guideline amount per slice",
+     "gramWeight": 30,
+     "sequenceNumber": 5
+    }
+   ]
+  },
+  {
+   "fdcId": 1002,
+   "description": "Dal (TEST VALUE)",
+   "wweiaFoodCategory": {
+    "wweiaFoodCategoryDescription": "Legumes"
+   },
+   "foodNutrients": [
+    {
+     "nutrient": {
+      "number": "208",
+      "name": "Energy",
+      "unitName": "kcal"
+     },
+     "amount": 145
+    },
+    {
+     "nutrient": {
+      "number": "203",
+      "name": "Protein",
+      "unitName": "g"
+     },
+     "amount": 8.6
+    },
+    {
+     "nutrient": {
+      "number": "205",
+      "name": "Carbohydrate, by difference",
+      "unitName": "g"
+     },
+     "amount": 19.2
+    },
+    {
+     "nutrient": {
+      "number": "204",
+      "name": "Total lipid (fat)",
+      "unitName": "g"
+     },
+     "amount": 4.31
+    },
+    {
+     "nutrient": {
+      "number": "291",
+      "name": "Fiber, total dietary",
+      "unitName": "g"
+     },
+     "amount": 7.5
+    }
+   ],
+   "foodPortions": [
+    {
+     "id": 21,
+     "portionDescription": "1 cup",
+     "gramWeight": 240,
+     "sequenceNumber": 1
+    }
+   ]
+  },
+  {
+   "fdcId": 1003,
+   "description": "Mystery food without fiber (TEST VALUE)",
+   "foodNutrients": [
+    {
+     "nutrient": {
+      "number": "208",
+      "name": "Energy",
+      "unitName": "kcal"
+     },
+     "amount": 100
+    },
+    {
+     "nutrient": {
+      "number": "203",
+      "name": "Protein",
+      "unitName": "g"
+     },
+     "amount": 1
+    },
+    {
+     "nutrient": {
+      "number": "205",
+      "name": "Carbohydrate, by difference",
+      "unitName": "g"
+     },
+     "amount": 1
+    },
+    {
+     "nutrient": {
+      "number": "204",
+      "name": "Total lipid (fat)",
+      "unitName": "g"
+     },
+     "amount": 1
+    }
+   ],
+   "foodPortions": []
+  },
+  {
+   "fdcId": 1004,
+   "description": "No nutrients (TEST VALUE)",
+   "foodNutrients": [],
+   "foodPortions": []
+  }
+ ]
+}
