@@ -97,3 +97,11 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
   - A. NEW bug: `MealStore.saveDailyGoal` puts validation errors into `storeError`, so after cancelling the goal sheet the app-wide storage warning banner shows "Calories must be between 500 and 10,000 kcal." (confirmed in Simulator). Validation errors must not set `storeError`; only storage failures should.
   - B. Fix 4 incomplete: `App/EditMealView.swift` still has 8 lines > 120 chars and 9 semicolon-packed lines (init, body, sheets, save/delete, FoodPicker). `TodayView.swift` OK apart from indentation inside `Form`/`.toolbar`.
   - Minor: when editing, the amount sheet footer says "Same amount as last time." — should say e.g. "Current amount for this meal."
+
+### 2026-11-16 17:15 · DONE · Codex
+- Task: Fix follow-up daily-tracking review findings
+- Branch: agent/codex/review-fixes
+- Commits: f2ac85f, 2726a42
+- Evidence: `swift test` → XCTest 90 executed, 0 failures; Swift Testing 29 + 20 passed, 1 benchmark skipped; iPhone 17 simulator build → BUILD SUCCEEDED, 0 Swift warnings.
+- Fixed: validation failures no longer populate `storeError`; invalid-goal test asserts no storage banner state; edited amount footer identifies the current meal; Edit Meal formatting improved.
+- Not verified: interactive simulator walkthrough of the revised validation banner and wording; real-iPhone checks.
