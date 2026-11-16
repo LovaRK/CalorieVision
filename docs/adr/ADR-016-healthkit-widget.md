@@ -1,6 +1,6 @@
 # ADR-016 — Apple Health export and Today widget (v1)
 
-- **Status:** Accepted for v1 (Health permission flow and widget display not yet verified; see below)
+- **Status:** Accepted for v1 (Health permission, write and delete verified in the Simulator; edit path and widget display not yet verified)
 - **Date:** 2026-11-16
 
 ## Decision
@@ -33,6 +33,11 @@ reload. Both features hang off it, and neither can affect saving.
   need a real Team and provisioning** (HealthKit capability and the App Group registered
   to an App ID). That is an Apple-account decision left to the owner.
 - Added `NSHealthUpdateUsageDescription`. No `NSHealthShareUsageDescription` (nothing is read).
+
+## Lessons
+
+- HealthKit throws (app crash) if `requestAuthorization` is asked to share an `HKCorrelationType`.
+  Request only the quantity types; a food correlation is saved under its samples' permissions.
 
 ## Consequences
 

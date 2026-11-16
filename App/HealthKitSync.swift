@@ -1,5 +1,6 @@
 import Foundation
 import HealthKit
+import OSLog
 import Observation
 import CVDomain
 import CVLogFeature
@@ -10,6 +11,8 @@ import CVLogFeature
 @MainActor
 @Observable
 final class HealthKitSync {
+    private static let log = Logger(subsystem: "com.plovark.calorievision", category: "health")
+
     enum State: Equatable {
         case unavailable
         case off
@@ -57,16 +60,23 @@ final class HealthKitSync {
     }
 
     func enable(store: MealStore) async {
+        Self.log.notice("enable requested, state=\(String(describing: self.state))")
         guard state != .unavailable else { return }
-        let types = Set(Self.writeTypes.compactMap { HKQuantityType($0) } + [HKCorrelationType(.food)])
+        // Only quantity types can be requested: HealthKit throws for a correlation type. A food
+        // correlation is saved under the permissions of the samples it contains.
+        let types = Set(Self.writeTypes.map { HKQuantityType($0) as HKSampleType })
         do {
             try await health.requestAuthorization(toShare: types, read: [])
+            Self.log.notice("authorization request returned")
         } catch {
+            Self.log.error("authorization failed: \(error.localizedDescription)")
             state = .failed(error.localizedDescription)
             return
         }
         // HealthKit does not say whether the user allowed writing; ask the store.
-        guard health.authorizationStatus(for: HKQuantityType(.dietaryEnergyConsumed)) == .sharingAuthorized else {
+        let status = health.authorizationStatus(for: HKQuantityType(.dietaryEnergyConsumed))
+        Self.log.notice("sharing status raw=\(status.rawValue)")
+        guard status == .sharingAuthorized else {
             state = .denied
             return
         }

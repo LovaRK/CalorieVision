@@ -148,3 +148,11 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Simulator: app group container receives `widget-snapshot.json` with today 456 kcal, goal 1800, 7 days (726 / 456 logged); "Save meals to Apple Health" toggle renders on Today.
 - Found and fixed: XcodeGen overwrote entitlements files with empty ones (path without properties) → entitlements now declared in project.yml; builds without entitlements gave "client is not entitled" for the App Group.
 - **Not verified:** (1) tapping the Health toggle in the Simulator did not reach HealthKit (no authorization request in healthd, no setting saved; cause unknown: tap automation or a bug), so Health write/edit/delete against a real Health store is untested; (2) widget never viewed on a Simulator home screen; (3) real iPhone; device builds need a signing Team (HealthKit capability + App Group on an App ID).
+
+### 2026-11-16 17:15 · DONE (follow-up) · Claude Code
+- Task: Debug the unverified Health toggle from the previous DONE entry (ADR-016)
+- Branch: agent/claude/healthkit-widget
+- Root cause: `requestAuthorization(toShare:)` was given `HKCorrelationType(.food)`; HealthKit throws `NSInvalidArgumentException` for correlation types (crash report: `_throwIfAuthorizationDisallowedForSharing:types:`). Fix: request the five quantity types only. Earlier "toggle does nothing" was a mix of that crash and tap automation that needed a drag-style gesture.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 105 / 0 failures, Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS clean build → 0 Swift warnings.
+- Simulator (iPhone 17): toggle → system "Health Access" sheet lists Carbohydrates, Dietary Energy, Fiber, Protein, Total Fat (write only) → Allow → toggle on, `health.enabled` saved. Relog Roti → app recorded it as written; `healthdb_secure.sqlite` held exactly 5 samples: energy 161, protein 4.2, carbs 24.9, fat 5, fiber 5.2. Delete that meal in the app (confirmation) → `quantity_samples` count 0, `health.written` empty, meals 6 → 5. Widget extension registered with the system (`pluginkit`).
+- Not verified: editing a meal's amount (rewrite path; shares remove+save code with the verified delete); widget on a Simulator home screen (long-press gesture did not open edit mode); real iPhone and signing Team.
