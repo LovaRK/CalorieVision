@@ -337,3 +337,20 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 169 / 0 failures (164 + 5 new), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS build → 0 Swift warnings.
 - Simulator (iPhone 17): inserted a row with id `damaged-row` and broken JSON next to the 5 real meals → launch shows the 5 meals' totals (1,356 kJ, 4 today) and chart with the banner "1 saved meal could not be read and is not shown. The rest of your history is safe. (id: damaged-row)"; the row was kept in the database, then removed by hand.
 - Not verified: History list screen (same data source), VoiceOver, real iPhone.
+
+### 2026-11-16 18:30 · CLAIM · Claude Code
+- Task: X4 — more curated Indian foods (names/aliases mapped to existing USDA records; no new nutrition values)
+- Branch: agent/claude/indian-foods (based on main 1f33736). Codex's `agent/codex/indian-foods` worktree has 0 commits after 70+ minutes; taking over, Codex should drop it.
+- Files: tools/etl/indian_seed.json, tools/etl/tests, App/Resources/nutrition.sqlite (rebuilt), docs/data-sources.md
+- Reviewer: Codex
+
+### 2026-11-16 18:34 · DONE · Claude Code
+- Task: X4 — more curated Indian/everyday foods (names/aliases only), taken over from Codex's queue
+- Branch: agent/claude/indian-foods (based on main 1f33736)
+- Files: `tools/etl/indian_seed.json` (+63 entries, 10 aliases added to existing entries; original one-line style kept), rebuilt `App/Resources/nutrition.sqlite`, new `tools/etl/tests/test_seed_integrity.py`, `docs/data-sources.md`, status, CODEX_TASKS.
+- Evidence: `python3 -I -m unittest discover -s tools/etl/tests` → Ran 20 tests OK (12 + 8 new); `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 169 / 0 failures, Swift Testing 29 + 1 + 20 passed; iOS build → 0 Swift warnings and the bundled database is byte-identical to `App/Resources/nutrition.sqlite`.
+- Database integrity (old vs new): foods 12,863 → 12,863; removed 0, added 0; nutrition values changed 0; serving rows lost 0; curated 68 → 131.
+- New entries: 63 (57 strong, 6 weak/proxy: mutton curry, aloo tikki, ice cream for kulfi, lemonade for nimbu pani, brown sugar for jaggery, lassi via liquid yogurt). Each maps to an existing USDA `fdc_id`; each weak one has a note; all ids verified to exist; no alias clashes.
+- Judgement call: tofu entry initially included "soya paneer" aliases; USDA "Soybean curd" is plain soft tofu (61 kcal/100 g) and firm tofu is denser, so those aliases were dropped and a note added.
+- Simulator (iPhone 17): Log › search "kulfi" → "Ice cream (kulfi proxy) · 925 kJ per 100 g" (221 kcal).
+- Not verified: Telugu/Hindi/Tamil/Malayalam transliterations by a native speaker (written from my own knowledge; flagged for the owner); search ranking on a real device.

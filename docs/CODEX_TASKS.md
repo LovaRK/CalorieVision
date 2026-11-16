@@ -118,3 +118,10 @@ Do one task at a time, in the order given. If blocked, park it (WORK_PLAN §4.8)
 - Check: can a damaged row still leak into totals, trend, export or the widget? Is any code path still calling the strict `allMeals()` where the lenient one is needed (grep)? Is the banner wording safe and honest? Does a damaged row ever get overwritten or deleted by a later write?
 - Output as in R-C1, branch `agent/codex/review-x8`.
 
+## R-X4 — Review Claude's X4 (more Indian foods; taken over from Codex)
+- Review branch `agent/claude/indian-foods` (read-only; diff `main...agent/claude/indian-foods`). The binary `App/Resources/nutrition.sqlite` was rebuilt with `python3 tools/etl/build_nutrition_db.py` from the local raw USDA zips (no download).
+- Do the spot-check from your own brief: pick 10 new entries and compare the display name, aliases and `match` with the USDA name in the database (`SELECT source_name, kcal_per_100g FROM food WHERE fdc_id = ?`). The mapping table is in the DONE log entry.
+- Verify: no existing food's nutrition changed (compare with `git show main:App/Resources/nutrition.sqlite`), curated 68 → 131, proxies are named as proxies, Telugu/Hindi transliterations look correct to you (flag any doubt; none was reviewed by a native speaker).
+- Re-run: `python3 -I -m unittest discover -s tools/etl/tests` (expect 20), `swift test` once, iOS build.
+- Output as in R-C1, branch `agent/codex/review-x4`.
+

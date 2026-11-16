@@ -19,8 +19,15 @@ hashes of the extracted JSON are stored in the database's `data_source` table.
 
 ## Curated names and aliases
 
-`tools/etl/indian_seed.json` (display names and search aliases) is original work for
-this project. It contains no nutrition values.
+`tools/etl/indian_seed.json` (display names, search aliases, and Hindi/Telugu/Tamil/Malayalam transliterated
+search terms) is original work for this project. It contains no nutrition values: every entry points at a real
+USDA record by `fdc_id`. 131 foods are curated (68 at the start, +63 in X4). Each new entry carries `match`:
+- `strong`: USDA has this food or ingredient itself (for example "Vada", "Buttermilk", "Tamarind", "Cilantro, raw").
+- `weak`: a proxy, always with a `note` saying why it is only approximate (ice cream for kulfi, brown sugar for
+  jaggery, plain liquid yogurt for lassi, a US lamb-with-gravy dish for mutton curry, a US potato patty for aloo tikki,
+  lemonade for nimbu pani). Proxy names say so ("Ice cream (kulfi proxy)").
+Tests (`tools/etl/tests/test_seed_integrity.py`) check that every entry is unique, has a note if weak, and is found
+first by each of its aliases using the app's real search query.
 
 ## Not used
 

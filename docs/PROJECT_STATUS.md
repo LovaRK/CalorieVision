@@ -17,7 +17,7 @@ How the % is calculated: weighted capabilities × completion (table 2). First re
 
 | # | Capability | Weight (full PRD) | Status | Done |
 |---|---|---|---|---|
-| 1 | Nutrition truth: Decimal calculator + USDA data + Indian seed | 12 | Done; Indian dish list still small (68 curated) | 85% |
+| 1 | Nutrition truth: Decimal calculator + USDA data + Indian seed | 12 | Done; 131 curated Indian/everyday foods (63 added in X4, 6 are labelled proxies) | 93% |
 | 2 | Manual logging: search, grams/servings, save, history, relog | 10 | Done (incl. logging a meal for an earlier time) | 100% |
 | 3 | Barcode + nutrition-label OCR | 8 | Label OCR verified; barcode **not tested on a real iPhone**; no packaged-food DB | 80% |
 | 4 | Photo recognition (cascade + Apple classifier) | 12 | Works end to end; generic model, no accuracy benchmark, not device-tested | 50% |
