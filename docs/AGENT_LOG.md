@@ -262,3 +262,18 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Simulator (iPhone 17): Log › Roti / Chapati › Continue → save screen shows **When**; the calendar greys out every future day; chose Nov 15, saved → DB row `created_at` 2026-11-15 17:52 (yesterday), 81 kcal; Today stays 0.
 - Not verified: the Edit Meal picker in the UI (logic covered by tests), VoiceOver on the picker, template/Siri paths (they still log "now").
 - Next: Codex review R-C4. Points (+0.5) only after `ACCEPTED` and merge.
+
+### 2026-11-16 17:36 · CLAIM · Claude Code
+- Task: C3 — App Intents / Siri ("calories today", "log last meal again")
+- Branch: agent/claude/app-intents (stacked on agent/claude/onboarding-a11y)
+- Files: App/AppComposition.swift (new), App/CalorieVisionApp.swift, App/AppIntents.swift (new), Sources/CVLogFeature/SpokenSummary.swift (new), Tests/CVLogFeatureTests/SpokenSummaryTests.swift (new), docs/adr/ADR-019*.md, PROJECT_STATUS, AGENT_LOG
+- Reviewer: Codex
+
+### 2026-11-16 17:38 · DONE · Claude Code
+- Task: C3 — Siri/Shortcuts App Intents + shared app composition (ADR-019)
+- Branch: agent/claude/app-intents (stacked on onboarding-a11y, which is stacked on settings-export)
+- Files: new `App/AppComposition.swift`, `App/AppIntents.swift`, `Sources/CVLogFeature/SpokenSummary.swift`, `Tests/CVLogFeatureTests/SpokenSummaryTests.swift`, ADR-019; edits `App/CalorieVisionApp.swift` (now thin), `MealStore.swift`, docs.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 118 / 0 failures (112 + 6 new), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS build → 0 Swift warnings (first build had 1: deprecated `requestConfirmation(result:)`, replaced with `requestConfirmation(actionName:dialog:)`); built app contains `Metadata.appintents` with both intents and 4 phrases.
+- Not verified: running either intent through Siri/Shortcuts (not driven); the app still launches and works after the composition move was checked only by the build and unit tests, not by a new Simulator walkthrough (next step before merge); real iPhone.
+- Smoke test after the composition move (iPhone 17): app launches, Today renders, no crash report, widget snapshot rewritten at launch. Not exercised: logging a meal through the new composition in the UI (covered by the build and unit tests only).
+- Next: Codex review R-C3. Points (+2.0) only after `ACCEPTED`.

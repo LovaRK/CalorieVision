@@ -155,6 +155,19 @@ public final class MealStore {
         DailyNutritionSummary(meals: meals.filter { calendar.isDate($0.createdAt, inSameDayAs: now()) })
     }
 
+    /// What Siri says about today (ADR-019).
+    public func spokenTodaySummary(calendar: Calendar = .current) -> String {
+        let today = meals.filter { calendar.isDate($0.createdAt, inSameDayAs: now()) }
+        return SpokenSummary.today(
+            kilocalories: DailyNutritionSummary(meals: today).kilocalories,
+            mealCount: today.count,
+            goal: dailyGoal.kilocalories
+        )
+    }
+
+    /// The most recently logged meal, if any (newest first).
+    public var lastMeal: MealEntry? { meals.first }
+
     /// The last seven local calendar days ending today, oldest first (ADR-015).
     public func weeklyTrend(calendar: Calendar = .current) -> WeeklyTrend {
         WeeklyTrend(meals: meals, endingOn: now(), calendar: calendar)
