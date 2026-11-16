@@ -1,9 +1,11 @@
+import CVDomain
+
 /// Errors thrown by `NutritionCalculator` for invalid input.
 public enum NutritionCalculatorError: Error, Sendable, Equatable {
     case negativeAmount
     case nonPositiveServingCount
-    case unknownServingID(String)
-    case nonPositiveServingGrams(String)
+    case unknownServingID(ServingID)
+    case nonPositiveServingGrams(ServingID)
     case invalidFoodRecord(String)
 }
 

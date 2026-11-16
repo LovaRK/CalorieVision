@@ -3,4 +3,7 @@
 .DS_Store
 xcuserdata/
 *.xcodeproj
+*.xcworkspace
+build/
+DerivedData/
 Package.resolved

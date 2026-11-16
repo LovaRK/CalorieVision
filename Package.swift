@@ -10,16 +10,19 @@ let package = Package(
     products: [
         .library(name: "CalorieVisionKit", targets: ["CVDomain", "CVNutrition"]),
         .library(name: "CVDomain", targets: ["CVDomain"]),
-        .library(name: "CVNutrition", targets: ["CVNutrition"])
+        .library(name: "CVNutrition", targets: ["CVNutrition"]),
+        .library(name: "CVLogFeature", targets: ["CVLogFeature"])
     ],
     targets: [
         .target(name: "CVDomain"),
         .target(name: "CVNutrition", dependencies: ["CVDomain"]),
+        .target(name: "CVLogFeature", dependencies: ["CVDomain", "CVNutrition"]),
         .testTarget(
             name: "CVNutritionTests",
             dependencies: ["CVNutrition", "CVDomain"],
             resources: [.copy("Fixtures")]
-        )
+        ),
+        .testTarget(name: "CVLogFeatureTests", dependencies: ["CVLogFeature"])
     ],
     swiftLanguageModes: [.v6]
 )

@@ -1,0 +1,107 @@
+import Foundation
+import XCTest
+import CVDomain
+import CVLogFeature
+
+final class MealStoreTests: XCTestCase {
+
+    private func makeFood(
+        id: String = "test-food",
+        name: String = "Test Food (TEST VALUE)",
+        kcal: String = "200"
+    ) -> FoodRecord {
+        FoodRecord(
+            id: FoodID(id),
+            name: name,
+            kilocaloriesPer100g: Decimal(string: kcal)!,
+            proteinPer100g: Decimal(string: "10")!,
+            carbohydratesPer100g: Decimal(string: "20")!,
+            fatPer100g: Decimal(string: "5")!,
+            fiberPer100g: Decimal(string: "2")!,
+            servings: [],
+            sourceProvenance: "TEST VALUE",
+            databaseVersion: "test-1.0.0"
+        )
+    }
+
+    @MainActor
+    func testLogAddsMealWithCorrectResult() throws {
+        let fixed = Date(timeIntervalSince1970: 1000)
+        let store = MealStore(logger: MealLogger(now: { fixed }))
+
+        try store.log(food: makeFood(), amount: .grams(150))
+
+        XCTAssertEqual(store.meals.count, 1)
+        XCTAssertEqual(store.meals[0].result.kilocalories, Decimal(string: "300"))
+        XCTAssertEqual(store.meals[0].createdAt, fixed)
+    }
+
+    @MainActor
+    func testRelogUsesCurrentFoodNotSnapshot() throws {
+        let current = makeFood(name: "Current (TEST VALUE)", kcal: "400")
+        let store = MealStore(
+            foodRepository: InMemoryFoodRepository(foods: [current]),
+            logger: MealLogger(now: { Date(timeIntervalSince1970: 1000) })
+        )
+
+        // Log a snapshot whose numbers differ from the current food (same id).
+        let snapshot = makeFood(name: "Old Snapshot (TEST VALUE)", kcal: "200")
+        try store.log(food: snapshot, amount: .grams(100))
+        let meal = store.meals[0]
+        XCTAssertEqual(meal.result.kilocalories, Decimal(string: "200"))
+
+        try store.relog(meal)
+
+        XCTAssertEqual(store.meals.count, 2)
+        XCTAssertEqual(store.meals[1].result.kilocalories, Decimal(string: "400"))
+        XCTAssertEqual(store.meals[1].food.name, "Current (TEST VALUE)")
+    }
+
+    @MainActor
+    func testRelogThrowsWhenFoodMissing() throws {
+        let store = MealStore(logger: MealLogger(now: { Date(timeIntervalSince1970: 1000) }))
+        try store.log(food: makeFood(), amount: .grams(100))
+        let meal = store.meals[0]
+
+        do {
+            try store.relog(meal)
+            XCTFail("expected a foodNotFound error")
+        } catch {
+            XCTAssertEqual(error as? MealLoggingError, .foodNotFound(meal.food.id))
+        }
+    }
+
+    @MainActor
+    func testLogThrowsOnNegativeAmount() {
+        let store = MealStore(logger: MealLogger(now: { Date(timeIntervalSince1970: 1000) }))
+
+        do {
+            try store.log(food: makeFood(), amount: .grams(-5))
+            XCTFail("expected an error for a negative amount")
+        } catch {
+            // expected
+        }
+    }
+
+    @MainActor
+    func testMealsSortedNewestFirst() throws {
+        let clock = SequenceClock([
+            Date(timeIntervalSince1970: 1000),
+            Date(timeIntervalSince1970: 2000)
+        ])
+        let store = MealStore(logger: MealLogger(now: { clock.next() }))
+
+        try store.log(food: makeFood(), amount: .grams(100))
+        try store.log(food: makeFood(), amount: .grams(100))
+
+        XCTAssertEqual(store.meals.count, 2)
+        XCTAssertEqual(store.meals[0].createdAt, Date(timeIntervalSince1970: 2000))
+        XCTAssertEqual(store.meals[1].createdAt, Date(timeIntervalSince1970: 1000))
+    }
+
+    private final class SequenceClock: @unchecked Sendable {
+        private var values: [Date]
+        init(_ values: [Date]) { self.values = values }
+        func next() -> Date { values.isEmpty ? Date() : values.removeFirst() }
+    }
+}

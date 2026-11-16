@@ -1,7 +1,7 @@
 import Foundation
 
 /// Canonical food record with per-100g nutrition facts.
-public struct FoodRecord: Sendable, Codable, Equatable {
+public struct FoodRecord: Sendable, Codable, Equatable, Hashable {
     public let id: FoodID
     public let name: String
     public let kilocaloriesPer100g: Decimal

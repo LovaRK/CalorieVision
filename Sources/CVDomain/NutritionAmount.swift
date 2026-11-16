@@ -1,9 +1,9 @@
 import Foundation
 
 /// The amount of a food to calculate nutrition for.
-public enum NutritionAmount: Sendable, Equatable {
+public enum NutritionAmount: Sendable, Equatable, Hashable {
     case grams(Decimal)
-    case servings(count: Decimal, servingID: String)
+    case servings(count: Decimal, servingID: ServingID)
 }
 
 extension NutritionAmount: Codable {
@@ -14,7 +14,7 @@ extension NutritionAmount: Codable {
 
     private struct ServingPayload: Codable {
         let count: Decimal
-        let servingID: String
+        let servingID: ServingID
     }
 
     public init(from decoder: Decoder) throws {

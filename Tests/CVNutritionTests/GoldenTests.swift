@@ -29,13 +29,23 @@ struct GoldenTests {
         }
     }
 
-    private static let cases: [GoldenCase] = {
-        let url = Bundle.module.url(forResource: "golden_cases", withExtension: "json", subdirectory: "Fixtures")!
-        let data = try! Data(contentsOf: url)
-        return try! JSONDecoder().decode(GoldenFixture.self, from: data).cases
-    }()
+    private enum FixtureError: Error {
+        case missingFixture
+    }
 
-    @Test(arguments: cases)
+    private static func loadCases() throws -> [GoldenCase] {
+        guard let url = Bundle.module.url(
+            forResource: "golden_cases",
+            withExtension: "json",
+            subdirectory: "Fixtures"
+        ) else {
+            throw FixtureError.missingFixture
+        }
+        let data = try Data(contentsOf: url)
+        return try JSONDecoder().decode(GoldenFixture.self, from: data).cases
+    }
+
+    @Test(arguments: try loadCases())
     func check(_ c: GoldenCase) throws {
         let calculator = NutritionCalculator()
 
@@ -58,6 +68,8 @@ struct GoldenTests {
             } catch {
                 #expect((error as? NutritionCalculatorError)?.errorCode == expectedError)
             }
+        } else {
+            Issue.record("golden case has neither expected nor expectedError: \(c.name)")
         }
     }
 }
