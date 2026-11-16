@@ -51,3 +51,10 @@ Do one task at a time, in the order given. If blocked, park it (WORK_PLAN §4.8)
 - Check: does the privacy manifest match what the code actually uses (grep for UserDefaults, file timestamps, boot time, disk space APIs)? Does onboarding show again after the first finish? Is any claim in onboarding or ADR untrue (e.g. "no network")? Anything that traps a VoiceOver user?
 - Output as in R-C1, branch `agent/codex/review-c2`.
 
+## R-C3 — Review Claude's C3 (App Intents)
+- Review branch `agent/claude/app-intents` (read-only; stacked on `agent/claude/onboarding-a11y`; diff `agent/claude/onboarding-a11y...agent/claude/app-intents`). Do R-C1 and R-C2 first.
+- Scope: `App/AppComposition.swift` (moved out of `CalorieVisionApp.swift`; check nothing was lost: in-memory fallback, problems message, widget publish, Health hook, eraser), `App/AppIntents.swift`, `Sources/CVLogFeature/SpokenSummary.swift`, `MealStore` additions, `Tests/CVLogFeatureTests/SpokenSummaryTests.swift`, ADR-019.
+- Re-run: `swift build --build-tests`, `swift test` once (expect XCTest 118, 0 failures), iOS build (0 Swift warnings).
+- Check: can the "log again" intent add a meal without the confirmation step? Can it run before the store is ready, or twice at once? Does it behave when storage is in the in-memory fallback? Is any spoken sentence wrong or misleading (over/under goal, singular/plural)?
+- Output as in R-C1, branch `agent/codex/review-c3`.
+

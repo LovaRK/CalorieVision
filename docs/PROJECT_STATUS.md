@@ -24,10 +24,10 @@ How the % is calculated: weighted capabilities × completion (table 2). First re
 | 5 | Personal memory: corrections, favorites, templates | 6 | Done | 85% |
 | 6 | Portion v1: katori/½ cup/tbsp, half pieces, last-used | 8 | Done (no photo-based portions) | 70% |
 | 7 | Portion R&D: piece counting, depth/LiDAR, multi-view | 8 | Not started — needs real iPhone + measured dataset | 0% |
-| 8 | Apple ecosystem: HealthKit, widgets, App Intents, Watch | 8 | HealthKit write (opt-in) + Today widget built; core tested; Health permission, write and delete verified in the Simulator; **edit path and widget on the home screen not yet verified**; no App Intents/Watch; device builds need a signing Team | 35% |
+| 8 | Apple ecosystem: HealthKit, widgets, App Intents, Watch | 8 | HealthKit write (opt-in) + Today widget + Siri/Shortcuts intents built; core tested; Health permission, write and delete verified in the Simulator; **edit path and widget on the home screen not yet verified**; no App Intents/Watch; device builds need a signing Team | 35% |
 | 9 | Sync, accounts, backend | 10 | Not started — needs backend decision | 0% |
 | 10 | macOS / visionOS / Android / Web | 8 | Core package already builds for macOS; no other targets | 5% |
-| — | Cross-cutting: Today totals + goals, onboarding, settings, privacy/export, Hindi/Telugu, accessibility, App Store readiness, CI | 10 | Today totals/goals, meal edit/delete, 7-day calorie trend, settings with data export + delete-all (C1) and onboarding + privacy manifest + large-text pass (C2) done, both awaiting Codex review; remaining scope not started | 45% |
+| — | Cross-cutting: Today totals + goals, onboarding, settings, privacy/export, Hindi/Telugu, accessibility, App Store readiness, CI | 10 | Today totals/goals, meal edit/delete, 7-day calorie trend, settings with data export + delete-all (C1) and onboarding + privacy manifest + large-text pass (C2) done, plus Siri/Shortcuts intents (C3), all awaiting Codex review; remaining scope not started | 45% |
 
 ## 3. Requirements covered (verified)
 
@@ -43,6 +43,7 @@ How the % is calculated: weighted capabilities × completion (table 2). First re
 - Today's local totals, optional calorie/macro goals, and edit/delete meals (ADR-014)
 - Onboarding (once), privacy manifest, large-text fixes (ADR-018)
 - Settings: JSON data export and delete-all-data, tested on real SQLite (ADR-017; Simulator-verified)
+- Siri/Shortcuts: "calories today" and "log last meal again" (asks first), shared app composition (ADR-019; logic tested, Siri run not verified)
 - Opt-in Apple Health export (write-only) and Today widget fed through an App Group snapshot (ADR-016; Health permission/write/delete verified in the Simulator, widget display not yet)
 - Last-7-days calorie chart: local days, unlogged ≠ 0, average over logged days, goal line, tap a bar for a day (ADR-015)
 - iPhone + iPad layouts (iOS 18+)
