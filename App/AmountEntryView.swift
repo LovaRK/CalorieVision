@@ -92,7 +92,7 @@ struct AmountEntryView: View {
                 }
             } footer: {
                 if let lastAmount, amount == lastAmount {
-                    Text("Same amount as last time.")
+                    Text(initialAmount == nil ? "Same amount as last time." : "Current amount for this meal.")
                 }
             }
         }

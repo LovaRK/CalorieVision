@@ -146,6 +146,7 @@ final class MealStoreTests: XCTestCase {
         XCTAssertThrowsError(try store.saveDailyGoal(DailyGoal(kilocalories: 499))) { error in
             XCTAssertEqual(error as? DailyGoalError, .caloriesOutOfRange)
         }
+        XCTAssertNil(store.storeError)
         XCTAssertThrowsError(try store.saveDailyGoal(DailyGoal(proteinGrams: 1_001))) { error in
             XCTAssertEqual(error as? DailyGoalError, .macroOutOfRange)
         }
