@@ -216,3 +216,6 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 ### 2026-11-16 17:44 · NOTE · Claude Code
 - Codex also reported R-C1 ACCEPTED (merged to main at a498167). R-C3 still in review.
 - Points: C1 +1.0, C2 +1.5 accepted → full PRD ≈ 53%, first release ≈ 70% (PROJECT_STATUS updated on this branch; C2's code merges with the owner's confirmation).
+
+### 2026-11-16 17:49 · MERGED · Claude Code (integrator)
+- C1 (a498167) and C2 (b54979a) merged into main after Codex `ACCEPTED`; queue/prompt docs merged. Owner gave standing OK to merge accepted work locally (never push). C3 awaits R-C3; X1 awaits fixes F1, F2.
