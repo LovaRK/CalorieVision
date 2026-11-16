@@ -163,3 +163,24 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Files: docs/DEVICE_TEST_PLAN.md (new), docs/PROJECT_STATUS.md (link), docs/AGENT_LOG.md
 - Evidence: docs only, no code changed; plan checked against ADR-010 (barcode/label), ADR-011 (recognition, benchmark naming `<label>__<name>.jpg`, `CV_BENCHMARK_DIR`), ADR-012 (personal boost), ADR-016 (Health, widget).
 - Not run: nothing in the plan has been executed; it needs the owner's iPhone and a signing Team (an Apple-account decision).
+
+### 2026-11-16 17:21 · CLAIM · Claude Code
+- Task: C1 — settings (units kcal/kJ, g/oz), data export (JSON), delete-all-data
+- Branch: agent/claude/settings-export
+- Files: Sources/CVDomain/*, Sources/CVPersistence/*, Sources/CVLogFeature/MealStore.swift, App/SettingsView.swift, App/ContentView.swift, Tests/*, docs/adr/ADR-017*.md, docs/PROJECT_STATUS.md, docs/AGENT_LOG.md
+- Reviewer: Codex
+
+### 2026-11-16 17:25 · REVIEW (user-relayed, conditional) · Codex
+- Task: Independent review of weekly trends (e744e4e), HealthKit/widget (cc15128), device test plan (15062d9), as relayed by the owner
+- Verdict: no merge-blocking issues. Conditions: real-device signing, widget Home Screen rendering and edited-meal Health rewrite still need device verification (same open items as the DONE entries).
+- Claude's note: relayed text only; Codex's own log entry and commands were not seen. Counted as `ACCEPTED (conditional)`; no points change.
+
+### 2026-11-16 17:25 · DONE · Claude Code
+- Task: C1 — settings screen, data export (JSON), delete-all-data (ADR-017). Unit preferences split off as C1b.
+- Branch: agent/claude/settings-export
+- Files: new `Sources/CVDomain/UserDataExport.swift`, `Sources/CVPersistence/SQLiteUserDataEraser.swift`, `App/SettingsView.swift`, `Tests/CVPersistenceTests/UserDataEraseAndExportTests.swift`, ADR-017; edits to `UserDatabase.swift`, `MealStore.swift`, `HealthKitSync.swift`, `TodayView.swift`, `CalorieVisionApp.swift`, `Package.swift` (test target deps), WORK_PLAN, PROJECT_STATUS, CODEX_TASKS.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 112 / 0 failures (105 + 7 new), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS clean build → 0 Swift warnings.
+- Bugs the new tests caught before commit: (1) erase failed on a foreign key (`barcode_link` → `user_food`), fixed by order; (2) export dropped sub-second time (whole-second ISO 8601), fixed with millisecond format.
+- Simulator (iPhone 17): Settings opens from the gear; Prepare export wrote a file matching the database (5 meals, 1,182 kcal, 1 template, 1 favorite, goal 1,800); Delete all → confirmation → all 7 user tables 0 rows, temp export file removed, widget snapshot reset (0 kcal, no goal), "All data was deleted." shown.
+- Not verified: Share sheet hand-off (ShareLink not driven), Health reset after erase with Health sync on, VoiceOver/Dynamic Type on Settings, real iPhone.
+- Next: review by Codex (brief R-C1 in `docs/CODEX_TASKS.md`). Points (+1.0) count only after `ACCEPTED`.

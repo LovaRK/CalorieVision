@@ -32,6 +32,17 @@ public final class UserDatabase: Sendable {
         try queue.read { db in try Self.migrator.appliedMigrations(db) }
     }
 
+    /// Names of the tables holding user data (everything except GRDB's own bookkeeping).
+    /// Used by a test that keeps `SQLiteUserDataEraser` complete.
+    public func userTableNames() throws -> [String] {
+        try queue.read { db in
+            try String.fetchAll(db, sql: """
+                SELECT name FROM sqlite_master
+                WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'grdb_%'
+                """)
+        }
+    }
+
     static var migrator: DatabaseMigrator {
         var migrator = DatabaseMigrator()
         migrator.registerMigration("v1") { db in

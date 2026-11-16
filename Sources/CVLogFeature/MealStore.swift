@@ -16,6 +16,7 @@ public final class MealStore {
     @ObservationIgnored private let logger: MealLogger
     @ObservationIgnored private let memory: PersonalMemoryRepository
     @ObservationIgnored private let goals: DailyGoalRepository
+    @ObservationIgnored private let eraser: UserDataEraser?
     @ObservationIgnored private let now: @Sendable () -> Date
 
     /// The food catalog (your foods + reference data), for features such as photo
@@ -39,6 +40,7 @@ public final class MealStore {
         foodRepository: FoodRepository,
         memory: PersonalMemoryRepository = InMemoryPersonalMemoryRepository(),
         goals: DailyGoalRepository = InMemoryDailyGoalRepository(),
+        eraser: UserDataEraser? = nil,
         logger: MealLogger = MealLogger(),
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
@@ -46,6 +48,7 @@ public final class MealStore {
         self.foodRepository = foodRepository
         self.memory = memory
         self.goals = goals
+        self.eraser = eraser
         self.logger = logger
         self.now = now
         do {
@@ -139,6 +142,34 @@ public final class MealStore {
     /// Plan for syncing meals to Apple Health; see `HealthSyncPlan`.
     public func healthSyncPlan(written: [UUID: String], since: Date) -> HealthSyncPlan {
         HealthSyncPlan(meals: meals, written: written, since: since)
+    }
+
+    /// Everything the user can export, as JSON (ADR-017).
+    public func exportData() throws -> Data {
+        try UserDataExport(
+            exportedAt: now(), meals: meals, templates: templates,
+            favoriteFoodIDs: favoriteIDs, dailyGoal: dailyGoal
+        ).jsonData()
+    }
+
+    /// Whether this store can erase everything (false when storage could not be opened).
+    public var canEraseAllData: Bool { eraser != nil }
+
+    /// Permanently deletes all of the user's data, all or nothing.
+    public func eraseAllData() throws {
+        guard let eraser else { throw UserDataEraseError.unavailable }
+        do {
+            try eraser.eraseAll()
+        } catch {
+            storeError = error.localizedDescription
+            throw error
+        }
+        meals = []
+        favoriteIDs = []
+        templates = []
+        dailyGoal = DailyGoal()
+        storeError = nil
+        onDataChanged?(self)
     }
 
     public func saveDailyGoal(_ goal: DailyGoal) throws {
@@ -340,5 +371,12 @@ public final class MealStore {
 
     public func clearError() {
         storeError = nil
+    }
+}
+
+public enum UserDataEraseError: Error, Equatable, LocalizedError {
+    case unavailable
+    public var errorDescription: String? {
+        "Your data can't be erased because it isn't being saved on this device right now."
     }
 }

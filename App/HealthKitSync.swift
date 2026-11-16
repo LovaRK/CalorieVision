@@ -86,6 +86,15 @@ final class HealthKitSync {
         await sync(store: store)
     }
 
+    /// After "delete all my data": forget what was written and turn sync off, so a fresh start
+    /// does not try to remove entries for meals that no longer exist. Entries already in Health stay.
+    func resetAfterErase() {
+        defaults.removeObject(forKey: writtenKey)
+        defaults.removeObject(forKey: sinceKey)
+        defaults.set(false, forKey: enabledKey)
+        if state != .unavailable { state = .off }
+    }
+
     /// Stops copying new meals. Entries already in Health are left for the user to manage there.
     func disable() {
         defaults.set(false, forKey: enabledKey)

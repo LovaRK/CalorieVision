@@ -6,6 +6,7 @@ struct TodayView: View {
     @Environment(MealStore.self) private var store
     @Environment(HealthKitSync.self) private var health
     @State private var editingGoals = false
+    @State private var showingSettings = false
 
     var body: some View {
         NavigationStack {
@@ -26,7 +27,15 @@ struct TodayView: View {
                 }
             }
             .navigationTitle("Today")
-            .toolbar { Button("Goals", systemImage: "target") { editingGoals = true } }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Settings", systemImage: "gearshape") { showingSettings = true }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Goals", systemImage: "target") { editingGoals = true }
+                }
+            }
+            .sheet(isPresented: $showingSettings) { SettingsView() }
             .sheet(isPresented: $editingGoals) { DailyGoalEditor(goal: store.dailyGoal) }
         }
     }

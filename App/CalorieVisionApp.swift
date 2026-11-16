@@ -22,6 +22,7 @@ struct CalorieVisionApp: App {
         let userFoods: UserFoodRepository
         let memory: PersonalMemoryRepository
         let goals: DailyGoalRepository
+        var eraser: UserDataEraser?
         do {
             let dbURL = URL.applicationSupportDirectory
                 .appending(path: "CalorieVision", directoryHint: .isDirectory)
@@ -31,6 +32,7 @@ struct CalorieVisionApp: App {
             userFoods = SQLiteUserFoodRepository(database: database)
             memory = SQLitePersonalMemoryRepository(database: database)
             goals = SQLiteDailyGoalRepository(database: database)
+            eraser = SQLiteUserDataEraser(database: database)
         } catch {
             mealRepository = InMemoryMealRepository()
             userFoods = InMemoryUserFoodRepository()
@@ -55,7 +57,8 @@ struct CalorieVisionApp: App {
             repository: mealRepository,
             foodRepository: CombinedFoodRepository(user: userFoods, reference: referenceFoods),
             memory: memory,
-            goals: goals
+            goals: goals,
+            eraser: eraser
         )
         if !problems.isEmpty {
             store.reportPersistenceFailure(problems.joined(separator: " "))

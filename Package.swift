@@ -44,7 +44,7 @@ let package = Package(
         .testTarget(name: "CVRecognitionTests", dependencies: ["CVRecognition", "CVDomain", "CVLogFeature"]),
         .testTarget(
             name: "CVPersistenceTests",
-            dependencies: ["CVPersistence", "CVDomain"],
+            dependencies: ["CVPersistence", "CVDomain", "CVLogFeature", "CVNutrition"],
             resources: [.copy("Fixtures")]
         )
     ],

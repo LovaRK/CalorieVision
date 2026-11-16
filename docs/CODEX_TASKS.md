@@ -36,3 +36,10 @@ Do one task at a time, in the order given. If blocked, park it (WORK_PLAN §4.8)
 - Branch `agent/codex/macos`. Add a macOS app target in `project.yml` that reuses the Swift core and shared views.
 - Camera/Vision capture screens may be stubbed on macOS with a clear message; logging, search, history, Today, goals, export must work.
 - Accept: `xcodebuild` for macOS succeeds with 0 warnings, the app launches, a meal can be logged and appears in Today.
+
+## R-C1 — Review Claude's C1 (settings, export, delete-all)
+- Branch to review (read-only, do not edit it): `agent/claude/settings-export`. Use `git diff main...agent/claude/settings-export` and the DONE entry in `docs/AGENT_LOG.md`.
+- Scope: `Sources/CVDomain/UserDataExport.swift`, `Sources/CVPersistence/SQLiteUserDataEraser.swift`, `UserDatabase.userTableNames`, `MealStore` (export/erase/`onDataChanged`), `App/SettingsView.swift`, `HealthKitSync.resetAfterErase`, `Tests/CVPersistenceTests/UserDataEraseAndExportTests.swift`, ADR-017.
+- Re-run only: `swift build --build-tests`, `swift test` once (expect XCTest 112, 0 failures), iOS build (0 Swift warnings). Do not re-run ×3.
+- Check against `docs/WORK_PLAN.md` §5 and answer these specifically: Can erase leave a row behind? Can the export file survive on disk after Settings closes or erase? Does anything in the export change a saved number? Does a failed erase leave the UI showing an empty store? Is the data-loss warning clear enough?
+- Output: numbered findings (severity, file:line, fix) and a verdict line `ACCEPTED` / `CHANGES NEEDED (n)` appended to `docs/AGENT_LOG.md` on your own branch (`agent/codex/review-c1`), not on the branch under review.

@@ -21,7 +21,8 @@
 
 | ID | Task | Owner | Reviewer | Points | Touches |
 |---|---|---|---|---|---|
-| C1 | Settings (units kcal/kJ, g/oz), data export (JSON), delete-all-data | Claude | Codex | +1.5 | `App/`, `Sources/CVLogFeature`, `Sources/CVPersistence` |
+| C1 | Settings screen, data export (JSON), delete-all-data | Claude | Codex | +1.0 |
+| C1b | Energy/weight unit preferences (kcal/kJ, g/oz) via one formatter | Claude | Codex | +0.5 | `App/`, `Sources/CVLogFeature`, `Sources/CVPersistence` |
 | C2 | Onboarding, privacy manifest (`PrivacyInfo.xcprivacy`), accessibility pass (Dynamic Type, VoiceOver) | Claude | Codex | +1.5 | `App/`, `project.yml` |
 | C3 | App Intents / Siri ("log again", "calories today") | Claude | Codex | +2.0 | `App/` |
 | X1 | CI workflow (GitHub Actions: build, tests, Python, iOS build) as a file only | Codex | Claude | +1.0 | `.github/` |
