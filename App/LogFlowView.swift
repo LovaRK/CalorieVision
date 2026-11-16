@@ -13,6 +13,7 @@ struct LogFlowView: View {
     @State private var searchText = ""
     @State private var results: [FoodRecord] = []
     @State private var showSaved = false
+    @State private var showScan = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -32,6 +33,20 @@ struct LogFlowView: View {
                 }
             }
             .navigationTitle("Choose Food")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showScan = true
+                    } label: {
+                        Label("Scan a packet", systemImage: "barcode.viewfinder")
+                    }
+                }
+            }
+            .sheet(isPresented: $showScan) {
+                ScanView { food in
+                    path = [.amount(food)]
+                }
+            }
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search foods")
             .task(id: searchText) {
                 results = store.searchFoods(searchText)

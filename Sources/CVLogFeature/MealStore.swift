@@ -80,6 +80,28 @@ public final class MealStore {
         }
     }
 
+    // MARK: - Packaged foods (barcode / label)
+
+    /// The food the user previously linked to `barcode`, if any.
+    public func food(forBarcode barcode: GTIN) -> FoodRecord? {
+        guard let userFoods = foodRepository as? any UserFoodRepository else { return nil }
+        do {
+            return try userFoods.food(forBarcode: barcode)
+        } catch {
+            storeError = error.localizedDescription
+            return nil
+        }
+    }
+
+    /// Saves a food created from a label (and links its barcode) so the next scan
+    /// resolves offline. Throws if this store has no user-food storage.
+    public func saveUserFood(_ food: FoodRecord, barcode: GTIN?) throws {
+        guard let userFoods = foodRepository as? any UserFoodRepository else {
+            throw MealLoggingError.userFoodsUnavailable
+        }
+        try userFoods.save(food, barcode: barcode)
+    }
+
     /// Reloads meals from the repository. Clears `storeError` on success.
     public func refresh() {
         do {

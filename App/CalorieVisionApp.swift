@@ -13,32 +13,40 @@ struct CalorieVisionApp: App {
         //   still works in memory and the user is told history won't be kept.
         // - Foods: the bundled, read-only USDA reference database; if it is
         //   missing or unreadable, the picker is empty and the user is told why.
+        // - Your foods (scanned labels) and barcode links share the meals database.
         var problems: [String] = []
 
         let mealRepository: MealRepository
+        let userFoods: UserFoodRepository
         do {
             let dbURL = URL.applicationSupportDirectory
                 .appending(path: "CalorieVision", directoryHint: .isDirectory)
                 .appending(path: "meals.sqlite", directoryHint: .notDirectory)
-            mealRepository = try SQLiteMealRepository(path: dbURL.path(percentEncoded: false))
+            let database = try UserDatabase(path: dbURL.path(percentEncoded: false))
+            mealRepository = SQLiteMealRepository(database: database)
+            userFoods = SQLiteUserFoodRepository(database: database)
         } catch {
             mealRepository = InMemoryMealRepository()
+            userFoods = InMemoryUserFoodRepository()
             problems.append("Meal history can't be saved on this device right now "
                 + "(\(error.localizedDescription)). Meals you log will be lost when the app closes.")
         }
 
-        let foodRepository: FoodRepository
+        let referenceFoods: FoodRepository
         do {
             guard let url = Bundle.main.url(forResource: "nutrition", withExtension: "sqlite") else {
                 throw CocoaError(.fileNoSuchFile)
             }
-            foodRepository = try SQLiteFoodRepository(path: url.path(percentEncoded: false))
+            referenceFoods = try SQLiteFoodRepository(path: url.path(percentEncoded: false))
         } catch {
-            foodRepository = InMemoryFoodRepository(foods: [])
+            referenceFoods = InMemoryFoodRepository(foods: [])
             problems.append("The food database could not be loaded (\(error.localizedDescription)).")
         }
 
-        let store = MealStore(repository: mealRepository, foodRepository: foodRepository)
+        let store = MealStore(
+            repository: mealRepository,
+            foodRepository: CombinedFoodRepository(user: userFoods, reference: referenceFoods)
+        )
         if !problems.isEmpty {
             store.reportPersistenceFailure(problems.joined(separator: " "))
         }

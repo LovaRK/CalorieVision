@@ -30,51 +30,14 @@ import GRDB
 public final class SQLiteMealRepository: MealRepository {
     private let queue: DatabaseQueue
 
-    /// Opens or creates the database at the given path, running the "v1"
-    /// migration if it has not been applied yet.
-    ///
-    /// - Parameters:
-    ///   - path: Filesystem path to `meals.sqlite`. The parent directory is
-    ///     created if it does not exist.
-    ///   - throws: Any error from opening the database, creating the
-    ///     directory, applying the migration, or setting file protection.
-    public init(path: String) throws {
-        let directory = (path as NSString).deletingLastPathComponent
-        if !directory.isEmpty {
-            try FileManager.default.createDirectory(
-                atPath: directory,
-                withIntermediateDirectories: true,
-                attributes: nil
-            )
-        }
+    /// Uses an already-open user database (shared with `SQLiteUserFoodRepository`).
+    public init(database: UserDatabase) {
+        queue = database.queue
+    }
 
-        var configuration = Configuration()
-        configuration.readonly = false
-        self.queue = try DatabaseQueue(path: path, configuration: configuration)
-
-        var migrator = DatabaseMigrator()
-        migrator.registerMigration("v1") { db in
-            try db.execute(sql: """
-                CREATE TABLE meal_entry (
-                    id             TEXT PRIMARY KEY NOT NULL,
-                    food_id        TEXT NOT NULL,
-                    food_snapshot  TEXT NOT NULL,
-                    amount         TEXT NOT NULL,
-                    result         TEXT NOT NULL,
-                    created_at     INTEGER NOT NULL,
-                    schema_version INTEGER NOT NULL
-                );
-                CREATE INDEX meal_entry_created_at ON meal_entry(created_at);
-                """)
-        }
-        try migrator.migrate(queue)
-
-        // Protect the file as soon as it exists. This is a no-op when the
-        // file is already protected at this level.
-        try FileManager.default.setAttributes(
-            [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication],
-            ofItemAtPath: path
-        )
+    /// Opens or creates the user database at `path` (see `UserDatabase`).
+    public convenience init(path: String) throws {
+        self.init(database: try UserDatabase(path: path))
     }
 
     public func allMeals() throws -> [MealEntry] {
