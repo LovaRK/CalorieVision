@@ -27,7 +27,7 @@ final class MealStoreTests: XCTestCase {
     @MainActor
     func testLogAddsMealWithCorrectResult() throws {
         let fixed = Date(timeIntervalSince1970: 1000)
-        let store = MealStore(logger: MealLogger(now: { fixed }))
+        let store = MealStore(foodRepository: InMemoryFoodRepository(foods: []), logger: MealLogger(now: { fixed }))
 
         try store.log(food: makeFood(), amount: .grams(150))
 
@@ -59,7 +59,7 @@ final class MealStoreTests: XCTestCase {
 
     @MainActor
     func testRelogThrowsWhenFoodMissing() throws {
-        let store = MealStore(logger: MealLogger(now: { Date(timeIntervalSince1970: 1000) }))
+        let store = MealStore(foodRepository: InMemoryFoodRepository(foods: []), logger: MealLogger(now: { Date(timeIntervalSince1970: 1000) }))
         try store.log(food: makeFood(), amount: .grams(100))
         let meal = store.meals[0]
 
@@ -73,7 +73,7 @@ final class MealStoreTests: XCTestCase {
 
     @MainActor
     func testLogThrowsOnNegativeAmount() {
-        let store = MealStore(logger: MealLogger(now: { Date(timeIntervalSince1970: 1000) }))
+        let store = MealStore(foodRepository: InMemoryFoodRepository(foods: []), logger: MealLogger(now: { Date(timeIntervalSince1970: 1000) }))
 
         do {
             try store.log(food: makeFood(), amount: .grams(-5))
@@ -89,7 +89,7 @@ final class MealStoreTests: XCTestCase {
             Date(timeIntervalSince1970: 1000),
             Date(timeIntervalSince1970: 2000)
         ])
-        let store = MealStore(logger: MealLogger(now: { clock.next() }))
+        let store = MealStore(foodRepository: InMemoryFoodRepository(foods: []), logger: MealLogger(now: { clock.next() }))
 
         try store.log(food: makeFood(), amount: .grams(100))
         try store.log(food: makeFood(), amount: .grams(100))

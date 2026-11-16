@@ -64,6 +64,7 @@ struct AmountEntryView: View {
             }
         }
         .navigationTitle(food.name)
+            .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             if selectedServingID == nil, let first = food.servings.first {
                 selectedServingID = first.id

@@ -24,7 +24,7 @@ struct LogFlowView: View {
                 }
             }
             .navigationTitle("Choose Food")
-            .searchable(text: $searchText, prompt: "Search foods")
+            .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search foods")
             .navigationDestination(for: Route.self) { route in
                 switch route {
                 case .amount(let food):

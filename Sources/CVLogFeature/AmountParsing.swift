@@ -11,7 +11,16 @@ public let maxLoggableGrams: Decimal = 10_000
 /// - Rejects negative values and anything above `maxLoggableGrams`.
 public func parseGrams(_ text: String) -> Decimal? {
     let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !trimmed.isEmpty else { return nil }
+    guard !trimmed.isEmpty, trimmed != "." else { return nil }
+
+    // A comma followed by exactly 3 digits is a thousands separator
+    // ("1,500"), not a decimal comma ("1,5"). Reject it.
+    if let commaIndex = trimmed.firstIndex(of: ",") {
+        let after = trimmed[commaIndex...].dropFirst()
+        if after.count == 3, after.allSatisfy(\.isNumber) {
+            return nil
+        }
+    }
 
     // Normalize ',' to '.' so either decimal separator is accepted.
     let normalized = trimmed.replacingOccurrences(of: ",", with: ".")

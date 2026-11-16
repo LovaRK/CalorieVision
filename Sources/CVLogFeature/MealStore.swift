@@ -16,7 +16,7 @@ public final class MealStore {
 
     public init(
         repository: MealRepository = InMemoryMealRepository(),
-        foodRepository: FoodRepository = InMemoryFoodRepository(foods: []),
+        foodRepository: FoodRepository,
         logger: MealLogger = MealLogger()
     ) {
         self.repository = repository

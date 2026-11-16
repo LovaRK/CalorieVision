@@ -41,6 +41,26 @@ final class MealLoggerTests: XCTestCase {
         XCTAssertNil(parseGrams("abc"))
     }
 
+    func testParseGramsRejectsLoneDot() {
+        XCTAssertNil(parseGrams("."))
+        XCTAssertNil(parseGrams(" . "))
+    }
+
+    func testParseGramsRejectsThousandsComma() {
+        XCTAssertNil(parseGrams("1,500"))
+        XCTAssertNil(parseGrams("10,000"))
+    }
+
+    func testParseGramsRejectsAlphanumeric() {
+        XCTAssertNil(parseGrams("12abc"))
+        XCTAssertNil(parseGrams("abc12"))
+    }
+
+    func testParseGramsBoundary10000() {
+        XCTAssertEqual(parseGrams("10000"), Decimal(string: "10000"))
+        XCTAssertNil(parseGrams("10001"))
+    }
+
     func testAmountFormatting() {
         let roti = FoodRecord(
             id: FoodID("test-roti"),
