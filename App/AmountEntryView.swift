@@ -66,7 +66,7 @@ struct AmountEntryView: View {
                 Section {
                     Picker("Serving", selection: $selectedServingID) {
                         ForEach(food.servings, id: \.id) { serving in
-                            Text("\(serving.name) · \(MealFormatting.grams(serving.grams))")
+                            Text("\(serving.name) · \(store.displayUnits.foodWeight(serving.grams))")
                                 .tag(serving.id as ServingID?)
                         }
                     }
@@ -81,7 +81,7 @@ struct AmountEntryView: View {
             Section {
                 if let amount, let result = store.preview(food: food, amount: amount) {
                     LabeledContent("This amount") {
-                        Text("\(MealFormatting.grams(result.gramsUsed)) · \(MealFormatting.kcal(result.kilocalories)) kcal")
+                        Text("\(store.displayUnits.foodWeight(result.gramsUsed)) · \(store.displayUnits.energy(result.kilocalories))")
                     }
                     Button("Continue") {
                         onContinue(amount)

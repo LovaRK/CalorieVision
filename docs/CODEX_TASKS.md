@@ -76,3 +76,10 @@ Do one task at a time, in the order given. If blocked, park it (WORK_PLAN §4.8)
 - Check: any Double in an amount shown as text? Divide-by-zero or negative goal paths? Is "over your goal" wording neutral enough? Does the row still read sensibly to VoiceOver (combined element)?
 - Output as in R-C1, branch `agent/codex/review-c5`.
 
+## R-C1b — Review Claude's C1b (display units)
+- Review branch `agent/claude/units` (read-only; stacked on `agent/claude/goal-progress`, so diff `agent/claude/goal-progress...agent/claude/units`). Do R-C5 first.
+- Scope: `Sources/CVLogFeature/DisplayUnits.swift`, `MealFormatting.amount(units:)`, `MealStore` (`displayUnits`, `setDisplayUnits`), all `App/*` display sites, `SettingsView` Units section, `CalorieVisionApp` persistence, `DisplayUnitsTests`, ADR-022. Note: it edits one line in `App/AmountEntryView.swift` (your X7 file); start X7 from `main` after this merges.
+- Re-run: `swift build --build-tests`, `swift test` once (XCTest 118 + 8 = 126 on this branch), iOS build (0 warnings).
+- Check: any energy/weight text still hard-coded "kcal"/"g" for food amounts? Is 4.184 / 28.349523125 used with `Decimal` only? Does any stored or exported number change with the setting? Rounding at .5 edges?
+- Output as in R-C1, branch `agent/codex/review-c1b`.
+

@@ -238,3 +238,18 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Seeding mistake (mine): first seed used invalid meal ids, which produced the "could not be read" banner; fixed the seed (valid UUIDs). Logged as follow-up X8 candidate (one bad row hides all meals).
 - Not verified: VoiceOver reading of the combined row, largest text size on the new rows, real iPhone.
 - Next: Codex review R-C5. Points (+0.3) after `ACCEPTED` and merge.
+
+### 2026-11-16 18:06 · CLAIM · Claude Code
+- Task: C1b — display units: energy kcal/kJ everywhere, food weight g/oz for food weights (macros stay grams)
+- Branch: agent/claude/units (stacked on agent/claude/goal-progress; merge C5 first)
+- Files: Sources/CVLogFeature/DisplayUnits.swift (new), MealFormatting.swift, MealStore.swift (additive), App/* display sites, App/SettingsView.swift (Units section, additive), App/AppComposition.swift, tests, ADR-022
+- Note to Codex (X7 owner of AmountEntryView): one display line in AmountEntryView changes (energy/weight formatting); X7 should start from main after this merges.
+- Reviewer: Codex
+
+### 2026-11-16 18:09 · DONE · Claude Code
+- Task: C1b — display units (ADR-022)
+- Branch: agent/claude/units (stacked on agent/claude/goal-progress)
+- Files: new `Sources/CVLogFeature/DisplayUnits.swift`, `Tests/CVLogFeatureTests/DisplayUnitsTests.swift`, ADR-022; edits `MealFormatting.swift`, `MealStore.swift` (additive), `App/{TodayView,WeeklyTrendSection,HistoryView,EditMealView,NutritionResultView,LogFlowView,RecognizeMealView,AmountEntryView,SettingsView,CalorieVisionApp}.swift`, docs.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 126 / 0 failures (118 + 8 new), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS build → 0 Swift warnings.
+- Simulator (iPhone 17): Settings › Units lists Energy and Food weight; chose kJ → Today "1,356 / 1,255 kJ", "100 kJ over your goal" (324 and 300 kcal × 4.184, half-up); day list "Today 1,356 kJ · 4 meals", "Yesterday 339 kJ · 1 meal"; caption "Average 849 kJ … goal 1,255 kJ"; the choice survived terminate + relaunch (saved JSON in preferences). Chart now plots the converted values and shows a "kJ" axis label (code; axis not separately screenshotted).
+- Not verified: Food weight = oz in the UI (logic tested), History/Edit/Log screens in kJ, VoiceOver, real iPhone. Siri/widget deliberately still kcal (ADR-022).

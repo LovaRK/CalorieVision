@@ -25,6 +25,26 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Picker("Energy", selection: Binding(
+                        get: { store.displayUnits.energy },
+                        set: { store.setDisplayUnits(DisplayUnits(energy: $0, weight: store.displayUnits.weight)) }
+                    )) {
+                        ForEach(EnergyUnit.allCases, id: \.self) { Text($0.label).tag($0) }
+                    }
+                    Picker("Food weight", selection: Binding(
+                        get: { store.displayUnits.weight },
+                        set: { store.setDisplayUnits(DisplayUnits(energy: store.displayUnits.energy, weight: $0)) }
+                    )) {
+                        ForEach(WeightUnit.allCases, id: \.self) { Text($0.label).tag($0) }
+                    }
+                } header: {
+                    Text("Units")
+                } footer: {
+                    Text("Changes how amounts are shown. Goals are still entered in kcal and macros in grams; "
+                        + "Siri and the widget show kcal.")
+                }
+
+                Section {
                     if let exportURL {
                         ShareLink(item: exportURL) {
                             Label("Share export file", systemImage: "square.and.arrow.up")

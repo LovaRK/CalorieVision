@@ -18,12 +18,12 @@ struct NutritionResultView: View {
     var body: some View {
         Form {
             if let result {
-                LabeledContent("Kilocalories", value: MealFormatting.kcal(result.kilocalories))
+                LabeledContent(store.displayUnits.energy == .kilojoules ? "Kilojoules" : "Kilocalories", value: store.displayUnits.energyNumber(result.kilocalories))
                 LabeledContent("Protein", value: MealFormatting.grams(result.proteinGrams))
                 LabeledContent("Carbs", value: MealFormatting.grams(result.carbohydratesGrams))
                 LabeledContent("Fat", value: MealFormatting.grams(result.fatGrams))
                 LabeledContent("Fiber", value: MealFormatting.grams(result.fiberGrams))
-                LabeledContent("Grams", value: MealFormatting.grams(result.gramsUsed))
+                LabeledContent("Weight", value: store.displayUnits.foodWeight(result.gramsUsed))
             } else {
                 Text("Unable to calculate nutrition for this amount.")
             }

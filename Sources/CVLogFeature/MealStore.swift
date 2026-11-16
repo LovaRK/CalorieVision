@@ -30,6 +30,11 @@ public final class MealStore {
     /// Meal templates, newest first.
     public private(set) var templates: [MealTemplate] = []
     public private(set) var dailyGoal = DailyGoal()
+    /// How energy and food weights are shown (ADR-022); calculations never use these.
+    public private(set) var displayUnits: DisplayUnits
+
+    /// Called when the user changes units, so the app can persist them.
+    @ObservationIgnored public var onDisplayUnitsChanged: (@MainActor (DisplayUnits) -> Void)?
 
     /// Called after meals or the goal change (log, edit, delete, goal save, reload).
     /// Used to publish to Apple Health and the widget; it never affects saving.
@@ -41,6 +46,7 @@ public final class MealStore {
         memory: PersonalMemoryRepository = InMemoryPersonalMemoryRepository(),
         goals: DailyGoalRepository = InMemoryDailyGoalRepository(),
         eraser: UserDataEraser? = nil,
+        displayUnits: DisplayUnits = .standard,
         logger: MealLogger = MealLogger(),
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
@@ -49,6 +55,7 @@ public final class MealStore {
         self.memory = memory
         self.goals = goals
         self.eraser = eraser
+        self.displayUnits = displayUnits
         self.logger = logger
         self.now = now
         do {
@@ -142,6 +149,12 @@ public final class MealStore {
     /// Plan for syncing meals to Apple Health; see `HealthSyncPlan`.
     public func healthSyncPlan(written: [UUID: String], since: Date) -> HealthSyncPlan {
         HealthSyncPlan(meals: meals, written: written, since: since)
+    }
+
+    public func setDisplayUnits(_ units: DisplayUnits) {
+        guard units != displayUnits else { return }
+        displayUnits = units
+        onDisplayUnitsChanged?(units)
     }
 
     /// Everything the user can export, as JSON (ADR-017).

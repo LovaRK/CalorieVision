@@ -35,10 +35,10 @@ struct EditMealView: View {
                     Button {
                         pickAmount = true
                     } label: {
-                        LabeledContent("Amount", value: MealFormatting.amount(amount, food: food))
+                        LabeledContent("Amount", value: MealFormatting.amount(amount, food: food, units: store.displayUnits))
                     }
                     if let result = store.preview(food: food, amount: amount) {
-                        LabeledContent("Calories", value: MealFormatting.kcal(result.kilocalories) + " kcal")
+                        LabeledContent("Calories", value: store.displayUnits.energy(result.kilocalories))
                     }
                 }
                 if let error {

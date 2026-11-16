@@ -13,13 +13,13 @@ struct TodayView: View {
             let summary = store.todaySummary()
             List {
                 Section("Today's total") {
-                    total("Calories", summary.kilocalories, store.dailyGoal.kilocalories, unit: "kcal")
+                    total("Calories", summary.kilocalories, store.dailyGoal.kilocalories, isEnergy: true)
                     total("Protein", summary.proteinGrams, store.dailyGoal.proteinGrams)
                     total("Carbs", summary.carbohydratesGrams, store.dailyGoal.carbohydratesGrams)
                     total("Fat", summary.fatGrams, store.dailyGoal.fatGrams)
                     LabeledContent("Fiber", value: MealFormatting.grams(summary.fiberGrams))
                 }
-                WeeklyTrendSection(trend: store.weeklyTrend(), calorieGoal: store.dailyGoal.kilocalories)
+                WeeklyTrendSection(trend: store.weeklyTrend(), calorieGoal: store.dailyGoal.kilocalories, units: store.displayUnits)
                 healthSection
                 Section {
                     Text("Totals update as you log, edit, or delete meals.")
@@ -71,25 +71,30 @@ struct TodayView: View {
     }
 
     /// One total with, when a goal is set, a progress bar and how much is left (or over).
+    /// Energy follows the unit preference; macro grams are always grams (ADR-022).
     @ViewBuilder
-    private func total(_ title: String, _ value: Decimal, _ goal: Decimal?, unit: String = "g") -> some View {
+    private func total(_ title: String, _ value: Decimal, _ goal: Decimal?, isEnergy: Bool = false) -> some View {
+        let units = store.displayUnits
         VStack(alignment: .leading, spacing: 6) {
             LabeledContent(title) {
-                if let goal {
-                    // Same precision as the "left" line: whole kcal, grams to one decimal.
-                    let shown = unit == "kcal"
-                        ? MealFormatting.kcal(value)
-                        : value.formatted(.number.precision(.fractionLength(1)))
-                    Text("\(shown) / \(MealFormatting.kcal(goal)) \(unit)")
+                if isEnergy {
+                    if let goal {
+                        Text("\(units.energyNumber(value)) / \(units.energy(goal))")
+                    } else {
+                        Text(units.energy(value))
+                    }
+                } else if let goal {
+                    // Same precision as the "left" line: grams to one decimal.
+                    Text("\(value.formatted(.number.precision(.fractionLength(1)))) / \(MealFormatting.kcal(goal)) g")
                 } else {
-                    Text(unit == "kcal" ? "\(MealFormatting.kcal(value)) kcal" : MealFormatting.grams(value))
+                    Text(MealFormatting.grams(value))
                 }
             }
             if let progress = GoalProgress(value: value, goal: goal) {
                 ProgressView(value: progress.fraction)
                     .tint(progress.isOver ? .orange : .accentColor)
                     .accessibilityHidden(true) // the sentence below carries the same information
-                Text(remainingText(progress, unit: unit))
+                Text(remainingText(progress, isEnergy: isEnergy))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -97,10 +102,9 @@ struct TodayView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func remainingText(_ progress: GoalProgress, unit: String) -> String {
-        // Calories in whole kcal, macros in grams with one decimal (the amounts are exact Decimals).
-        let amount = unit == "kcal"
-            ? MealFormatting.kcal(abs(progress.remaining)) + " kcal"
+    private func remainingText(_ progress: GoalProgress, isEnergy: Bool) -> String {
+        let amount = isEnergy
+            ? store.displayUnits.energy(abs(progress.remaining))
             : MealFormatting.grams(abs(progress.remaining))
         return progress.isOver ? "\(amount) over your goal" : "\(amount) left"
     }

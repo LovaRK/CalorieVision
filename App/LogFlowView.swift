@@ -165,7 +165,7 @@ struct LogFlowView: View {
             NavigationLink(value: Route.amount(food)) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(food.name)
-                    Text(MealFormatting.kcal(food.kilocaloriesPer100g) + " kcal per 100 g")
+                    Text(store.displayUnits.energy(food.kilocaloriesPer100g) + " per 100 g")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -178,7 +178,7 @@ struct LogFlowView: View {
         guard let kcal = store.templateKilocalories(template) else {
             return foods + "\nSome foods are no longer in the food database."
         }
-        return foods + "\n" + MealFormatting.kcal(kcal) + " kcal with today's food data"
+        return foods + "\n" + store.displayUnits.energy(kcal) + " with today's food data"
     }
 
     private func log(_ template: MealTemplate) {
@@ -243,7 +243,7 @@ private struct TemplateRow: View {
             }
             Spacer()
             if let kcal = store.templateKilocalories(template) {
-                Text(MealFormatting.kcal(kcal) + " kcal")
+                Text(store.displayUnits.energy(kcal))
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }

@@ -11,10 +11,10 @@ public enum MealFormatting {
         value.formatted(.number.precision(.fractionLength(1))) + " g"
     }
 
-    public static func amount(_ amount: NutritionAmount, food: FoodRecord) -> String {
+    public static func amount(_ amount: NutritionAmount, food: FoodRecord, units: DisplayUnits = .standard) -> String {
         switch amount {
         case .grams(let grams):
-            return grams.formatted(.number.precision(.fractionLength(1))) + " g"
+            return units.foodWeight(grams)
         case .servings(let count, let servingID):
             var name = food.servings.first { $0.id == servingID }?.name ?? servingID.rawValue
             // USDA portion names usually start with "1 " ("1 small chappatti or roti");

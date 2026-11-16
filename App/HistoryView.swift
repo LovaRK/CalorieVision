@@ -20,8 +20,8 @@ struct HistoryView: View {
                     VStack(alignment: .leading) {
                         Text(meal.food.name)
                         Text(
-                            MealFormatting.amount(meal.amount, food: meal.food)
-                                + " · " + MealFormatting.kcal(meal.result.kilocalories) + " kcal"
+                            MealFormatting.amount(meal.amount, food: meal.food, units: store.displayUnits)
+                                + " · " + store.displayUnits.energy(meal.result.kilocalories)
                         )
                         .font(.caption)
                         .foregroundStyle(.secondary)

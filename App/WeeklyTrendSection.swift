@@ -8,6 +8,7 @@ import CVLogFeature
 struct WeeklyTrendSection: View {
     let trend: WeeklyTrend
     let calorieGoal: Decimal?
+    let units: DisplayUnits
 
     @State private var selectedDate: Date?
     private let calendar = Calendar.current
@@ -38,7 +39,7 @@ struct WeeklyTrendSection: View {
         } header: {
             Text("Last 7 days")
         } footer: {
-            Text("Days with no meals show as not logged, not 0 kcal. The average counts only days you logged.")
+            Text("Days with no meals show as not logged, not 0. The average counts only days you logged.")
         }
     }
 
@@ -62,7 +63,7 @@ struct WeeklyTrendSection: View {
                     .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 4]))
                     .foregroundStyle(Color.gray)
                     .accessibilityLabel("Daily goal")
-                    .accessibilityValue("\(MealFormatting.kcal(calorieGoal)) kcal")
+                    .accessibilityValue(units.energy(calorieGoal))
             }
         }
         .chartXScale(domain: xDomain)
@@ -77,6 +78,7 @@ struct WeeklyTrendSection: View {
                 AxisValueLabel()
             }
         }
+        .chartYAxisLabel(units.energy.label, position: .top)
         // A tap gesture, not `.chartXSelection`: on iOS that selection only lasts while the
         // finger is down, so a tap would never leave the day's numbers on screen.
         .chartOverlay { proxy in
@@ -121,9 +123,9 @@ struct WeeklyTrendSection: View {
         }
         guard let average = trend.averageKilocaloriesPerLoggedDay else { return "" }
         let count = trend.loggedDays.count
-        var text = "Average \(MealFormatting.kcal(average)) kcal on \(count) logged \(count == 1 ? "day" : "days")."
+        var text = "Average \(units.energy(average)) on \(count) logged \(count == 1 ? "day" : "days")."
         if let calorieGoal {
-            text += " Dashed line: goal \(MealFormatting.kcal(calorieGoal)) kcal."
+            text += " Dashed line: goal \(units.energy(calorieGoal))."
         }
         return text + " Tap a bar for that day."
     }
@@ -137,12 +139,12 @@ struct WeeklyTrendSection: View {
     private func detail(for day: DaySummary) -> String {
         guard day.isLogged else { return "Not logged" }
         let meals = day.mealCount == 1 ? "1 meal" : "\(day.mealCount) meals"
-        return "\(MealFormatting.kcal(day.summary.kilocalories)) kcal · \(meals)"
+        return "\(units.energy(day.summary.kilocalories)) · \(meals)"
     }
 
     /// Swift Charts plots `Double`; used for drawing only. Every number shown as text
     /// comes from the `Decimal` values (ADR-015).
     private func plotValue(_ value: Decimal) -> Double {
-        NSDecimalNumber(decimal: value).doubleValue
+        NSDecimalNumber(decimal: units.energyAmount(value)).doubleValue
     }
 }

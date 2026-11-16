@@ -160,7 +160,7 @@ struct RecognizeMealView: View {
         if suggestion.rememberedCount > 0 {
             parts.append(suggestion.rememberedCount == 1 ? "you chose this before" : "you chose this \(suggestion.rememberedCount)×")
         }
-        parts.append(MealFormatting.kcal(suggestion.food.kilocaloriesPer100g) + " kcal per 100 g")
+        parts.append(store.displayUnits.energy(suggestion.food.kilocaloriesPer100g) + " per 100 g")
         return parts.joined(separator: " · ")
     }
 

@@ -53,13 +53,21 @@ struct CalorieVisionApp: App {
             problems.append("The food database could not be loaded (\(error.localizedDescription)).")
         }
 
+        let unitsKey = "display.units"
+        let savedUnits = UserDefaults.standard.data(forKey: unitsKey)
+            .flatMap { try? JSONDecoder().decode(DisplayUnits.self, from: $0) } ?? .standard
+
         let store = MealStore(
             repository: mealRepository,
             foodRepository: CombinedFoodRepository(user: userFoods, reference: referenceFoods),
             memory: memory,
             goals: goals,
-            eraser: eraser
+            eraser: eraser,
+            displayUnits: savedUnits
         )
+        store.onDisplayUnitsChanged = { units in
+            if let data = try? JSONEncoder().encode(units) { UserDefaults.standard.set(data, forKey: unitsKey) }
+        }
         if !problems.isEmpty {
             store.reportPersistenceFailure(problems.joined(separator: " "))
         }
