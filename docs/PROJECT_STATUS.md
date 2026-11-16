@@ -1,6 +1,6 @@
 # CalorieVision — Project Status (single source of truth)
 
-- **Updated:** 2026-11-16 · **Commit:** pending · **Updated by:** Codex
+- **Updated:** 2026-11-16 · **Commit:** `3dd2d4b` · **Updated by:** Codex
 - Every agent: read this + `AGENTS.md` before starting. Update the tables when you finish a task (with evidence in `docs/AGENT_LOG.md`).
 - The reconstructed, shared product requirements are in `docs/PRD.md`. The capability table below remains the delivery-status source of truth.
 

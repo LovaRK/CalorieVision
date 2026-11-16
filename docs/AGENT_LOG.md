@@ -43,3 +43,12 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Task: Capability — add daily totals/goals and edit/delete for logged meals
 - Branch: agent/codex/daily-tracking
 - Files: Sources/CVDomain/MealRepository.swift, Sources/CVDomain/DailyGoal.swift, Sources/CVLogFeature/MealStore.swift, Sources/CVPersistence/SQLiteMealRepository.swift, Sources/CVPersistence/UserDatabase.swift, App/ContentView.swift, App/HistoryView.swift, App/AmountEntryView.swift, App/LogFlowView.swift, tests, docs/adr/ADR-014-daily-tracking.md, docs/PROJECT_STATUS.md, docs/AGENT_LOG.md
+
+### 2026-11-16 01:35 · DONE · Codex
+- Task: Capability — daily totals/goals and edit/delete for logged meals
+- Branch: agent/codex/daily-tracking
+- Commit: 3dd2d4b
+- Files: 21 files across App, CVDomain, CVLogFeature, CVPersistence, tests, status, and ADR-014.
+- Evidence: `swift build --build-tests` → succeeds, 0 Swift warnings; `swift test` → XCTest 89 executed, 0 failures; Swift Testing 50 passed, 1 benchmark skipped; `python3 -I -m unittest discover -s tools/etl/tests` → 12 tests OK; `xcodegen generate && xcodebuild -project CalorieVision.xcodeproj -scheme CalorieVision -destination 'platform=iOS Simulator,name=iPhone 17' build` → BUILD SUCCEEDED, 0 Swift warnings.
+- Manual checks: editing keeps the original meal UUID/date but recalculates from the selected food and amount; only meals in the current local calendar day contribute to Today; deleting removes a meal and totals refresh.
+- Not verified: interactive simulator walkthrough and real iPhone testing; the iPhone Simulator build is compile-verified.
