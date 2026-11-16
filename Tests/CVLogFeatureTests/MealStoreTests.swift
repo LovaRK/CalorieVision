@@ -106,6 +106,40 @@ final class MealStoreTests: XCTestCase {
         XCTAssertEqual(store.meals[1].createdAt, Date(timeIntervalSince1970: 1000))
     }
 
+    @MainActor
+    func testEditRecalculatesAndKeepsIdentityAndDate() throws {
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+        let store = MealStore(foodRepository: InMemoryFoodRepository(foods: []), logger: MealLogger(now: { date }))
+        try store.log(food: makeFood(kcal: "200"), amount: .grams(100))
+        let saved = try XCTUnwrap(store.meals.first)
+        try store.edit(saved, food: makeFood(kcal: "400"), amount: .grams(150))
+        let edited = try XCTUnwrap(store.meals.first)
+        XCTAssertEqual(edited.id, saved.id)
+        XCTAssertEqual(edited.createdAt, saved.createdAt)
+        XCTAssertEqual(edited.result.kilocalories, 600)
+    }
+
+    @MainActor
+    func testDeleteRemovesMealAndTodaySummaryUsesLocalDay() throws {
+        let today = Date(timeIntervalSince1970: 1_800_000_000)
+        let clock = SequenceClock([today, today.addingTimeInterval(-86_400)])
+        let store = MealStore(foodRepository: InMemoryFoodRepository(foods: []), logger: MealLogger(now: { clock.next() }), now: { today })
+        try store.log(food: makeFood(kcal: "200"), amount: .grams(100))
+        try store.log(food: makeFood(kcal: "200"), amount: .grams(100))
+        XCTAssertEqual(store.todaySummary().kilocalories, 200)
+        try store.delete(try XCTUnwrap(store.meals.first))
+        XCTAssertEqual(store.meals.count, 1)
+    }
+
+    @MainActor
+    func testDailyGoalRoundTripsThroughStore() throws {
+        let goals = InMemoryDailyGoalRepository()
+        let store = MealStore(foodRepository: InMemoryFoodRepository(foods: []), goals: goals)
+        let goal = DailyGoal(kilocalories: 2000, proteinGrams: 120, carbohydratesGrams: 250, fatGrams: 70)
+        try store.saveDailyGoal(goal)
+        XCTAssertEqual(store.dailyGoal, goal)
+    }
+
     private final class SequenceClock: @unchecked Sendable {
         private var values: [Date]
         init(_ values: [Date]) { self.values = values }

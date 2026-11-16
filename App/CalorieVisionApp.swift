@@ -20,6 +20,7 @@ struct CalorieVisionApp: App {
         let mealRepository: MealRepository
         let userFoods: UserFoodRepository
         let memory: PersonalMemoryRepository
+        let goals: DailyGoalRepository
         do {
             let dbURL = URL.applicationSupportDirectory
                 .appending(path: "CalorieVision", directoryHint: .isDirectory)
@@ -28,10 +29,12 @@ struct CalorieVisionApp: App {
             mealRepository = SQLiteMealRepository(database: database)
             userFoods = SQLiteUserFoodRepository(database: database)
             memory = SQLitePersonalMemoryRepository(database: database)
+            goals = SQLiteDailyGoalRepository(database: database)
         } catch {
             mealRepository = InMemoryMealRepository()
             userFoods = InMemoryUserFoodRepository()
             memory = InMemoryPersonalMemoryRepository()
+            goals = InMemoryDailyGoalRepository()
             problems.append("Meal history can't be saved on this device right now "
                 + "(\(error.localizedDescription)). Meals you log will be lost when the app closes.")
         }
@@ -50,7 +53,8 @@ struct CalorieVisionApp: App {
         let store = MealStore(
             repository: mealRepository,
             foodRepository: CombinedFoodRepository(user: userFoods, reference: referenceFoods),
-            memory: memory
+            memory: memory,
+            goals: goals
         )
         if !problems.isEmpty {
             store.reportPersistenceFailure(problems.joined(separator: " "))

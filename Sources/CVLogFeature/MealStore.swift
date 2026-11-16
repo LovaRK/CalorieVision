@@ -15,6 +15,7 @@ public final class MealStore {
     @ObservationIgnored private let foodRepository: FoodRepository
     @ObservationIgnored private let logger: MealLogger
     @ObservationIgnored private let memory: PersonalMemoryRepository
+    @ObservationIgnored private let goals: DailyGoalRepository
     @ObservationIgnored private let now: @Sendable () -> Date
 
     /// The food catalog (your foods + reference data), for features such as photo
@@ -27,17 +28,20 @@ public final class MealStore {
     public private(set) var favoriteIDs: [FoodID] = []
     /// Meal templates, newest first.
     public private(set) var templates: [MealTemplate] = []
+    public private(set) var dailyGoal = DailyGoal()
 
     public init(
         repository: MealRepository = InMemoryMealRepository(),
         foodRepository: FoodRepository,
         memory: PersonalMemoryRepository = InMemoryPersonalMemoryRepository(),
+        goals: DailyGoalRepository = InMemoryDailyGoalRepository(),
         logger: MealLogger = MealLogger(),
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.repository = repository
         self.foodRepository = foodRepository
         self.memory = memory
+        self.goals = goals
         self.logger = logger
         self.now = now
         do {
@@ -49,6 +53,11 @@ public final class MealStore {
         do {
             self.favoriteIDs = try memory.favoriteFoodIDs()
             self.templates = try memory.templates()
+        } catch {
+            self.storeError = error.localizedDescription
+        }
+        do {
+            self.dailyGoal = try goals.dailyGoal()
         } catch {
             self.storeError = error.localizedDescription
         }
@@ -83,6 +92,44 @@ public final class MealStore {
             throw error
         }
         refresh()
+    }
+
+    /// Replaces an existing meal while preserving its identity and logged time.
+    /// Its nutrition is always recalculated from the chosen food and amount.
+    public func edit(_ meal: MealEntry, food: FoodRecord, amount: NutritionAmount) throws {
+        let replacement = try logger.makeMeal(food: food, amount: amount, id: meal.id, createdAt: meal.createdAt)
+        do {
+            try repository.replace(replacement)
+        } catch {
+            storeError = error.localizedDescription
+            throw error
+        }
+        refresh()
+    }
+
+    public func delete(_ meal: MealEntry) throws {
+        do {
+            try repository.delete(id: meal.id)
+        } catch {
+            storeError = error.localizedDescription
+            throw error
+        }
+        refresh()
+    }
+
+    /// Totals saved meals for `now` in the supplied local calendar.
+    public func todaySummary(calendar: Calendar = .current) -> DailyNutritionSummary {
+        DailyNutritionSummary(meals: meals.filter { calendar.isDate($0.createdAt, inSameDayAs: now()) })
+    }
+
+    public func saveDailyGoal(_ goal: DailyGoal) throws {
+        do {
+            try goals.saveDailyGoal(goal)
+            dailyGoal = try goals.dailyGoal()
+        } catch {
+            storeError = error.localizedDescription
+            throw error
+        }
     }
 
     public func preview(food: FoodRecord, amount: NutritionAmount) -> NutritionResult? {

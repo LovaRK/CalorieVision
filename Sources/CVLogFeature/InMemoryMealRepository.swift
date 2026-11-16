@@ -1,4 +1,5 @@
 import CVDomain
+import Foundation
 
 /// Non-persistent in-memory meal repository (resets on process exit).
 public final class InMemoryMealRepository: MealRepository {
@@ -18,5 +19,19 @@ public final class InMemoryMealRepository: MealRepository {
 
     public func add(_ meal: MealEntry) throws {
         storage.append(meal)
+    }
+
+    public func replace(_ meal: MealEntry) throws {
+        guard let index = storage.firstIndex(where: { $0.id == meal.id }) else {
+            throw MealRepositoryError.mealNotFound(meal.id)
+        }
+        storage[index] = meal
+    }
+
+    public func delete(id: UUID) throws {
+        guard let index = storage.firstIndex(where: { $0.id == id }) else {
+            throw MealRepositoryError.mealNotFound(id)
+        }
+        storage.remove(at: index)
     }
 }

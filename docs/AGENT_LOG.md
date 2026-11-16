@@ -38,3 +38,8 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Commit: ae5a88f
 - Files: docs/PRD.md, docs/PROJECT_STATUS.md, docs/AGENT_LOG.md
 - Evidence: `git diff --check` → clean; manually cross-checked the reconstructed requirements against `docs/PROJECT_STATUS.md` and ADR-003/005/009–013. No app code changed, so Swift, Python, and iOS builds were not run.
+
+### 2026-11-16 01:15 · CLAIM · Codex
+- Task: Capability — add daily totals/goals and edit/delete for logged meals
+- Branch: agent/codex/daily-tracking
+- Files: Sources/CVDomain/MealRepository.swift, Sources/CVDomain/DailyGoal.swift, Sources/CVLogFeature/MealStore.swift, Sources/CVPersistence/SQLiteMealRepository.swift, Sources/CVPersistence/UserDatabase.swift, App/ContentView.swift, App/HistoryView.swift, App/AmountEntryView.swift, App/LogFlowView.swift, tests, docs/adr/ADR-014-daily-tracking.md, docs/PROJECT_STATUS.md, docs/AGENT_LOG.md

@@ -1,4 +1,5 @@
 import SwiftUI
+import CVDomain
 import CVLogFeature
 
 struct HistoryView: View {
@@ -9,6 +10,7 @@ struct HistoryView: View {
     @State private var askTemplateName = false
     @State private var templateName = ""
     @State private var confirmForget = false
+    @State private var editingMeal: MealEntry?
 
     var body: some View {
         NavigationStack {
@@ -37,6 +39,10 @@ struct HistoryView: View {
                         }
                         .buttonStyle(.bordered)
                     }
+                }
+                .swipeActions(edge: .trailing) {
+                    Button("Edit") { editingMeal = meal }.tint(.blue)
+                    Button("Delete", role: .destructive) { editingMeal = meal }
                 }
             }
             .environment(\.editMode, .constant(selecting ? .active : .inactive))
@@ -71,6 +77,7 @@ struct HistoryView: View {
             } message: {
                 Text(alert?.message ?? "")
             }
+            .sheet(item: $editingMeal) { EditMealView(meal: $0) }
         }
     }
 

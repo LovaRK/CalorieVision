@@ -6,6 +6,8 @@ struct ContentView: View {
 
     var body: some View {
         TabView {
+            TodayView()
+                .tabItem { Label("Today", systemImage: "chart.bar.fill") }
             LogFlowView()
                 .tabItem { Label("Log", systemImage: "plus.circle") }
             HistoryView()

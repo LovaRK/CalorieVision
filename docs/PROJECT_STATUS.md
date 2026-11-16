@@ -1,6 +1,6 @@
 # CalorieVision — Project Status (single source of truth)
 
-- **Updated:** 2026-11-16 · **Commit:** `2c6fb04` · **Updated by:** Claude Code
+- **Updated:** 2026-11-16 · **Commit:** pending · **Updated by:** Codex
 - Every agent: read this + `AGENTS.md` before starting. Update the tables when you finish a task (with evidence in `docs/AGENT_LOG.md`).
 - The reconstructed, shared product requirements are in `docs/PRD.md`. The capability table below remains the delivery-status source of truth.
 
@@ -8,8 +8,8 @@
 
 | Scope | Done | Left |
 |---|---|---|
-| First release: iPhone + iPad (offline) | **~60%** | ~40% |
-| Full PRD (all platforms, sync, Watch, LiDAR R&D) | **~44%** | ~56% |
+| First release: iPhone + iPad (offline) | **~70%** | ~30% |
+| Full PRD (all platforms, sync, Watch, LiDAR R&D) | **~49%** | ~51% |
 
 How the % is calculated: weighted capabilities × completion (table 2). Estimates, not measurements.
 
@@ -27,7 +27,7 @@ How the % is calculated: weighted capabilities × completion (table 2). Estimate
 | 8 | Apple ecosystem: HealthKit, widgets, App Intents, Watch | 8 | Not started | 0% |
 | 9 | Sync, accounts, backend | 10 | Not started — needs backend decision | 0% |
 | 10 | macOS / visionOS / Android / Web | 8 | Core package already builds for macOS; no other targets | 5% |
-| — | Cross-cutting: Today totals + goals, onboarding, settings, privacy/export, Hindi/Telugu, accessibility, App Store readiness, CI | 10 | Mostly not started | 10% |
+| — | Cross-cutting: Today totals + goals, onboarding, settings, privacy/export, Hindi/Telugu, accessibility, App Store readiness, CI | 10 | Today totals/goals and meal edit/delete done; remaining scope not started | 35% |
 
 ## 3. Requirements covered (verified)
 
@@ -40,12 +40,12 @@ How the % is calculated: weighted capabilities × completion (table 2). Estimate
 - Photo → suggestions (Apple on-device classifier), user confirms; honest failure states (ADR-011)
 - Correction memory with decay + guardrails; favorites; recent foods; meal templates (ADR-012)
 - Katori/½ cup/tbsp from USDA cup weights; ½-piece counts; live preview; last-used amount (ADR-013)
+- Today's local totals, optional calorie/macro goals, and edit/delete meals (ADR-014)
 - iPhone + iPad layouts (iOS 18+)
 
 ## 4. Requirements NOT covered yet
 
-- Daily summary (today's kcal/macros), calorie/macro goals, weekly trends
-- Edit/delete a logged meal (only relog today) ⚠️ basic gap
+- Weekly trends
 - Barcode verified on a real device; packaged-food database (Open Food Facts = ODbL licence decision pending)
 - Food-specific recognition model + frozen Indian-food benchmark; multi-food plates; live camera viewfinder
 - Photo-based portions (count pieces, bowl size, depth/LiDAR)
@@ -121,9 +121,9 @@ How the % is calculated: weighted capabilities × completion (table 2). Estimate
 
 ## 9. Next steps (proposed order)
 
-1. Today summary + goals + edit/delete meal (biggest user-facing gap)
-2. Device testing session (barcode, recognition, camera)
-3. HealthKit + widget
+1. Device testing session (barcode, recognition, camera)
+2. HealthKit + widget
+3. Weekly trends
 4. Export golden vectors JSON → decide Android/Web approach
 5. Food-specific model + Indian-food benchmark
 6. Sync/backend decision

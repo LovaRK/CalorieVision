@@ -8,6 +8,7 @@ import GRDB
 /// - "v1": `meal_entry` (ADR-003)
 /// - "v2": `user_food`, `barcode_link` (ADR-010)
 /// - "v3": `label_choice`, `favorite_food`, `meal_template` (ADR-012)
+/// - "v4": `daily_goal` (ADR-014)
 public final class UserDatabase: Sendable {
     let queue: DatabaseQueue
 
@@ -81,6 +82,14 @@ public final class UserDatabase: Sendable {
                     name       TEXT NOT NULL,
                     items_json TEXT NOT NULL,               -- [MealTemplate.Item] JSON
                     created_at INTEGER NOT NULL
+                );
+                """)
+        }
+        migrator.registerMigration("v4") { db in
+            try db.execute(sql: """
+                CREATE TABLE daily_goal (
+                    id INTEGER PRIMARY KEY CHECK (id = 1),
+                    goal_json TEXT NOT NULL
                 );
                 """)
         }

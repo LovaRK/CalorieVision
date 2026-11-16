@@ -25,7 +25,15 @@ final class SQLitePersonalMemoryRepositoryTests: XCTestCase {
     private let day: TimeInterval = 24 * 3600
 
     func testMigrationV3IsApplied() throws {
-        XCTAssertEqual(try UserDatabase(path: path).appliedMigrations(), ["v1", "v2", "v3"])
+        XCTAssertEqual(try UserDatabase(path: path).appliedMigrations(), ["v1", "v2", "v3", "v4"])
+    }
+
+    func testDailyGoalPersists() throws {
+        let database = try UserDatabase(path: path)
+        let goals = SQLiteDailyGoalRepository(database: database)
+        let expected = DailyGoal(kilocalories: 2000, proteinGrams: 120, carbohydratesGrams: 250, fatGrams: 70)
+        try goals.saveDailyGoal(expected)
+        XCTAssertEqual(try SQLiteDailyGoalRepository(database: try UserDatabase(path: path)).dailyGoal(), expected)
     }
 
     func testChoicesFilterByLabelNewestFirstAndSurviveReopen() throws {

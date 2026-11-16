@@ -81,6 +81,25 @@ public final class SQLiteMealRepository: MealRepository {
         }
     }
 
+    public func replace(_ meal: MealEntry) throws {
+        let encoder = JSONEncoder()
+        let food = String(decoding: try encoder.encode(meal.food), as: UTF8.self)
+        let amount = String(decoding: try encoder.encode(meal.amount), as: UTF8.self)
+        let result = String(decoding: try encoder.encode(meal.result), as: UTF8.self)
+        try queue.write { db in
+            try db.execute(sql: "UPDATE meal_entry SET food_id = ?, food_snapshot = ?, amount = ?, result = ? WHERE id = ?",
+                           arguments: [meal.food.id.rawValue, food, amount, result, meal.id.uuidString])
+            guard db.changesCount == 1 else { throw MealRepositoryError.mealNotFound(meal.id) }
+        }
+    }
+
+    public func delete(id: UUID) throws {
+        try queue.write { db in
+            try db.execute(sql: "DELETE FROM meal_entry WHERE id = ?", arguments: [id.uuidString])
+            guard db.changesCount == 1 else { throw MealRepositoryError.mealNotFound(id) }
+        }
+    }
+
     // MARK: - Decoding
 
     private static func meal(from row: Row) throws -> MealEntry {

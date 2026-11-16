@@ -120,6 +120,17 @@ final class SQLiteMealRepositoryTests: XCTestCase {
         XCTAssertEqual(try reopened.allMeals(), [meal])
     }
 
+    func testReplaceAndDeletePersist() throws {
+        let meal = makeMeal()
+        try repository.add(meal)
+        let replacement = MealEntry(id: meal.id, food: meal.food, amount: .grams(dec("100")), result: meal.result, createdAt: meal.createdAt)
+        try repository.replace(replacement)
+        XCTAssertEqual(try repository.allMeals(), [replacement])
+        try repository.delete(id: meal.id)
+        XCTAssertTrue(try repository.allMeals().isEmpty)
+        XCTAssertThrowsError(try repository.delete(id: meal.id))
+    }
+
     func testAddThrowsWhenDatabaseIsReadOnly() throws {
         repository = nil
         try FileManager.default.setAttributes([.posixPermissions: 0o444], ofItemAtPath: dbPath)

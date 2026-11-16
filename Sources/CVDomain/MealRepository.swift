@@ -10,4 +10,16 @@ import Foundation
 public protocol MealRepository: AnyObject {
     func allMeals() throws -> [MealEntry]
     func add(_ meal: MealEntry) throws
+    func replace(_ meal: MealEntry) throws
+    func delete(id: UUID) throws
+}
+
+public enum MealRepositoryError: Error, Equatable, LocalizedError {
+    case mealNotFound(UUID)
+
+    public var errorDescription: String? {
+        switch self {
+        case .mealNotFound: return "That meal no longer exists."
+        }
+    }
 }

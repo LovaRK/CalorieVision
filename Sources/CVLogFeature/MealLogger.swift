@@ -17,14 +17,19 @@ public struct MealLogger: Sendable {
     }
 
     public func makeMeal(food: FoodRecord, amount: NutritionAmount) throws -> MealEntry {
+        try makeMeal(food: food, amount: amount, id: UUID(), createdAt: now().roundedToMilliseconds)
+    }
+
+    /// Calculates a replacement for a previously logged meal without changing its
+    /// identity or local-day membership.
+    public func makeMeal(food: FoodRecord, amount: NutritionAmount, id: UUID, createdAt: Date) throws -> MealEntry {
         let result = try calculator.calculate(food: food, amount: amount)
-        // Millisecond precision matches what repositories persist, so a saved
-        // meal reloads exactly equal to the one created here.
         return MealEntry(
+            id: id,
             food: food,
             amount: amount,
             result: result,
-            createdAt: now().roundedToMilliseconds
+            createdAt: createdAt.roundedToMilliseconds
         )
     }
 
