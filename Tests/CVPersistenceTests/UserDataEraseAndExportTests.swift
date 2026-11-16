@@ -139,3 +139,31 @@ final class UserDataEraseAndExportTests: XCTestCase {
         XCTAssertEqual(decoded.formatVersion, UserDataExport.currentFormatVersion)
     }
 }
+
+/// Regression: the export once truncated instead of rounding milliseconds, so a time could drift by 1 ms
+/// (seen as a flaky round-trip test). Every millisecond of a second must survive exactly.
+final class ExportTimePrecisionTests: XCTestCase {
+    func testEveryMillisecondRoundTripsExactly() throws {
+        let food = FoodRecord(
+            id: FoodID("t"), name: "T (TEST VALUE)", kilocaloriesPer100g: 100, proteinPer100g: 1,
+            carbohydratesPer100g: 1, fatPer100g: 1, fiberPer100g: 1, servings: [],
+            sourceProvenance: "TEST VALUE", databaseVersion: "t"
+        )
+        let result = NutritionResult(
+            kilocalories: 100, proteinGrams: 1, carbohydratesGrams: 1, fatGrams: 1, fiberGrams: 1,
+            gramsUsed: 100, calculationVersion: "t", sourceProvenance: "TEST VALUE", databaseVersion: "t"
+        )
+        let wholeSecond: Int64 = 1_794_870_907
+        for millisecond in 0..<1000 {
+            // Stored times are whole milliseconds, built the way the repository builds them.
+            let date = Date(timeIntervalSince1970: Double(wholeSecond * 1000 + Int64(millisecond)) / 1000)
+            let meal = MealEntry(id: UUID(), food: food, amount: .grams(100), result: result, createdAt: date)
+            let export = UserDataExport(
+                exportedAt: date, meals: [meal], templates: [], favoriteFoodIDs: [], dailyGoal: DailyGoal()
+            )
+            let decoded = try UserDataExport.decode(try export.jsonData())
+            let milliseconds = (decoded.meals[0].createdAt.timeIntervalSince1970 * 1000).rounded()
+            XCTAssertEqual(Int64(milliseconds), wholeSecond * 1000 + Int64(millisecond), "ms \(millisecond)")
+        }
+    }
+}

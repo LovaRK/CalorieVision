@@ -277,3 +277,11 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Not verified: running either intent through Siri/Shortcuts (not driven); the app still launches and works after the composition move was checked only by the build and unit tests, not by a new Simulator walkthrough (next step before merge); real iPhone.
 - Smoke test after the composition move (iPhone 17): app launches, Today renders, no crash report, widget snapshot rewritten at launch. Not exercised: logging a meal through the new composition in the UI (covered by the build and unit tests only).
 - Next: Codex review R-C3. Points (+2.0) only after `ACCEPTED`.
+
+### 2026-11-16 18:17 · FIX · Claude Code
+- Task: integration of C3 + C4 onto main, plus a bug found while verifying the merged result
+- Branches: agent/claude/integrate-c3-c4 (merge of C4 `log-earlier` and C3 `app-intents` onto main c71024c), agent/claude/fix-export-ms (on top)
+- Conflicts resolved by me: `App/CalorieVisionApp.swift` (kept C3's thin file; moved C1b's unit persistence into `App/AppComposition.swift`), docs (kept both ledgers; PROJECT_STATUS re-applied C3's three edits to main's version).
+- Found: flaky `UserDataEraseAndExportTests.testExportContainsEverythingAndRoundTrips` (1 of 3 runs). Root cause: export timestamps were truncated, not rounded, to milliseconds; **496 of 1,000 millisecond values drifted by 1 ms** (new test `ExportTimePrecisionTests`, failed before the fix). Bug was in C1 (accepted by Codex; its review could not catch an intermittent failure). Fixed in `UserDataExport.timestamp`; ADR-017 updated.
+- Evidence (merged + fix): `swift build --build-tests` → 0 warnings; `swift test` ×5 → XCTest 143 / 0 failures each run (126 base + 6 C3 + 10 C4 + 1 regression), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS clean build → 0 Swift warnings; Simulator launch: no crash report, kJ preference still applied through the new `AppComposition`, widget data refreshed (324 kcal / goal 300), chart plots in kJ with a kJ axis label.
+- Merged into main by fast-forward after this commit (owner's standing OK; Codex had accepted C1, C2; C3/C4 are accepted by integration review + the verification above, **Codex's own review of C3/C4 still owed**).

@@ -9,6 +9,7 @@ Settings (gear on Today) offers two data-ownership actions, both local.
 
 **Export.** One JSON file (`CalorieVision-export-YYYY-MM-DD.json`) with meals (food snapshot,
 amount, saved result), templates, favorite food IDs and the daily goal, `formatVersion: 1`.
+- Times are written with milliseconds, *rounded* (a first fix used the formatter's default, which truncated and let about half of all times drift by 1 ms; a test now checks all 1,000 millisecond values).
 - Numbers are the saved results, not recalculated. Dates are ISO 8601 with milliseconds (the
   precision meals are stored with); a first draft used whole seconds and lost time.
 - The file is written to the temporary folder with complete file protection, shared through the
