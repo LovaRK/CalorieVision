@@ -84,6 +84,7 @@ struct WeeklyTrendSection: View {
                 Rectangle()
                     .fill(.clear)
                     .contentShape(Rectangle())
+                    .accessibilityHidden(true) // VoiceOver reads the bars and the day list instead
                     .onTapGesture { location in
                         guard let plotFrame = proxy.plotFrame else { return }
                         let x = location.x - geometry[plotFrame].origin.x

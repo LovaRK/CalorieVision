@@ -27,7 +27,7 @@ How the % is calculated: weighted capabilities × completion (table 2). First re
 | 8 | Apple ecosystem: HealthKit, widgets, App Intents, Watch | 8 | HealthKit write (opt-in) + Today widget built; core tested; Health permission, write and delete verified in the Simulator; **edit path and widget on the home screen not yet verified**; no App Intents/Watch; device builds need a signing Team | 35% |
 | 9 | Sync, accounts, backend | 10 | Not started — needs backend decision | 0% |
 | 10 | macOS / visionOS / Android / Web | 8 | Core package already builds for macOS; no other targets | 5% |
-| — | Cross-cutting: Today totals + goals, onboarding, settings, privacy/export, Hindi/Telugu, accessibility, App Store readiness, CI | 10 | Today totals/goals, meal edit/delete, 7-day calorie trend, settings with data export + delete-all done (C1 awaiting Codex review); remaining scope not started | 45% |
+| — | Cross-cutting: Today totals + goals, onboarding, settings, privacy/export, Hindi/Telugu, accessibility, App Store readiness, CI | 10 | Today totals/goals, meal edit/delete, 7-day calorie trend, settings with data export + delete-all (C1) and onboarding + privacy manifest + large-text pass (C2) done, both awaiting Codex review; remaining scope not started | 45% |
 
 ## 3. Requirements covered (verified)
 
@@ -41,6 +41,7 @@ How the % is calculated: weighted capabilities × completion (table 2). First re
 - Correction memory with decay + guardrails; favorites; recent foods; meal templates (ADR-012)
 - Katori/½ cup/tbsp from USDA cup weights; ½-piece counts; live preview; last-used amount (ADR-013)
 - Today's local totals, optional calorie/macro goals, and edit/delete meals (ADR-014)
+- Onboarding (once), privacy manifest, large-text fixes (ADR-018)
 - Settings: JSON data export and delete-all-data, tested on real SQLite (ADR-017; Simulator-verified)
 - Opt-in Apple Health export (write-only) and Today widget fed through an App Group snapshot (ADR-016; Health permission/write/delete verified in the Simulator, widget display not yet)
 - Last-7-days calorie chart: local days, unlogged ≠ 0, average over logged days, goal line, tap a bar for a day (ADR-015)
@@ -56,7 +57,7 @@ How the % is calculated: weighted capabilities × completion (table 2). First re
 - Accounts, sync, backup/restore (import)
 - Unit preferences (kcal/kJ, g/oz)
 - macOS app target, visionOS, Android, Web
-- Onboarding, settings, units, localization (Hindi/Telugu…), full accessibility audit
+- Units, localization (Hindi/Telugu…), VoiceOver audit on a device
 - App Store: icon, privacy manifest, signing, TestFlight; CI (GitHub Actions/Xcode Cloud)
 
 ## 5. Architecture (what exists)

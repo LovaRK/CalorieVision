@@ -3,6 +3,7 @@ import CVLogFeature
 
 struct ContentView: View {
     @Environment(MealStore.self) private var store
+    @AppStorage("onboarding.completed") private var onboardingCompleted = false
 
     var body: some View {
         TabView {
@@ -12,6 +13,9 @@ struct ContentView: View {
                 .tabItem { Label("Log", systemImage: "plus.circle") }
             HistoryView()
                 .tabItem { Label("History", systemImage: "clock") }
+        }
+        .fullScreenCover(isPresented: Binding(get: { !onboardingCompleted }, set: { _ in })) {
+            OnboardingView { onboardingCompleted = true }
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             if let message = store.storeError {

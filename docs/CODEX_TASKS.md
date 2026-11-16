@@ -43,3 +43,11 @@ Do one task at a time, in the order given. If blocked, park it (WORK_PLAN §4.8)
 - Re-run only: `swift build --build-tests`, `swift test` once (expect XCTest 112, 0 failures), iOS build (0 Swift warnings). Do not re-run ×3.
 - Check against `docs/WORK_PLAN.md` §5 and answer these specifically: Can erase leave a row behind? Can the export file survive on disk after Settings closes or erase? Does anything in the export change a saved number? Does a failed erase leave the UI showing an empty store? Is the data-loss warning clear enough?
 - Output: numbered findings (severity, file:line, fix) and a verdict line `ACCEPTED` / `CHANGES NEEDED (n)` appended to `docs/AGENT_LOG.md` on your own branch (`agent/codex/review-c1`), not on the branch under review.
+
+## R-C2 — Review Claude's C2 (onboarding, privacy manifest, large-text pass)
+- Review branch `agent/claude/onboarding-a11y` (read-only; it is stacked on `agent/claude/settings-export`, so review `git diff agent/claude/settings-export...agent/claude/onboarding-a11y`). Do R-C1 first.
+- Scope: `App/OnboardingView.swift`, `App/ContentView.swift`, `App/PrivacyInfo.xcprivacy`, `App/WeeklyTrendSection.swift` (one line), ADR-018.
+- Re-run only the iOS build (0 Swift warnings); Swift tests are unaffected by this branch (no Sources/Tests change).
+- Check: does the privacy manifest match what the code actually uses (grep for UserDefaults, file timestamps, boot time, disk space APIs)? Does onboarding show again after the first finish? Is any claim in onboarding or ADR untrue (e.g. "no network")? Anything that traps a VoiceOver user?
+- Output as in R-C1, branch `agent/codex/review-c2`.
+
