@@ -117,6 +117,8 @@ How the % is calculated: weighted capabilities × completion (table 2). First re
 
 ## 8. Device-only checks still owed
 
+Step-by-step plan, results table and evidence format: `docs/DEVICE_TEST_PLAN.md`.
+
 - Barcode scanning on a real iPhone
 - Photo recognition accuracy on real meals (iPhone)
 - Camera capture flow on device

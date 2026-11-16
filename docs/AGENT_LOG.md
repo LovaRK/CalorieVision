@@ -156,3 +156,10 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 105 / 0 failures, Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS clean build → 0 Swift warnings.
 - Simulator (iPhone 17): toggle → system "Health Access" sheet lists Carbohydrates, Dietary Energy, Fiber, Protein, Total Fat (write only) → Allow → toggle on, `health.enabled` saved. Relog Roti → app recorded it as written; `healthdb_secure.sqlite` held exactly 5 samples: energy 161, protein 4.2, carbs 24.9, fat 5, fiber 5.2. Delete that meal in the app (confirmation) → `quantity_samples` count 0, `health.written` empty, meals 6 → 5. Widget extension registered with the system (`pluginkit`).
 - Not verified: editing a meal's amount (rewrite path; shares remove+save code with the verified delete); widget on a Simulator home screen (long-press gesture did not open edit mode); real iPhone and signing Team.
+
+### 2026-11-16 17:18 · DONE · Claude Code
+- Task: Real-iPhone test plan (docs only)
+- Branch: agent/claude/device-test-plan
+- Files: docs/DEVICE_TEST_PLAN.md (new), docs/PROJECT_STATUS.md (link), docs/AGENT_LOG.md
+- Evidence: docs only, no code changed; plan checked against ADR-010 (barcode/label), ADR-011 (recognition, benchmark naming `<label>__<name>.jpg`, `CV_BENCHMARK_DIR`), ADR-012 (personal boost), ADR-016 (Health, widget).
+- Not run: nothing in the plan has been executed; it needs the owner's iPhone and a signing Team (an Apple-account decision).
