@@ -52,3 +52,25 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Evidence: `swift build --build-tests` → succeeds, 0 Swift warnings; `swift test` → XCTest 89 executed, 0 failures; Swift Testing 50 passed, 1 benchmark skipped; `python3 -I -m unittest discover -s tools/etl/tests` → 12 tests OK; `xcodegen generate && xcodebuild -project CalorieVision.xcodeproj -scheme CalorieVision -destination 'platform=iOS Simulator,name=iPhone 17' build` → BUILD SUCCEEDED, 0 Swift warnings.
 - Manual checks: editing keeps the original meal UUID/date but recalculates from the selected food and amount; only meals in the current local calendar day contribute to Today; deleting removes a meal and totals refresh.
 - Not verified: interactive simulator walkthrough and real iPhone testing; the iPhone Simulator build is compile-verified.
+
+### 2026-11-16 16:20 · REVIEW · Claude Code
+- Task: Review of Codex branches `agent/codex/add-prd` (ae5a88f, 9c2b87f) and `agent/codex/daily-tracking` (3dd2d4b, c43d3de)
+- Re-ran evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 89 / 0 failures, Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS build (iPhone 17 Simulator) → 0 Swift warnings. Matches Codex's evidence.
+- Simulator walkthrough (done by reviewer): DB migrated to v4 with 7 meals intact; Today = 1,082 kcal (331 + 295 + 161 + 295, hand-checked); edit Dal 1½ → 2 katori = 441 kcal (304 g × 1.45), same UUID and time, persisted; delete → 6 meals, Today = 751 kcal (matches SQL sum); goal 1,800 saved → "751 / 1,800 kcal".
+- Verdict: **accepted with fixes required before merge to main**:
+  1. History swipe "Delete" opens the editor instead of deleting; full swipe opens Edit (confirmed in Simulator)
+  2. Editing an older meal's amount opens at the food's latest amount, not that meal's (code reading)
+  3. Goals accept unrealistic values (18 kcal accepted); add sane ranges
+  4. `EditMealView.swift` / `TodayView.swift` packed into long one-liners; reformat to project style
+  5. ADR-014 says goals are stored "as text" — they are JSON numbers (round-trip verified exact); fix wording
+  6. PROJECT_STATUS overall full-PRD % overstated: 44% + 10 × 25% = ≈ 46.5%, not 49%
+  7. Commit bodies contain literal `\n` instead of line breaks (cosmetic; don't rewrite history)
+  8. Rule slip: work done by switching the shared checkout's branch instead of a separate worktree (AGENTS.md §3.2)
+- PRD (ae5a88f): faithful reconstruction, clearly labelled; owner should replace or confirm it against the original PRD.
+
+### 2026-11-16 16:35 · REVIEW · Codex
+- Task: Full read-only review of the Codex documentation and daily-tracking branches
+- Branch: agent/codex/daily-tracking
+- Files: docs/reviews/codex-full-review.md, docs/AGENT_LOG.md
+- Reviewer verdict: **reopened** — P1 History swipe Delete routes to Edit rather than deletion confirmation; P2 older-meal amount is not passed into the editor. See `docs/reviews/codex-full-review.md` for all findings and suggested fixes.
+- Evidence: `swift build --build-tests` → Build complete, no Swift warnings; `swift test` → passed; Python ETL → 12 OK; iPhone 17 simulator build → BUILD SUCCEEDED, no Swift warnings.
