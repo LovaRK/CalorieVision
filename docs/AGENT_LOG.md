@@ -79,3 +79,11 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Task: Fix daily-tracking review findings
 - Branch: agent/codex/review-fixes
 - Files: App/HistoryView.swift, App/EditMealView.swift, App/AmountEntryView.swift, App/TodayView.swift, Sources/CVDomain/DailyTracking.swift, Sources/CVLogFeature/MealStore.swift, tests, docs/adr/ADR-014-daily-tracking.md, docs/PROJECT_STATUS.md, docs/AGENT_LOG.md
+
+### 2026-11-16 17:00 · DONE · Codex
+- Task: Fix daily-tracking review findings
+- Branch: agent/codex/review-fixes
+- Commits: 06cc242, 9ec0e6e
+- Evidence: `swift build --build-tests` → Build complete, 0 Swift warnings; `swift test` → XCTest 90 executed, 0 failures; Swift Testing 29 + 20 passed, 1 benchmark skipped; `python3 -I -m unittest discover -s tools/etl/tests` → Ran 12 tests, OK; iPhone 17 simulator `xcodebuild` → BUILD SUCCEEDED, 0 Swift warnings.
+- Fixed: separated confirmed swipe delete; edit amount starts from the selected meal; Cancel added to amount sheet; core goal ranges + boundary tests; ADR/status corrections; view formatting.
+- Not verified: interactive simulator walkthrough of the revised gestures and sheets; no real-iPhone checks.
