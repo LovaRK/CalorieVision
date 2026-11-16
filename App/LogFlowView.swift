@@ -14,6 +14,7 @@ struct LogFlowView: View {
     @State private var results: [FoodRecord] = []
     @State private var showSaved = false
     @State private var showScan = false
+    @State private var showRecognize = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -34,7 +35,12 @@ struct LogFlowView: View {
             }
             .navigationTitle("Choose Food")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button {
+                        showRecognize = true
+                    } label: {
+                        Label("Photo of a meal", systemImage: "camera.viewfinder")
+                    }
                     Button {
                         showScan = true
                     } label: {
@@ -44,6 +50,11 @@ struct LogFlowView: View {
             }
             .sheet(isPresented: $showScan) {
                 ScanView { food in
+                    path = [.amount(food)]
+                }
+            }
+            .sheet(isPresented: $showRecognize) {
+                RecognizeMealView { food in
                     path = [.amount(food)]
                 }
             }

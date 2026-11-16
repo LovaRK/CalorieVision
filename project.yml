@@ -22,6 +22,8 @@ targets:
         product: CVPersistence
       - package: CalorieVisionKit
         product: CVCapture
+      - package: CalorieVisionKit
+        product: CVRecognition
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.plovark.calorievision
@@ -31,7 +33,7 @@ targets:
         CODE_SIGN_IDENTITY: ""
         GENERATE_INFOPLIST_FILE: "YES"
         INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
-        INFOPLIST_KEY_NSCameraUsageDescription: "CalorieVision uses the camera to read barcodes and nutrition labels on food packets. Photos are processed on this iPhone and are not uploaded."
+        INFOPLIST_KEY_NSCameraUsageDescription: "CalorieVision uses the camera to read barcodes and nutrition labels on food packets and to suggest foods from meal photos. Photos are processed on this iPhone and are not uploaded."
         TARGETED_DEVICE_FAMILY: "1,2"
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"

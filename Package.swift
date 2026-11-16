@@ -13,7 +13,8 @@ let package = Package(
         .library(name: "CVNutrition", targets: ["CVNutrition"]),
         .library(name: "CVLogFeature", targets: ["CVLogFeature"]),
         .library(name: "CVPersistence", targets: ["CVPersistence"]),
-        .library(name: "CVCapture", targets: ["CVCapture"])
+        .library(name: "CVCapture", targets: ["CVCapture"]),
+        .library(name: "CVRecognition", targets: ["CVRecognition"])
     ],
     dependencies: [
         .package(url: "https://github.com/groue/GRDB.swift", exact: "7.12.0")
@@ -24,6 +25,8 @@ let package = Package(
         .target(name: "CVLogFeature", dependencies: ["CVDomain", "CVNutrition"]),
         // Barcode + nutrition-label capture: pure parsing plus an Apple Vision adapter.
         .target(name: "CVCapture", dependencies: ["CVDomain"]),
+        // Recognition cascade (PRD §11): stages, coordinator, Apple Vision classifier stage.
+        .target(name: "CVRecognition", dependencies: ["CVDomain"]),
         .target(
             name: "CVPersistence",
             dependencies: [
@@ -38,6 +41,7 @@ let package = Package(
         ),
         .testTarget(name: "CVLogFeatureTests", dependencies: ["CVLogFeature"]),
         .testTarget(name: "CVCaptureTests", dependencies: ["CVCapture", "CVDomain", "CVNutrition"]),
+        .testTarget(name: "CVRecognitionTests", dependencies: ["CVRecognition", "CVDomain", "CVLogFeature"]),
         .testTarget(
             name: "CVPersistenceTests",
             dependencies: ["CVPersistence", "CVDomain"],

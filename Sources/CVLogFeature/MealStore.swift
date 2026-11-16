@@ -15,6 +15,10 @@ public final class MealStore {
     @ObservationIgnored private let foodRepository: FoodRepository
     @ObservationIgnored private let logger: MealLogger
 
+    /// The food catalog (your foods + reference data), for features such as photo
+    /// recognition that turn guesses into foods the user can pick.
+    public nonisolated var catalog: any FoodRepository { foodRepository }
+
     public private(set) var meals: [MealEntry]
     public private(set) var storeError: String?
 
