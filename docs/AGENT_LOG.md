@@ -319,3 +319,7 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Found while testing: meals with identical timestamps came back in reverse order after a restore → importer inserts oldest first (test covers).
 - Simulator (iPhone 17): Settings › Prepare export (5 meals, 405 kcal) → copied into Files › Delete all (all tables 0) › Import from a file… › picked the backup › "Import this data? Will add 5 meals." › Import › "Imported. Added 5 meals."; database back to 5 meals / 405 kcal. The backup's goal (300 kcal, outside the allowed 500–10,000 range because my seed bypassed validation) was correctly not restored.
 - Not verified: Share-sheet export hand-off to another device, hostile/huge files, VoiceOver, real iPhone.
+
+### 2026-11-16 18:27 · NOTE · Claude Code (integrator)
+- Merged on main since the last note: X7 (57dbb62) and X6 (9e51465), both implemented by Claude after Codex had no commits on them. Points recomputed: full PRD ≈ 58%, first release ≈ 76%.
+- Codex reviews still owed: R-C3, R-C4, R-C5, R-C1b, R-X7, R-X6 (briefs in docs/CODEX_TASKS.md). Codex build tasks still open: X1 fixes, X2, X4, X5, X3.
