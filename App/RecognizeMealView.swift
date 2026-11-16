@@ -10,7 +10,17 @@ import CVRecognition
 /// picks the food and the amount; calories always come from the food database
 /// (PRD: AI proposes, deterministic code calculates, the user confirms).
 struct RecognizeMealView: View {
-    let onFood: (FoodRecord) -> Void
+    /// A recognized label the user's choice can be remembered for (ADR-012).
+    struct PhotoLabel {
+        let id: String
+        let displayName: String
+    }
+
+    /// The user picked a suggestion; `label` is what the photo looked like.
+    let onFood: (FoodRecord, PhotoLabel?) -> Void
+    /// The user will search instead; `label` is the photo's strongest specific
+    /// label, so the food they then save can be remembered for it.
+    let onSearchInstead: (PhotoLabel?) -> Void
 
     @Environment(MealStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -18,7 +28,7 @@ struct RecognizeMealView: View {
     private enum Phase {
         case choose
         case reading(UIImage)
-        case results(UIImage, [FoodSuggestion], vague: [String])
+        case results(UIImage, [FoodSuggestion], vague: [String], topLabel: PhotoLabel?)
         case failed(String)
     }
 
@@ -84,8 +94,8 @@ struct RecognizeMealView: View {
             }
             .padding()
             .frame(maxHeight: .infinity, alignment: .top)
-        case .results(let image, let suggestions, let vague):
-            results(image: image, suggestions: suggestions, vague: vague)
+        case .results(let image, let suggestions, let vague, let topLabel):
+            results(image: image, suggestions: suggestions, vague: vague, topLabel: topLabel)
         case .failed(let message):
             ContentUnavailableView {
                 Label("Couldn't look at the photo", systemImage: "exclamationmark.triangle")
@@ -98,7 +108,7 @@ struct RecognizeMealView: View {
         }
     }
 
-    private func results(image: UIImage, suggestions: [FoodSuggestion], vague: [String]) -> some View {
+    private func results(image: UIImage, suggestions: [FoodSuggestion], vague: [String], topLabel: PhotoLabel?) -> some View {
         List {
             Section { photo(image).listRowInsets(EdgeInsets()) }
             if suggestions.isEmpty {
@@ -116,16 +126,18 @@ struct RecognizeMealView: View {
                     ForEach(suggestions) { suggestion in
                         Button {
                             dismiss()
-                            onFood(suggestion.food)
+                            onFood(suggestion.food, PhotoLabel(id: suggestion.label, displayName: suggestion.labelDisplayName))
                         } label: {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(suggestion.food.name).foregroundStyle(.primary)
-                                Text("\(suggestion.strength.rawValue) · looks like \(suggestion.labelDisplayName) · "
-                                     + MealFormatting.kcal(suggestion.food.kilocaloriesPer100g) + " kcal per 100 g")
+                                Text(suggestion.food.name)
+                                Text(detail(for: suggestion))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(.plain)
                     }
                 } header: {
                     Text("Tap the food on your plate")
@@ -134,10 +146,22 @@ struct RecognizeMealView: View {
                 }
             }
             Section {
-                Button("Not here — search instead") { dismiss() }
+                Button("Not here — search instead") {
+                    dismiss()
+                    onSearchInstead(topLabel)
+                }
                 Button("Try another photo") { phase = .choose; photoItem = nil }
             }
         }
+    }
+
+    private func detail(for suggestion: FoodSuggestion) -> String {
+        var parts = [suggestion.strength.rawValue, "looks like \(suggestion.labelDisplayName)"]
+        if suggestion.rememberedCount > 0 {
+            parts.append(suggestion.rememberedCount == 1 ? "you chose this before" : "you chose this \(suggestion.rememberedCount)×")
+        }
+        parts.append(MealFormatting.kcal(suggestion.food.kilocaloriesPer100g) + " kcal per 100 g")
+        return parts.joined(separator: " · ")
     }
 
     private func photo(_ image: UIImage) -> some View {
@@ -175,8 +199,14 @@ struct RecognizeMealView: View {
             return
         }
         do {
-            let resolved = try FoodSuggestionResolver.resolve(report, using: store.catalog)
-            phase = .results(image, resolved.suggestions, vague: resolved.recognizedButVague)
+            let labels = Set(report.hypotheses.map(\.label))
+            let resolved = try FoodSuggestionResolver.resolve(
+                report, using: store.catalog, memory: store.photoChoices(forLabels: labels)
+            )
+            let top = report.hypotheses.first { FoodLabelMap.isSpecific($0.label) }.flatMap { hypothesis in
+                FoodLabelMap.label(for: hypothesis.label).map { PhotoLabel(id: hypothesis.label, displayName: $0.displayName) }
+            }
+            phase = .results(image, resolved.suggestions, vague: resolved.recognizedButVague, topLabel: top)
         } catch {
             phase = .failed(error.localizedDescription)
         }

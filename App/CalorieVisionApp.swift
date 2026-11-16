@@ -13,11 +13,13 @@ struct CalorieVisionApp: App {
         //   still works in memory and the user is told history won't be kept.
         // - Foods: the bundled, read-only USDA reference database; if it is
         //   missing or unreadable, the picker is empty and the user is told why.
-        // - Your foods (scanned labels) and barcode links share the meals database.
+        // - Your foods (scanned labels), barcode links, photo choices, favorites and
+        //   templates share the meals database.
         var problems: [String] = []
 
         let mealRepository: MealRepository
         let userFoods: UserFoodRepository
+        let memory: PersonalMemoryRepository
         do {
             let dbURL = URL.applicationSupportDirectory
                 .appending(path: "CalorieVision", directoryHint: .isDirectory)
@@ -25,9 +27,11 @@ struct CalorieVisionApp: App {
             let database = try UserDatabase(path: dbURL.path(percentEncoded: false))
             mealRepository = SQLiteMealRepository(database: database)
             userFoods = SQLiteUserFoodRepository(database: database)
+            memory = SQLitePersonalMemoryRepository(database: database)
         } catch {
             mealRepository = InMemoryMealRepository()
             userFoods = InMemoryUserFoodRepository()
+            memory = InMemoryPersonalMemoryRepository()
             problems.append("Meal history can't be saved on this device right now "
                 + "(\(error.localizedDescription)). Meals you log will be lost when the app closes.")
         }
@@ -45,7 +49,8 @@ struct CalorieVisionApp: App {
 
         let store = MealStore(
             repository: mealRepository,
-            foodRepository: CombinedFoodRepository(user: userFoods, reference: referenceFoods)
+            foodRepository: CombinedFoodRepository(user: userFoods, reference: referenceFoods),
+            memory: memory
         )
         if !problems.isEmpty {
             store.reportPersistenceFailure(problems.joined(separator: " "))

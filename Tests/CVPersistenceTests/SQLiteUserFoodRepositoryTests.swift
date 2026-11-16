@@ -37,8 +37,8 @@ final class SQLiteUserFoodRepositoryTests: XCTestCase {
         )
     }
 
-    func testMigrationsV1AndV2AreApplied() throws {
-        XCTAssertEqual(try database.appliedMigrations(), ["v1", "v2"])
+    func testAllMigrationsAreApplied() throws {
+        XCTAssertEqual(try database.appliedMigrations(), ["v1", "v2", "v3"])
     }
 
     func testExistingV1DatabaseUpgradesWithMealsIntact() throws {
@@ -61,7 +61,7 @@ final class SQLiteUserFoodRepositoryTests: XCTestCase {
         try queue.close()
 
         let upgraded = try UserDatabase(path: oldPath)
-        XCTAssertEqual(try upgraded.appliedMigrations(), ["v1", "v2"])
+        XCTAssertEqual(try upgraded.appliedMigrations(), ["v1", "v2", "v3"])
         let check = try DatabaseQueue(path: oldPath)
         XCTAssertEqual(try check.read { try Int.fetchOne($0, sql: "SELECT count(*) FROM meal_entry") }, 1)
     }

@@ -6,6 +6,8 @@ struct AmountEntryView: View {
     let food: FoodRecord
     let onContinue: (NutritionAmount) -> Void
 
+    @Environment(MealStore.self) private var store
+
     private enum Mode: Hashable {
         case grams
         case servings
@@ -64,13 +66,22 @@ struct AmountEntryView: View {
             }
         }
         .navigationTitle(food.name)
-            .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             if selectedServingID == nil, let first = food.servings.first {
                 selectedServingID = first.id
             }
         }
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                let isFavorite = store.isFavorite(food.id)
+                Button {
+                    store.setFavorite(food, !isFavorite)
+                } label: {
+                    Label(isFavorite ? "Remove from favorites" : "Add to favorites",
+                          systemImage: isFavorite ? "star.fill" : "star")
+                }
+            }
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
                 Button("Done") { isGramsFocused = false }

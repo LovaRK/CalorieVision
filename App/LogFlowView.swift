@@ -8,6 +8,17 @@ struct LogFlowView: View {
         case result(food: FoodRecord, amount: NutritionAmount)
     }
 
+    /// The photo the user is logging a food for. The food they save is remembered
+    /// for that photo's label (ADR-012). Expires so an unrelated later meal isn't
+    /// attributed to an old photo.
+    struct PhotoContext {
+        static let lifetime: TimeInterval = 15 * 60
+        let label: String
+        let labelDisplayName: String
+        let startedAt: Date
+        var isFresh: Bool { Date().timeIntervalSince(startedAt) < Self.lifetime }
+    }
+
     @Environment(MealStore.self) private var store
     @State private var path: [Route] = []
     @State private var searchText = ""
@@ -15,21 +26,51 @@ struct LogFlowView: View {
     @State private var showSaved = false
     @State private var showScan = false
     @State private var showRecognize = false
+    @State private var photoContext: PhotoContext?
+    @State private var templateToLog: MealTemplate?
+    @State private var errorMessage: String?
+
+    private var isSearching: Bool { !searchText.trimmingCharacters(in: .whitespaces).isEmpty }
 
     var body: some View {
         NavigationStack(path: $path) {
-            List(results, id: \.id) { food in
-                NavigationLink(value: Route.amount(food)) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(food.name)
-                        Text(MealFormatting.kcal(food.kilocaloriesPer100g) + " kcal per 100 g")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+            List {
+                if let photoContext, photoContext.isFresh, path.isEmpty {
+                    Section {
+                        PhotoContextRow(context: photoContext) { self.photoContext = nil }
                     }
+                }
+                if !isSearching {
+                    if !store.templates.isEmpty {
+                        Section("Templates") {
+                            ForEach(store.templates) { template in
+                                Button { templateToLog = template } label: { TemplateRow(template: template) }
+                                    .buttonStyle(.plain)
+                                    .swipeActions {
+                                        Button("Delete", role: .destructive) { delete(template) }
+                                    }
+                            }
+                        }
+                    }
+                    let favorites = store.favoriteFoods()
+                    if !favorites.isEmpty {
+                        Section("Favorites") { foodRows(favorites) }
+                    }
+                    let recents = store.recentFoods()
+                    if !recents.isEmpty {
+                        Section("Recent") { foodRows(recents) }
+                    }
+                    if favorites.isEmpty && recents.isEmpty && store.templates.isEmpty {
+                        Section { foodRows(results) }
+                    } else {
+                        Section("Common foods") { foodRows(results) }
+                    }
+                } else {
+                    foodRows(results)
                 }
             }
             .overlay {
-                if results.isEmpty, !searchText.trimmingCharacters(in: .whitespaces).isEmpty {
+                if results.isEmpty, isSearching {
                     ContentUnavailableView.search(text: searchText)
                 }
             }
@@ -37,11 +78,13 @@ struct LogFlowView: View {
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Button {
+                        photoContext = nil
                         showRecognize = true
                     } label: {
                         Label("Photo of a meal", systemImage: "camera.viewfinder")
                     }
                     Button {
+                        photoContext = nil
                         showScan = true
                     } label: {
                         Label("Scan a packet", systemImage: "barcode.viewfinder")
@@ -54,9 +97,15 @@ struct LogFlowView: View {
                 }
             }
             .sheet(isPresented: $showRecognize) {
-                RecognizeMealView { food in
-                    path = [.amount(food)]
-                }
+                RecognizeMealView(
+                    onFood: { food, label in
+                        photoContext = label.map { PhotoContext(label: $0.id, labelDisplayName: $0.displayName, startedAt: Date()) }
+                        path = [.amount(food)]
+                    },
+                    onSearchInstead: { label in
+                        photoContext = label.map { PhotoContext(label: $0.id, labelDisplayName: $0.displayName, startedAt: Date()) }
+                    }
+                )
             }
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search foods")
             .task(id: searchText) {
@@ -70,10 +119,32 @@ struct LogFlowView: View {
                     }
                 case .result(let food, let amount):
                     NutritionResultView(food: food, amount: amount) {
+                        if let photoContext, photoContext.isFresh {
+                            store.rememberPhotoChoice(label: photoContext.label, food: food)
+                        }
+                        photoContext = nil
                         path.removeAll()
                         flashSaved()
                     }
                 }
+            }
+            .confirmationDialog(
+                templateToLog.map { "Log \($0.name)?" } ?? "",
+                isPresented: .init(get: { templateToLog != nil }, set: { if !$0 { templateToLog = nil } }),
+                titleVisibility: .visible,
+                presenting: templateToLog
+            ) { template in
+                Button("Log \(template.items.count) \(template.items.count == 1 ? "item" : "items")") { log(template) }
+                Button("Cancel", role: .cancel) {}
+            } message: { template in
+                Text(templateSummary(template))
+            }
+            .alert("Couldn't do that", isPresented: .init(
+                get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } }
+            )) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(errorMessage ?? "")
             }
             .overlay(alignment: .bottom) {
                 if showSaved {
@@ -88,11 +159,95 @@ struct LogFlowView: View {
         }
     }
 
+    @ViewBuilder
+    private func foodRows(_ foods: [FoodRecord]) -> some View {
+        ForEach(foods, id: \.id) { food in
+            NavigationLink(value: Route.amount(food)) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(food.name)
+                    Text(MealFormatting.kcal(food.kilocaloriesPer100g) + " kcal per 100 g")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private func templateSummary(_ template: MealTemplate) -> String {
+        let foods = template.items.map(\.foodName).joined(separator: ", ")
+        guard let kcal = store.templateKilocalories(template) else {
+            return foods + "\nSome foods are no longer in the food database."
+        }
+        return foods + "\n" + MealFormatting.kcal(kcal) + " kcal with today's food data"
+    }
+
+    private func log(_ template: MealTemplate) {
+        do {
+            try store.logTemplate(template)
+            flashSaved()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    private func delete(_ template: MealTemplate) {
+        do {
+            try store.deleteTemplate(template)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
     private func flashSaved() {
         showSaved = true
         Task {
             try? await Task.sleep(for: .seconds(1.5))
             showSaved = false
         }
+    }
+}
+
+private struct PhotoContextRow: View {
+    let context: LogFlowView.PhotoContext
+    let onCancel: () -> Void
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "camera.viewfinder")
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            Text("Finding the food from your photo (it looked like \(context.labelDisplayName)). "
+                 + "The food you save will be suggested first next time.")
+                .font(.footnote)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button("Don't remember", systemImage: "xmark", action: onCancel)
+                .labelStyle(.iconOnly)
+                .buttonStyle(.borderless)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct TemplateRow: View {
+    @Environment(MealStore.self) private var store
+    let template: MealTemplate
+
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(template.name)
+                Text(template.items.map(\.foodName).joined(separator: ", "))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            Spacer()
+            if let kcal = store.templateKilocalories(template) {
+                Text(MealFormatting.kcal(kcal) + " kcal")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .contentShape(Rectangle())
     }
 }

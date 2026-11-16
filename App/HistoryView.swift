@@ -3,11 +3,16 @@ import CVLogFeature
 
 struct HistoryView: View {
     @Environment(MealStore.self) private var store
-    @State private var relogErrorMessage: String?
+    @State private var alert: (title: String, message: String)?
+    @State private var selecting = false
+    @State private var selection = Set<UUID>()
+    @State private var askTemplateName = false
+    @State private var templateName = ""
+    @State private var confirmForget = false
 
     var body: some View {
         NavigationStack {
-            List(store.meals) { meal in
+            List(store.meals, selection: $selection) { meal in
                 HStack {
                     VStack(alignment: .leading) {
                         Text(meal.food.name)
@@ -22,25 +27,103 @@ struct HistoryView: View {
                             .foregroundStyle(.tertiary)
                     }
                     Spacer()
-                    Button("Relog") {
-                        do {
-                            try store.relog(meal)
-                        } catch {
-                            relogErrorMessage = error.localizedDescription
+                    if !selecting {
+                        Button("Relog") {
+                            do {
+                                try store.relog(meal)
+                            } catch {
+                                alert = ("Could not relog", error.localizedDescription)
+                            }
                         }
+                        .buttonStyle(.bordered)
                     }
-                    .buttonStyle(.bordered)
                 }
             }
-            .navigationTitle("History")
-            .alert("Could not relog", isPresented: .init(
-                get: { relogErrorMessage != nil },
-                set: { if !$0 { relogErrorMessage = nil } }
-            )) {
-                Button("OK", role: .cancel) { relogErrorMessage = nil }
+            .environment(\.editMode, .constant(selecting ? .active : .inactive))
+            .overlay {
+                if store.meals.isEmpty {
+                    ContentUnavailableView("No meals yet", systemImage: "fork.knife",
+                                           description: Text("Meals you log appear here."))
+                }
+            }
+            .navigationTitle(selecting ? "Choose meals" : "History")
+            .toolbar { toolbar }
+            .alert("Name this template", isPresented: $askTemplateName) {
+                TextField("e.g. Usual breakfast", text: $templateName)
+                Button("Save") { saveTemplate() }
+                Button("Cancel", role: .cancel) {}
             } message: {
-                Text(relogErrorMessage ?? "")
+                Text("\(selection.count) \(selection.count == 1 ? "meal" : "meals"). "
+                     + "Logging the template later uses the same amounts and today's food data.")
+            }
+            .confirmationDialog("Forget photo choices?", isPresented: $confirmForget, titleVisibility: .visible) {
+                Button("Forget photo choices", role: .destructive) { forgetPhotoChoices() }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Photo suggestions will stop putting the foods you picked before first. "
+                     + "Your meals, favorites and templates are kept.")
+            }
+            .alert(alert?.title ?? "", isPresented: .init(
+                get: { alert != nil },
+                set: { if !$0 { alert = nil } }
+            )) {
+                Button("OK", role: .cancel) { alert = nil }
+            } message: {
+                Text(alert?.message ?? "")
             }
         }
+    }
+
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        if selecting {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancel") { endSelection() }
+            }
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Save as template") {
+                    templateName = ""
+                    askTemplateName = true
+                }
+                .disabled(selection.isEmpty)
+            }
+        } else {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button("Save meals as a template", systemImage: "square.stack") { selecting = true }
+                        .disabled(store.meals.isEmpty)
+                    Button("Forget photo choices", systemImage: "camera.badge.ellipsis", role: .destructive) {
+                        confirmForget = true
+                    }
+                } label: {
+                    Label("More", systemImage: "ellipsis.circle")
+                }
+            }
+        }
+    }
+
+    private func saveTemplate() {
+        let meals = store.meals.filter { selection.contains($0.id) }
+        do {
+            let template = try store.saveTemplate(name: templateName, meals: meals)
+            endSelection()
+            alert = ("Template saved", "“\(template.name)” is at the top of the Log screen.")
+        } catch {
+            alert = ("Couldn't save the template", error.localizedDescription)
+        }
+    }
+
+    private func forgetPhotoChoices() {
+        do {
+            try store.forgetPhotoChoices()
+            alert = ("Photo choices forgotten", "Suggestions now come from photo recognition alone.")
+        } catch {
+            alert = ("Couldn't forget photo choices", error.localizedDescription)
+        }
+    }
+
+    private func endSelection() {
+        selecting = false
+        selection.removeAll()
     }
 }

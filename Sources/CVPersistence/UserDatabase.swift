@@ -7,6 +7,7 @@ import GRDB
 /// Migrations are append-only; a shipped migration is never edited.
 /// - "v1": `meal_entry` (ADR-003)
 /// - "v2": `user_food`, `barcode_link` (ADR-010)
+/// - "v3": `label_choice`, `favorite_food`, `meal_template` (ADR-012)
 public final class UserDatabase: Sendable {
     let queue: DatabaseQueue
 
@@ -58,6 +59,27 @@ public final class UserDatabase: Sendable {
                 CREATE TABLE barcode_link (
                     gtin       TEXT PRIMARY KEY NOT NULL,   -- GTIN-14
                     food_id    TEXT NOT NULL REFERENCES user_food(id),
+                    created_at INTEGER NOT NULL
+                );
+                """)
+        }
+        migrator.registerMigration("v3") { db in
+            try db.execute(sql: """
+                CREATE TABLE label_choice (
+                    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+                    label     TEXT NOT NULL,                -- recognizer label, e.g. "soup"
+                    food_id   TEXT NOT NULL,                -- food the user confirmed
+                    chosen_at INTEGER NOT NULL              -- ms since 1970 UTC
+                );
+                CREATE INDEX label_choice_label ON label_choice(label, chosen_at);
+                CREATE TABLE favorite_food (
+                    food_id    TEXT PRIMARY KEY NOT NULL,
+                    created_at INTEGER NOT NULL
+                );
+                CREATE TABLE meal_template (
+                    id         TEXT PRIMARY KEY NOT NULL,   -- UUID
+                    name       TEXT NOT NULL,
+                    items_json TEXT NOT NULL,               -- [MealTemplate.Item] JSON
                     created_at INTEGER NOT NULL
                 );
                 """)

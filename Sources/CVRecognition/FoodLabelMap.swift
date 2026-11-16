@@ -19,6 +19,12 @@ public enum FoodLabelMap {
     }
 
     /// All identifiers this map understands (for tests and coverage reports).
+    /// True for labels that lead to specific foods ("curry"); false for generic
+    /// ("food", "fruit") and unknown labels. Only specific labels get personal memory.
+    public static func isSpecific(_ identifier: String) -> Bool {
+        label(for: identifier).map { !$0.catalogQueries.isEmpty } ?? false
+    }
+
     public static var knownIdentifiers: Set<String> {
         Set(queries.keys).union(genericNames.keys)
     }

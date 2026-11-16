@@ -14,6 +14,8 @@ public final class MealStore {
     @ObservationIgnored private let repository: MealRepository
     @ObservationIgnored private let foodRepository: FoodRepository
     @ObservationIgnored private let logger: MealLogger
+    @ObservationIgnored private let memory: PersonalMemoryRepository
+    @ObservationIgnored private let now: @Sendable () -> Date
 
     /// The food catalog (your foods + reference data), for features such as photo
     /// recognition that turn guesses into foods the user can pick.
@@ -21,19 +23,33 @@ public final class MealStore {
 
     public private(set) var meals: [MealEntry]
     public private(set) var storeError: String?
+    /// Favorite foods' IDs, most recently added first.
+    public private(set) var favoriteIDs: [FoodID] = []
+    /// Meal templates, newest first.
+    public private(set) var templates: [MealTemplate] = []
 
     public init(
         repository: MealRepository = InMemoryMealRepository(),
         foodRepository: FoodRepository,
-        logger: MealLogger = MealLogger()
+        memory: PersonalMemoryRepository = InMemoryPersonalMemoryRepository(),
+        logger: MealLogger = MealLogger(),
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.repository = repository
         self.foodRepository = foodRepository
+        self.memory = memory
         self.logger = logger
+        self.now = now
         do {
             self.meals = try repository.allMeals()
         } catch {
             self.meals = []
+            self.storeError = error.localizedDescription
+        }
+        do {
+            self.favoriteIDs = try memory.favoriteFoodIDs()
+            self.templates = try memory.templates()
+        } catch {
             self.storeError = error.localizedDescription
         }
     }
@@ -104,6 +120,131 @@ public final class MealStore {
             throw MealLoggingError.userFoodsUnavailable
         }
         try userFoods.save(food, barcode: barcode)
+    }
+
+    // MARK: - Recent and favorite foods
+
+    /// Foods from recent meals, newest first, one entry per food, using each food's
+    /// current record. Foods no longer in the catalog are left out.
+    public func recentFoods(limit: Int = 8) -> [FoodRecord] {
+        var seen = Set<FoodID>()
+        var foods: [FoodRecord] = []
+        for meal in meals where foods.count < limit && seen.insert(meal.food.id).inserted {
+            if let food = currentFood(meal.food.id) { foods.append(food) }
+        }
+        return foods
+    }
+
+    /// Favorite foods (current records), most recently added first.
+    public func favoriteFoods() -> [FoodRecord] {
+        favoriteIDs.compactMap(currentFood)
+    }
+
+    public func isFavorite(_ id: FoodID) -> Bool {
+        favoriteIDs.contains(id)
+    }
+
+    public func setFavorite(_ food: FoodRecord, _ isFavorite: Bool) {
+        do {
+            try memory.setFavorite(food.id, isFavorite, at: now())
+            favoriteIDs = try memory.favoriteFoodIDs()
+        } catch {
+            storeError = error.localizedDescription
+        }
+    }
+
+    // MARK: - Photo corrections (ADR-012)
+
+    /// Remembers that the user confirmed `food` for a photo labelled `label`.
+    /// Call only after the meal is saved (the user confirmed it).
+    public func rememberPhotoChoice(label: String, food: FoodRecord) {
+        do {
+            try memory.recordChoice(LabelChoice(label: label, foodID: food.id, chosenAt: now()))
+        } catch {
+            storeError = error.localizedDescription
+        }
+    }
+
+    /// Past photo choices for these labels, newest first (empty on failure).
+    public func photoChoices(forLabels labels: Set<String>) -> [LabelChoice] {
+        do {
+            return try memory.choices(forLabels: labels)
+        } catch {
+            storeError = error.localizedDescription
+            return []
+        }
+    }
+
+    public func forgetPhotoChoices() throws {
+        try memory.forgetChoices()
+    }
+
+    // MARK: - Meal templates
+
+    /// Saves the foods and amounts of `meals` (oldest first) as a named template.
+    @discardableResult
+    public func saveTemplate(name: String, meals selected: [MealEntry]) throws -> MealTemplate {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { throw MealLoggingError.templateNameMissing }
+        guard !selected.isEmpty else { throw MealLoggingError.templateEmpty }
+        let items = selected.sorted { $0.createdAt < $1.createdAt }.map {
+            MealTemplate.Item(foodID: $0.food.id, foodName: $0.food.name, amount: $0.amount)
+        }
+        let template = MealTemplate(name: name, items: items, createdAt: now().roundedToMilliseconds)
+        try memory.saveTemplate(template)
+        templates = try memory.templates()
+        return template
+    }
+
+    public func deleteTemplate(_ template: MealTemplate) throws {
+        try memory.deleteTemplate(id: template.id)
+        templates = try memory.templates()
+    }
+
+    /// Total kilocalories of a template with today's food records; nil if a food
+    /// is missing or an amount no longer fits the food.
+    public func templateKilocalories(_ template: MealTemplate) -> Decimal? {
+        var total = Decimal(0)
+        for item in template.items {
+            guard let food = currentFood(item.foodID),
+                  let result = logger.preview(food: food, amount: item.amount) else { return nil }
+            total += result.kilocalories
+        }
+        return total
+    }
+
+    /// Logs every item of `template` with each food's current record. All or
+    /// nothing: if any food is missing or can't be calculated, nothing is logged.
+    public func logTemplate(_ template: MealTemplate) throws {
+        guard !template.items.isEmpty else { throw MealLoggingError.templateEmpty }
+        var missing: [String] = []
+        var planned: [(FoodRecord, NutritionAmount)] = []
+        for item in template.items {
+            guard let food = try foodRepository.food(id: item.foodID) else {
+                missing.append(item.foodName)
+                continue
+            }
+            planned.append((food, item.amount))
+        }
+        guard missing.isEmpty else { throw MealLoggingError.templateFoodsMissing(missing) }
+        let entries = try planned.map { try logger.makeMeal(food: $0.0, amount: $0.1) }
+        do {
+            for entry in entries { try repository.add(entry) }
+        } catch {
+            refresh() // show whatever was saved before the failure
+            storeError = error.localizedDescription
+            throw error
+        }
+        refresh()
+    }
+
+    private func currentFood(_ id: FoodID) -> FoodRecord? {
+        do {
+            return try foodRepository.food(id: id)
+        } catch {
+            storeError = error.localizedDescription
+            return nil
+        }
     }
 
     /// Reloads meals from the repository. Clears `storeError` on success.
