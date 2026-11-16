@@ -122,6 +122,18 @@ public final class MealStore {
         try userFoods.save(food, barcode: barcode)
     }
 
+    // MARK: - Portion memory (ADR-013)
+
+    /// The amount used the last time this food was logged, if it still fits the
+    /// food (a serving that no longer exists is not offered).
+    public func lastAmount(for food: FoodRecord) -> NutritionAmount? {
+        guard let amount = meals.first(where: { $0.food.id == food.id })?.amount else { return nil }
+        if case .servings(_, let servingID) = amount, !food.servings.contains(where: { $0.id == servingID }) {
+            return nil
+        }
+        return amount
+    }
+
     // MARK: - Recent and favorite foods
 
     /// Foods from recent meals, newest first, one entry per food, using each food's

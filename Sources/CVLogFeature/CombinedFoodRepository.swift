@@ -1,9 +1,11 @@
 import Foundation
 import CVDomain
+import CVNutrition
 
 /// One catalog for the app: the user's own foods (labels they scanned) first, then
 /// the read-only reference data. Saves and barcode links go to the user side only,
-/// so canonical USDA records are never modified.
+/// so canonical USDA records are never modified. Reference foods get household
+/// measures (katori, ½ cup, tablespoon) derived from their cup weight (ADR-013).
 public struct CombinedFoodRepository: UserFoodRepository {
     private let user: any UserFoodRepository
     private let reference: any FoodRepository
@@ -14,14 +16,14 @@ public struct CombinedFoodRepository: UserFoodRepository {
     }
 
     public func food(id: FoodID) throws -> FoodRecord? {
-        id.isUserFood ? try user.food(id: id) : try reference.food(id: id)
+        id.isUserFood ? try user.food(id: id) : try reference.food(id: id).map(HouseholdMeasures.augment)
     }
 
     /// User matches first (newest first), then reference matches, without duplicates.
     public func search(_ query: String, limit: Int) throws -> [FoodRecord] {
         let limit = max(0, limit)
         let mine = try user.search(query, limit: limit)
-        let rest = try reference.search(query, limit: limit)
+        let rest = try reference.search(query, limit: limit).map(HouseholdMeasures.augment)
         var seen = Set<FoodID>()
         return Array((mine + rest).filter { seen.insert($0.id).inserted }.prefix(limit))
     }

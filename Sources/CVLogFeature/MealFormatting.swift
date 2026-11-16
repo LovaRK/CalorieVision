@@ -22,8 +22,18 @@ public enum MealFormatting {
             if name.hasPrefix("1 ") {
                 name.removeFirst(2)
             }
-            return count.formatted(.number.precision(.fractionLength(0))) + " x " + name
+            return Self.count(count) + " x " + name
         }
+    }
+
+    /// Serving counts in steps of ½: "½", "1", "1½", "2". Other fractions (older
+    /// entries) show up to two decimals.
+    public static func count(_ value: Decimal) -> String {
+        let whole = NSDecimalNumber(decimal: value).intValue
+        let fraction = value - Decimal(whole)
+        if fraction == 0 { return "\(whole)" }
+        if fraction == Decimal(string: "0.5")! { return whole == 0 ? "½" : "\(whole)½" }
+        return value.formatted(.number.precision(.fractionLength(0...2)))
     }
 
     public static func time(_ date: Date) -> String {
