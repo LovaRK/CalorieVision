@@ -9,6 +9,7 @@ import GRDB
 /// - "v2": `user_food`, `barcode_link` (ADR-010)
 /// - "v3": `label_choice`, `favorite_food`, `meal_template` (ADR-012)
 /// - "v4": `daily_goal` (ADR-014)
+/// - "v5": `custom_measure` (ADR-023)
 public final class UserDatabase: Sendable {
     let queue: DatabaseQueue
 
@@ -102,6 +103,18 @@ public final class UserDatabase: Sendable {
                     id INTEGER PRIMARY KEY CHECK (id = 1),
                     goal_json TEXT NOT NULL
                 );
+                """)
+        }
+        migrator.registerMigration("v5") { db in
+            try db.execute(sql: """
+                CREATE TABLE custom_measure (
+                    id         TEXT PRIMARY KEY NOT NULL,
+                    food_id    TEXT NOT NULL,
+                    name       TEXT NOT NULL,
+                    grams      TEXT NOT NULL,
+                    created_at INTEGER NOT NULL
+                );
+                CREATE INDEX custom_measure_food ON custom_measure (food_id);
                 """)
         }
         return migrator

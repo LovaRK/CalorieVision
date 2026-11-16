@@ -4,7 +4,8 @@ import CVLogFeature
 import CVNutrition
 
 struct AmountEntryView: View {
-    let food: FoodRecord
+    /// The food as it came in; `food` adds the user's own measures after one is added or removed.
+    let baseFood: FoodRecord
     let initialAmount: NutritionAmount?
     let onContinue: (NutritionAmount) -> Void
 
@@ -21,14 +22,20 @@ struct AmountEntryView: View {
     @State private var halfCount: Int = 2
     @State private var selectedServingID: ServingID?
     @State private var lastAmount: NutritionAmount?
+    @State private var refreshedFood: FoodRecord?
+    @State private var myMeasures: [CustomMeasure] = []
+    @State private var addingMeasure = false
+    @State private var measureError: String?
     @State private var didSetUp = false
     @FocusState private var isGramsFocused: Bool
 
     init(food: FoodRecord, initialAmount: NutritionAmount? = nil, onContinue: @escaping (NutritionAmount) -> Void) {
-        self.food = food
+        self.baseFood = food
         self.initialAmount = initialAmount
         self.onContinue = onContinue
     }
+
+    private var food: FoodRecord { refreshedFood ?? baseFood }
 
     private var count: Decimal { Decimal(halfCount) / 2 }
 
@@ -79,6 +86,24 @@ struct AmountEntryView: View {
             }
 
             Section {
+                ForEach(myMeasures) { measure in
+                    LabeledContent(measure.name, value: store.displayUnits.foodWeight(measure.grams))
+                        .swipeActions {
+                            Button("Delete", role: .destructive) { remove(measure) }
+                        }
+                }
+                Button("Add my own measure", systemImage: "plus") { addingMeasure = true }
+                if let measureError {
+                    Text(measureError).foregroundStyle(.red)
+                }
+            } header: {
+                Text("My measures")
+            } footer: {
+                Text("Save your own katori, bowl or spoon for this food, for example \"my katori = 180 g\". "
+                    + "Meals you logged with it keep their numbers if you delete it.")
+            }
+
+            Section {
                 if let amount, let result = store.preview(food: food, amount: amount) {
                     LabeledContent("This amount") {
                         Text("\(store.displayUnits.foodWeight(result.gramsUsed)) · \(store.displayUnits.energy(result.kilocalories))")
@@ -99,6 +124,13 @@ struct AmountEntryView: View {
         .navigationTitle(food.name)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: setUp)
+        .sheet(isPresented: $addingMeasure) {
+            AddMeasureSheet(food: food) { measure in
+                reloadMeasures()
+                mode = .servings
+                selectedServingID = measure.serving.id
+            }
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 let isFavorite = store.isFavorite(food.id)
@@ -121,6 +153,7 @@ struct AmountEntryView: View {
     private func setUp() {
         guard !didSetUp else { return }
         didSetUp = true
+        reloadMeasures()
         selectedServingID = food.servings.first?.id
         mode = food.servings.isEmpty ? .grams : .servings
 
@@ -135,6 +168,76 @@ struct AmountEntryView: View {
             halfCount = max(1, NSDecimalNumber(decimal: count * 2).intValue)
         case nil:
             break
+        }
+    }
+}
+
+extension AmountEntryView {
+    /// Re-reads the food with the user's measures so the picker and the calculation see them.
+    fileprivate func reloadMeasures() {
+        refreshedFood = store.refreshedFood(baseFood)
+        myMeasures = store.customMeasures(for: baseFood)
+    }
+
+    fileprivate func remove(_ measure: CustomMeasure) {
+        do {
+            try store.deleteCustomMeasure(measure)
+            measureError = nil
+            if selectedServingID == measure.serving.id { selectedServingID = nil }
+            reloadMeasures()
+            if selectedServingID == nil { selectedServingID = food.servings.first?.id }
+            if food.servings.isEmpty { mode = .grams }
+        } catch {
+            measureError = error.localizedDescription
+        }
+    }
+}
+
+/// Name + weight for a new measure; every rule is in `CustomMeasureRules` (ADR-023).
+private struct AddMeasureSheet: View {
+    @Environment(MealStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+
+    let food: FoodRecord
+    let saved: (CustomMeasure) -> Void
+
+    @State private var name = ""
+    @State private var gramsText = ""
+    @State private var error: String?
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("Name, e.g. my katori", text: $name)
+                    TextField("Weight in grams", text: $gramsText).keyboardType(.decimalPad)
+                } footer: {
+                    Text("Weigh the food once on a kitchen scale and enter what one of your measure holds (1 to 5,000 g).")
+                }
+                if let error {
+                    Text(error).foregroundStyle(.red)
+                }
+            }
+            .navigationTitle("My measure")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Save") { save() } }
+            }
+        }
+    }
+
+    private func save() {
+        guard let grams = parseGrams(gramsText) else {
+            error = "Enter the weight as a number of grams."
+            return
+        }
+        do {
+            let measure = try store.addCustomMeasure(name: name, grams: grams, to: food)
+            saved(measure)
+            dismiss()
+        } catch {
+            self.error = error.localizedDescription
         }
     }
 }

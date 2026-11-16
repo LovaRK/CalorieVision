@@ -97,3 +97,10 @@ Do one task at a time, in the order given. If blocked, park it (WORK_PLAN §4.8)
 - Check: can the "log again" intent add a meal without the confirmation step? Can it run before the store is ready, or twice at once? Does it behave when storage is in the in-memory fallback? Is any spoken sentence wrong or misleading (over/under goal, singular/plural)?
 - Output as in R-C1, branch `agent/codex/review-c3`.
 
+## R-X7 — Review Claude's X7 (custom household measures; taken over from Codex)
+- Review branch `agent/claude/custom-measures` (read-only; diff `main...agent/claude/custom-measures`).
+- Scope: `Sources/CVDomain/CustomMeasure.swift`, `Sources/CVPersistence/SQLiteCustomMeasureRepository.swift` + migration `v5` in `UserDatabase.swift` + eraser list, `CombinedFoodRepository` (custom merge), `MealStore` custom-measure API, `App/AmountEntryView.swift` (My measures + `AddMeasureSheet`), `AppComposition`, tests (`CustomMeasureTests`, `SQLiteCustomMeasureRepositoryTests`), ADR-023.
+- Re-run: `swift build --build-tests`, `swift test` once, iOS build (0 warnings).
+- Check: is migration v5 append-only and idempotent? Can a bad stored row (non-numeric grams) hide a food or crash? Any Double on the grams path? Can a deleted measure break Today totals or the trend? Name edge cases (emoji, very long, leading digits)?
+- Output as in R-C1, branch `agent/codex/review-x7`.
+

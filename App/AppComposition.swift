@@ -26,6 +26,7 @@ final class AppComposition {
         let memory: PersonalMemoryRepository
         let goals: DailyGoalRepository
         var eraser: UserDataEraser?
+        let customMeasures: CustomMeasureRepository
         do {
             let dbURL = URL.applicationSupportDirectory
                 .appending(path: "CalorieVision", directoryHint: .isDirectory)
@@ -36,11 +37,13 @@ final class AppComposition {
             memory = SQLitePersonalMemoryRepository(database: database)
             goals = SQLiteDailyGoalRepository(database: database)
             eraser = SQLiteUserDataEraser(database: database)
+            customMeasures = SQLiteCustomMeasureRepository(database: database)
         } catch {
             mealRepository = InMemoryMealRepository()
             userFoods = InMemoryUserFoodRepository()
             memory = InMemoryPersonalMemoryRepository()
             goals = InMemoryDailyGoalRepository()
+            customMeasures = InMemoryCustomMeasureRepository()
             problems.append("Meal history can't be saved on this device right now "
                 + "(\(error.localizedDescription)). Meals you log will be lost when the app closes.")
         }
@@ -62,10 +65,11 @@ final class AppComposition {
 
         let store = MealStore(
             repository: mealRepository,
-            foodRepository: CombinedFoodRepository(user: userFoods, reference: referenceFoods),
+            foodRepository: CombinedFoodRepository(user: userFoods, reference: referenceFoods, custom: customMeasures),
             memory: memory,
             goals: goals,
             eraser: eraser,
+            customMeasures: customMeasures,
             displayUnits: savedUnits
         )
         store.onDisplayUnitsChanged = { units in

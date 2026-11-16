@@ -290,3 +290,17 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Merged on main: C1, C2 (Codex `ACCEPTED`), C5, C1b (merged by Codex, per owner's relay), C3, C4 + export-ms fix (merged by Claude after full verification). Points recomputed: full PRD ≈ 56%, first release ≈ 74%.
 - Still owed: Codex's own review verdicts on C3, C4 (and on C5/C1b if it did not log them); X1 fixes F1, F2; X2, X4, X6, X7, X5, X3 from the Codex queue.
 - Stray untracked file `tools/export_golden_vectors.py` in the shared checkout (Codex X2 WIP written outside its worktree); not committed by me.
+
+### 2026-11-16 18:18 · CLAIM · Claude Code
+- Task: X7 (custom household measures, migration v5), then X6 (import/restore) — reassigned from Codex's queue because Codex had no commits on either and the owner wants both agents working in parallel. Codex keeps X1 fixes, X2, X4, X5, X3 and all reviews.
+- Branch: agent/claude/custom-measures (based on main 33253e4)
+- Files: Sources/CVDomain (CustomServingRepository), Sources/CVNutrition (CombinedFoodRepository), Sources/CVPersistence (migration v5 + repo + eraser list), App/AmountEntryView.swift, App/AppComposition.swift, tests, ADR-023
+- Reviewer: Codex
+
+### 2026-11-16 18:22 · DONE · Claude Code
+- Task: X7 — custom household measures (ADR-023), taken over from Codex's queue
+- Branch: agent/claude/custom-measures (based on main 33253e4)
+- Files: new `Sources/CVDomain/CustomMeasure.swift`, `Sources/CVPersistence/SQLiteCustomMeasureRepository.swift`, tests `CustomMeasureTests`, `SQLiteCustomMeasureRepositoryTests`, ADR-023; edits `UserDatabase.swift` (v5), `SQLiteUserDataEraser.swift`, `CombinedFoodRepository.swift`, `MealStore.swift`, `App/AmountEntryView.swift`, `App/AppComposition.swift`, existing migration tests (v5), docs.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 154 / 0 failures (143 + 7 + 4 new), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS build → 0 Swift warnings.
+- Simulator (iPhone 17): the existing database upgraded v4 → v5 on launch with its 5 meals intact; Log › Roti › "My measures" › Add my own measure › "My thick roti" 45 g → saved (row `fdc:2707713 | My thick roti | 45`), automatically selected, "This amount 45.0 g · 565 kJ" (units setting still kJ).
+- Not verified: swipe-to-delete in the UI (logic tested), VoiceOver, largest text on the new section, real iPhone.

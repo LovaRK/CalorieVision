@@ -22,6 +22,9 @@ Two display preferences in Settings › Units, stored locally (UserDefaults, JSO
 - Nutrition-label review keeps its own kcal/kJ handling (ADR-010).
 - No locale-based default; the default is kcal and grams for everyone.
 
+- kJ is derived from the saved *whole-kcal* result (135 kcal → 565 kJ), not from the unrounded energy, so it can
+  differ by a couple of kJ from the exact value. Saved numbers are unaffected.
+
 ## Consequences
 
 - No saved number changes when units change (tested). Switching back and forth is lossless because nothing

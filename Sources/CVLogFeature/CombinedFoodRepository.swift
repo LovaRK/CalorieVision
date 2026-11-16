@@ -9,21 +9,40 @@ import CVNutrition
 public struct CombinedFoodRepository: UserFoodRepository {
     private let user: any UserFoodRepository
     private let reference: any FoodRepository
+    private let custom: (any CustomMeasureRepository)?
 
-    public init(user: any UserFoodRepository, reference: any FoodRepository) {
+    public init(
+        user: any UserFoodRepository, reference: any FoodRepository,
+        custom: (any CustomMeasureRepository)? = nil
+    ) {
         self.user = user
         self.reference = reference
+        self.custom = custom
+    }
+
+    /// The food with the user's own measures appended (ADR-023). A storage failure here must not
+    /// make the food vanish, so it falls back to the food without custom measures.
+    private func withCustomMeasures(_ food: FoodRecord) -> FoodRecord {
+        guard let custom, let measures = try? custom.measures(for: food.id), !measures.isEmpty else { return food }
+        return FoodRecord(
+            id: food.id, name: food.name,
+            kilocaloriesPer100g: food.kilocaloriesPer100g, proteinPer100g: food.proteinPer100g,
+            carbohydratesPer100g: food.carbohydratesPer100g, fatPer100g: food.fatPer100g,
+            fiberPer100g: food.fiberPer100g, servings: food.servings + measures.map(\.serving),
+            sourceProvenance: food.sourceProvenance, databaseVersion: food.databaseVersion
+        )
     }
 
     public func food(id: FoodID) throws -> FoodRecord? {
-        id.isUserFood ? try user.food(id: id) : try reference.food(id: id).map(HouseholdMeasures.augment)
+        let found = id.isUserFood ? try user.food(id: id) : try reference.food(id: id).map(HouseholdMeasures.augment)
+        return found.map(withCustomMeasures)
     }
 
     /// User matches first (newest first), then reference matches, without duplicates.
     public func search(_ query: String, limit: Int) throws -> [FoodRecord] {
         let limit = max(0, limit)
-        let mine = try user.search(query, limit: limit)
-        let rest = try reference.search(query, limit: limit).map(HouseholdMeasures.augment)
+        let mine = try user.search(query, limit: limit).map(withCustomMeasures)
+        let rest = try reference.search(query, limit: limit).map(HouseholdMeasures.augment).map(withCustomMeasures)
         var seen = Set<FoodID>()
         return Array((mine + rest).filter { seen.insert($0.id).inserted }.prefix(limit))
     }
@@ -33,7 +52,7 @@ public struct CombinedFoodRepository: UserFoodRepository {
     }
 
     public func food(forBarcode barcode: GTIN) throws -> FoodRecord? {
-        try user.food(forBarcode: barcode)
+        try user.food(forBarcode: barcode).map(withCustomMeasures)
     }
 }
 

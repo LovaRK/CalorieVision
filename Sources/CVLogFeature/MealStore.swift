@@ -17,6 +17,7 @@ public final class MealStore {
     @ObservationIgnored private let memory: PersonalMemoryRepository
     @ObservationIgnored private let goals: DailyGoalRepository
     @ObservationIgnored private let eraser: UserDataEraser?
+    @ObservationIgnored private let customMeasures: CustomMeasureRepository
     @ObservationIgnored private let now: @Sendable () -> Date
 
     /// The food catalog (your foods + reference data), for features such as photo
@@ -46,6 +47,7 @@ public final class MealStore {
         memory: PersonalMemoryRepository = InMemoryPersonalMemoryRepository(),
         goals: DailyGoalRepository = InMemoryDailyGoalRepository(),
         eraser: UserDataEraser? = nil,
+        customMeasures: CustomMeasureRepository = InMemoryCustomMeasureRepository(),
         displayUnits: DisplayUnits = .standard,
         logger: MealLogger = MealLogger(),
         now: @escaping @Sendable () -> Date = { Date() }
@@ -55,6 +57,7 @@ public final class MealStore {
         self.memory = memory
         self.goals = goals
         self.eraser = eraser
+        self.customMeasures = customMeasures
         self.displayUnits = displayUnits
         self.logger = logger
         self.now = now
@@ -181,6 +184,42 @@ public final class MealStore {
     /// Plan for syncing meals to Apple Health; see `HealthSyncPlan`.
     public func healthSyncPlan(written: [UUID: String], since: Date) -> HealthSyncPlan {
         HealthSyncPlan(meals: meals, written: written, since: since)
+    }
+
+    // MARK: - Custom household measures (ADR-023)
+
+    /// The food as the catalog has it now, including the user's own measures; `food` itself if the
+    /// catalog no longer has it.
+    public func refreshedFood(_ food: FoodRecord) -> FoodRecord {
+        (try? foodRepository.food(id: food.id)) ?? food
+    }
+
+    /// This food's custom measures, oldest first (empty on a storage failure).
+    public func customMeasures(for food: FoodRecord) -> [CustomMeasure] {
+        (try? customMeasures.measures(for: food.id)) ?? []
+    }
+
+    @discardableResult
+    public func addCustomMeasure(name: String, grams: Decimal, to food: FoodRecord) throws -> CustomMeasure {
+        let existing = try customMeasures.measures(for: food.id).map(\.name) + food.servings.map(\.name)
+        let cleaned = try CustomMeasureRules.validate(name: name, grams: grams, existingNames: existing)
+        let measure = CustomMeasure(foodID: food.id, name: cleaned, grams: grams, createdAt: now().roundedToMilliseconds)
+        do {
+            try customMeasures.save(measure)
+        } catch {
+            storeError = error.localizedDescription
+            throw error
+        }
+        return measure
+    }
+
+    public func deleteCustomMeasure(_ measure: CustomMeasure) throws {
+        do {
+            try customMeasures.delete(id: measure.id)
+        } catch {
+            storeError = error.localizedDescription
+            throw error
+        }
     }
 
     public func setDisplayUnits(_ units: DisplayUnits) {

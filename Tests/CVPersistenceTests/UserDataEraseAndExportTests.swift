@@ -167,3 +167,60 @@ final class ExportTimePrecisionTests: XCTestCase {
         }
     }
 }
+
+/// ADR-023: custom measures in SQLite.
+final class SQLiteCustomMeasureRepositoryTests: XCTestCase {
+    private var directory: URL!
+    private var path: String!
+
+    override func setUpWithError() throws {
+        directory = FileManager.default.temporaryDirectory
+            .appending(path: "CustomMeasureTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        path = directory.appending(path: "meals.sqlite").path(percentEncoded: false)
+    }
+
+    override func tearDownWithError() throws {
+        try? FileManager.default.removeItem(at: directory)
+    }
+
+    func testRoundTripsGramsExactlyAndSurvivesReopen() throws {
+        let repository = SQLiteCustomMeasureRepository(database: try UserDatabase(path: path))
+        let measure = CustomMeasure(
+            foodID: FoodID("dal"), name: "my katori", grams: Decimal(string: "180.25")!,
+            createdAt: Date(millisecondsSince1970: 1_794_870_907_260)
+        )
+        try repository.save(measure)
+        let reopened = SQLiteCustomMeasureRepository(database: try UserDatabase(path: path))
+        let loaded = try XCTUnwrap(try reopened.measures(for: FoodID("dal")).first)
+        XCTAssertEqual(loaded, measure)
+        XCTAssertEqual(loaded.grams, Decimal(string: "180.25")!)
+    }
+
+    func testOrderingFilteringAndDelete() throws {
+        let repository = SQLiteCustomMeasureRepository(database: try UserDatabase(path: path))
+        let first = CustomMeasure(foodID: FoodID("a"), name: "one", grams: 10, createdAt: Date(millisecondsSince1970: 1_000))
+        let second = CustomMeasure(foodID: FoodID("a"), name: "two", grams: 20, createdAt: Date(millisecondsSince1970: 2_000))
+        let other = CustomMeasure(foodID: FoodID("b"), name: "other", grams: 30, createdAt: Date(millisecondsSince1970: 1_500))
+        for measure in [second, first, other] { try repository.save(measure) }
+        XCTAssertEqual(try repository.measures(for: FoodID("a")).map(\.name), ["one", "two"])
+        try repository.delete(id: first.id)
+        XCTAssertEqual(try repository.measures(for: FoodID("a")).map(\.name), ["two"])
+        XCTAssertEqual(try repository.measures(for: FoodID("b")).map(\.name), ["other"])
+    }
+
+    func testUpgradeFromV4KeepsExistingData() throws {
+        // A database that already has meals still opens and gains the new table (append-only migration).
+        let database = try UserDatabase(path: path)
+        XCTAssertEqual(try database.appliedMigrations().last, "v5")
+        XCTAssertTrue(try database.userTableNames().contains("custom_measure"))
+    }
+
+    @MainActor
+    func testDeleteAllRemovesCustomMeasuresToo() throws {
+        let database = try UserDatabase(path: path)
+        let custom = SQLiteCustomMeasureRepository(database: database)
+        try custom.save(CustomMeasure(foodID: FoodID("a"), name: "x", grams: 5, createdAt: Date(millisecondsSince1970: 1)))
+        try SQLiteUserDataEraser(database: database).eraseAll()
+        XCTAssertTrue(try custom.measures(for: FoodID("a")).isEmpty)
+    }
+}

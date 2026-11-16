@@ -10,7 +10,7 @@ public final class SQLiteUserDataEraser: UserDataEraser {
     /// Order matters: `barcode_link` points at `user_food`, so it is emptied first.
     public static let erasedTables = [
         "meal_entry", "barcode_link", "user_food", "label_choice",
-        "favorite_food", "meal_template", "daily_goal"
+        "favorite_food", "meal_template", "daily_goal", "custom_measure"
     ]
 
     public init(database: UserDatabase) {
