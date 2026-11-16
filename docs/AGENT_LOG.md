@@ -31,3 +31,10 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Task: Documentation — reconstruct and add the shared product requirements document
 - Branch: agent/codex/add-prd
 - Files: docs/PRD.md, docs/AGENT_LOG.md
+
+### 2026-11-16 01:05 · DONE · Codex
+- Task: Documentation — reconstruct and add the shared product requirements document
+- Branch: agent/codex/add-prd
+- Commit: ae5a88f
+- Files: docs/PRD.md, docs/PROJECT_STATUS.md, docs/AGENT_LOG.md
+- Evidence: `git diff --check` → clean; manually cross-checked the reconstructed requirements against `docs/PROJECT_STATUS.md` and ADR-003/005/009–013. No app code changed, so Swift, Python, and iOS builds were not run.
