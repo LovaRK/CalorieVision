@@ -104,3 +104,10 @@ Do one task at a time, in the order given. If blocked, park it (WORK_PLAN §4.8)
 - Check: is migration v5 append-only and idempotent? Can a bad stored row (non-numeric grams) hide a food or crash? Any Double on the grams path? Can a deleted measure break Today totals or the trend? Name edge cases (emoji, very long, leading digits)?
 - Output as in R-C1, branch `agent/codex/review-x7`.
 
+## R-X6 — Review Claude's X6 (import / restore; taken over from Codex)
+- Review branch `agent/claude/import-restore` (read-only; diff `main...agent/claude/import-restore`).
+- Scope: `Sources/CVDomain/UserDataImport.swift`, `Sources/CVPersistence/SQLiteUserDataImporter.swift`, `MealStore` (`previewImport`, `applyImport`), `App/SettingsView.swift` (import row, `fileImporter`, confirmation), `AppComposition`, `Tests/CVPersistenceTests/UserDataImportTests.swift`, ADR-024.
+- Re-run: `swift build --build-tests`, `swift test` once, iOS build (0 warnings).
+- Check: can any file contents change an existing meal or goal? Can a hostile file (huge counts, absurd numbers, 10k meals) hang or crash the app? Is the preview text always truthful about what will happen? Security-scoped URL handling (start/stop access)?
+- Output as in R-C1, branch `agent/codex/review-x6`.
+

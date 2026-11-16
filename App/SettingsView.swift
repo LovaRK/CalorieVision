@@ -1,4 +1,6 @@
 import SwiftUI
+import UniformTypeIdentifiers
+import CVDomain
 import CVLogFeature
 
 /// Privacy, data export and delete-all (ADR-017).
@@ -12,6 +14,10 @@ struct SettingsView: View {
     @State private var confirmErase = false
     @State private var eraseError: String?
     @State private var erased = false
+    @State private var choosingFile = false
+    @State private var pendingImport: UserDataImportPlan?
+    @State private var importMessage: String?
+    @State private var importError: String?
 
     var body: some View {
         NavigationStack {
@@ -55,6 +61,14 @@ struct SettingsView: View {
                     if let exportError {
                         Text(exportError).foregroundStyle(.red)
                     }
+                    Button("Import from a file…", systemImage: "square.and.arrow.down") { choosingFile = true }
+                        .disabled(!store.canImportData)
+                    if let importMessage {
+                        Text(importMessage).foregroundStyle(.secondary)
+                    }
+                    if let importError {
+                        Text(importError).foregroundStyle(.red)
+                    }
                 } header: {
                     Text("Your data")
                 } footer: {
@@ -89,7 +103,42 @@ struct SettingsView: View {
             } message: {
                 Text("This cannot be undone.")
             }
+            .fileImporter(isPresented: $choosingFile, allowedContentTypes: [.json]) { result in
+                preview(result)
+            }
+            .confirmationDialog(
+                "Import this data?", isPresented: Binding(get: { pendingImport != nil }, set: { if !$0 { pendingImport = nil } }),
+                titleVisibility: .visible, presenting: pendingImport
+            ) { plan in
+                if !plan.isEmpty { Button("Import") { runImport(plan) } }
+                Button("Cancel", role: .cancel) {}
+            } message: { plan in
+                Text(plan.summary)
+            }
             .onDisappear { removeExportFile() }
+        }
+    }
+
+    /// Reads the chosen file and shows what it would add; nothing is changed until the user confirms.
+    private func preview(_ result: Result<URL, Error>) {
+        importMessage = nil
+        importError = nil
+        do {
+            let url = try result.get()
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            pendingImport = try store.previewImport(try Data(contentsOf: url))
+        } catch {
+            importError = error.localizedDescription
+        }
+    }
+
+    private func runImport(_ plan: UserDataImportPlan) {
+        do {
+            try store.applyImport(plan)
+            importMessage = "Imported. " + plan.summary.replacingOccurrences(of: "Will add", with: "Added")
+        } catch {
+            importError = "Nothing was imported: \(error.localizedDescription)"
         }
     }
 

@@ -18,6 +18,7 @@ public final class MealStore {
     @ObservationIgnored private let goals: DailyGoalRepository
     @ObservationIgnored private let eraser: UserDataEraser?
     @ObservationIgnored private let customMeasures: CustomMeasureRepository
+    @ObservationIgnored private let importer: UserDataImporter?
     @ObservationIgnored private let now: @Sendable () -> Date
 
     /// The food catalog (your foods + reference data), for features such as photo
@@ -48,6 +49,7 @@ public final class MealStore {
         goals: DailyGoalRepository = InMemoryDailyGoalRepository(),
         eraser: UserDataEraser? = nil,
         customMeasures: CustomMeasureRepository = InMemoryCustomMeasureRepository(),
+        importer: UserDataImporter? = nil,
         displayUnits: DisplayUnits = .standard,
         logger: MealLogger = MealLogger(),
         now: @escaping @Sendable () -> Date = { Date() }
@@ -58,6 +60,7 @@ public final class MealStore {
         self.goals = goals
         self.eraser = eraser
         self.customMeasures = customMeasures
+        self.importer = importer
         self.displayUnits = displayUnits
         self.logger = logger
         self.now = now
@@ -234,6 +237,44 @@ public final class MealStore {
             exportedAt: now(), meals: meals, templates: templates,
             favoriteFoodIDs: favoriteIDs, dailyGoal: dailyGoal
         ).jsonData()
+    }
+
+    // MARK: - Import (ADR-024)
+
+    public var canImportData: Bool { importer != nil }
+
+    /// Reads an export file and works out what importing it would add. Changes nothing.
+    public func previewImport(_ data: Data) throws -> UserDataImportPlan {
+        guard importer != nil else { throw UserDataImportError.unavailable }
+        let export = try UserDataExport.parse(data)
+        return UserDataImportPlan(
+            export: export,
+            existingMealIDs: Set(meals.map(\.id)),
+            existingTemplateIDs: Set(templates.map(\.id)),
+            existingFavorites: Set(favoriteIDs),
+            hasGoal: dailyGoal != DailyGoal()
+        )
+    }
+
+    /// Adds the previewed data, all or nothing, then reloads everything the screens show.
+    public func applyImport(_ plan: UserDataImportPlan) throws {
+        guard let importer else { throw UserDataImportError.unavailable }
+        do {
+            try importer.apply(plan)
+        } catch {
+            storeError = error.localizedDescription
+            throw error
+        }
+        do {
+            meals = try repository.allMeals()
+            favoriteIDs = try memory.favoriteFoodIDs()
+            templates = try memory.templates()
+            dailyGoal = try goals.dailyGoal()
+            storeError = nil
+        } catch {
+            storeError = error.localizedDescription
+        }
+        onDataChanged?(self)
     }
 
     /// Whether this store can erase everything (false when storage could not be opened).

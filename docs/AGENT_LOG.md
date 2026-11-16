@@ -304,3 +304,18 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 154 / 0 failures (143 + 7 + 4 new), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS build → 0 Swift warnings.
 - Simulator (iPhone 17): the existing database upgraded v4 → v5 on launch with its 5 meals intact; Log › Roti › "My measures" › Add my own measure › "My thick roti" 45 g → saved (row `fdc:2707713 | My thick roti | 45`), automatically selected, "This amount 45.0 g · 565 kJ" (units setting still kJ).
 - Not verified: swipe-to-delete in the UI (logic tested), VoiceOver, largest text on the new section, real iPhone.
+
+### 2026-11-16 18:23 · CLAIM · Claude Code
+- Task: X6 — import / restore of the export file (taken over from Codex's queue)
+- Branch: agent/claude/import-restore (based on main 57dbb62)
+- Files: Sources/CVDomain/UserDataImport.swift (new), Sources/CVPersistence/SQLiteUserDataImporter.swift (new), MealStore.swift (additive), App/SettingsView.swift, App/AppComposition.swift, tests, ADR-024
+- Reviewer: Codex
+
+### 2026-11-16 18:27 · DONE · Claude Code
+- Task: X6 — import / restore of the export file (ADR-024), taken over from Codex's queue
+- Branch: agent/claude/import-restore (based on main 57dbb62)
+- Files: new `Sources/CVDomain/UserDataImport.swift`, `Sources/CVPersistence/SQLiteUserDataImporter.swift`, `Tests/CVPersistenceTests/UserDataImportTests.swift`, ADR-024; edits `MealStore.swift`, `App/SettingsView.swift`, `App/AppComposition.swift`, docs.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 164 / 0 failures (154 + 10 new; the import tests also ran 5× alone), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS build → 0 Swift warnings.
+- Found while testing: meals with identical timestamps came back in reverse order after a restore → importer inserts oldest first (test covers).
+- Simulator (iPhone 17): Settings › Prepare export (5 meals, 405 kcal) → copied into Files › Delete all (all tables 0) › Import from a file… › picked the backup › "Import this data? Will add 5 meals." › Import › "Imported. Added 5 meals."; database back to 5 meals / 405 kcal. The backup's goal (300 kcal, outside the allowed 500–10,000 range because my seed bypassed validation) was correctly not restored.
+- Not verified: Share-sheet export hand-off to another device, hostile/huge files, VoiceOver, real iPhone.

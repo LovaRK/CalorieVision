@@ -26,6 +26,7 @@ final class AppComposition {
         let memory: PersonalMemoryRepository
         let goals: DailyGoalRepository
         var eraser: UserDataEraser?
+        var importer: UserDataImporter?
         let customMeasures: CustomMeasureRepository
         do {
             let dbURL = URL.applicationSupportDirectory
@@ -37,6 +38,7 @@ final class AppComposition {
             memory = SQLitePersonalMemoryRepository(database: database)
             goals = SQLiteDailyGoalRepository(database: database)
             eraser = SQLiteUserDataEraser(database: database)
+            importer = SQLiteUserDataImporter(database: database)
             customMeasures = SQLiteCustomMeasureRepository(database: database)
         } catch {
             mealRepository = InMemoryMealRepository()
@@ -70,6 +72,7 @@ final class AppComposition {
             goals: goals,
             eraser: eraser,
             customMeasures: customMeasures,
+            importer: importer,
             displayUnits: savedUnits
         )
         store.onDisplayUnitsChanged = { units in
