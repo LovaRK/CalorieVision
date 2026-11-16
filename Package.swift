@@ -11,18 +11,33 @@ let package = Package(
         .library(name: "CalorieVisionKit", targets: ["CVDomain", "CVNutrition"]),
         .library(name: "CVDomain", targets: ["CVDomain"]),
         .library(name: "CVNutrition", targets: ["CVNutrition"]),
-        .library(name: "CVLogFeature", targets: ["CVLogFeature"])
+        .library(name: "CVLogFeature", targets: ["CVLogFeature"]),
+        .library(name: "CVPersistence", targets: ["CVPersistence"])
+    ],
+    dependencies: [
+        .package(url: "https://github.com/groue/GRDB.swift", exact: "7.12.0")
     ],
     targets: [
         .target(name: "CVDomain"),
         .target(name: "CVNutrition", dependencies: ["CVDomain"]),
         .target(name: "CVLogFeature", dependencies: ["CVDomain", "CVNutrition"]),
+        .target(
+            name: "CVPersistence",
+            dependencies: [
+                "CVDomain",
+                .product(name: "GRDB", package: "GRDB.swift")
+            ]
+        ),
         .testTarget(
             name: "CVNutritionTests",
             dependencies: ["CVNutrition", "CVDomain"],
             resources: [.copy("Fixtures")]
         ),
-        .testTarget(name: "CVLogFeatureTests", dependencies: ["CVLogFeature"])
+        .testTarget(name: "CVLogFeatureTests", dependencies: ["CVLogFeature"]),
+        .testTarget(
+            name: "CVPersistenceTests",
+            dependencies: ["CVPersistence", "CVDomain"]
+        )
     ],
     swiftLanguageModes: [.v6]
 )

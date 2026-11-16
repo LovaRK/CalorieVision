@@ -18,6 +18,8 @@ targets:
         product: CVNutrition
       - package: CalorieVisionKit
         product: CVLogFeature
+      - package: CalorieVisionKit
+        product: CVPersistence
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.plovark.calorievision

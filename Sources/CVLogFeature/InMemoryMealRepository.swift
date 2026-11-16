@@ -6,11 +6,17 @@ public final class InMemoryMealRepository: MealRepository {
 
     public init() {}
 
-    public func allMeals() -> [MealEntry] {
-        storage
+    public func allMeals() throws -> [MealEntry] {
+        storage.enumerated()
+            .sorted { a, b in
+                a.element.createdAt != b.element.createdAt
+                    ? a.element.createdAt > b.element.createdAt
+                    : a.offset > b.offset
+            }
+            .map(\.element)
     }
 
-    public func add(_ meal: MealEntry) {
+    public func add(_ meal: MealEntry) throws {
         storage.append(meal)
     }
 }

@@ -38,10 +38,14 @@ final class MealStoreTests: XCTestCase {
 
     @MainActor
     func testRelogUsesCurrentFoodNotSnapshot() throws {
+        let clock = SequenceClock([
+            Date(timeIntervalSince1970: 1000),  // First log gets this time
+            Date(timeIntervalSince1970: 1001)   // Relog gets this later time
+        ])
         let current = makeFood(name: "Current (TEST VALUE)", kcal: "400")
         let store = MealStore(
             foodRepository: InMemoryFoodRepository(foods: [current]),
-            logger: MealLogger(now: { Date(timeIntervalSince1970: 1000) })
+            logger: MealLogger(now: { clock.next() })
         )
 
         // Log a snapshot whose numbers differ from the current food (same id).
@@ -53,8 +57,11 @@ final class MealStoreTests: XCTestCase {
         try store.relog(meal)
 
         XCTAssertEqual(store.meals.count, 2)
-        XCTAssertEqual(store.meals[1].result.kilocalories, Decimal(string: "400"))
-        XCTAssertEqual(store.meals[1].food.name, "Current (TEST VALUE)")
+        // Relog produces newer entry, should be first (newest first)
+        XCTAssertEqual(store.meals[0].result.kilocalories, Decimal(string: "400"))
+        XCTAssertEqual(store.meals[0].food.name, "Current (TEST VALUE)")
+        XCTAssertEqual(store.meals[1].result.kilocalories, Decimal(string: "200"))
+        XCTAssertEqual(store.meals[1].food.name, "Old Snapshot (TEST VALUE)")
     }
 
     @MainActor

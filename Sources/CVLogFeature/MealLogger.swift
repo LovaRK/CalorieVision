@@ -18,7 +18,14 @@ public struct MealLogger: Sendable {
 
     public func makeMeal(food: FoodRecord, amount: NutritionAmount) throws -> MealEntry {
         let result = try calculator.calculate(food: food, amount: amount)
-        return MealEntry(food: food, amount: amount, result: result, createdAt: now())
+        // Millisecond precision matches what repositories persist, so a saved
+        // meal reloads exactly equal to the one created here.
+        return MealEntry(
+            food: food,
+            amount: amount,
+            result: result,
+            createdAt: now().roundedToMilliseconds
+        )
     }
 
     /// Non-throwing preview of the nutrition result for a food + amount.

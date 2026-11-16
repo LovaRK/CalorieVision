@@ -5,6 +5,9 @@ import CVDomain
 /// MainActor-bound, observable store the UI reads and writes. Delegates
 /// storage to a `MealRepository`, food lookup to a `FoodRepository`, and
 /// calculation to a `MealLogger`.
+///
+/// Storage is throwing: a failed save or load is surfaced in `storeError`
+/// rather than silently treated as success.
 @MainActor
 @Observable
 public final class MealStore {
@@ -13,6 +16,7 @@ public final class MealStore {
     @ObservationIgnored private let logger: MealLogger
 
     public private(set) var meals: [MealEntry]
+    public private(set) var storeError: String?
 
     public init(
         repository: MealRepository = InMemoryMealRepository(),
@@ -22,12 +26,28 @@ public final class MealStore {
         self.repository = repository
         self.foodRepository = foodRepository
         self.logger = logger
-        self.meals = repository.allMeals().sorted { $0.createdAt > $1.createdAt }
+        do {
+            self.meals = try repository.allMeals()
+        } catch {
+            self.meals = []
+            self.storeError = error.localizedDescription
+        }
+    }
+
+    /// Reports a persistence failure that happened before the store existed
+    /// (e.g. the SQLite database could not be opened at app launch).
+    public func reportPersistenceFailure(_ message: String) {
+        storeError = message
     }
 
     public func log(food: FoodRecord, amount: NutritionAmount) throws {
         let meal = try logger.makeMeal(food: food, amount: amount)
-        repository.add(meal)
+        do {
+            try repository.add(meal)
+        } catch {
+            storeError = error.localizedDescription
+            throw error
+        }
         refresh()
     }
 
@@ -36,7 +56,12 @@ public final class MealStore {
             throw MealLoggingError.foodNotFound(meal.food.id)
         }
         let newMeal = try logger.makeMeal(food: currentFood, amount: meal.amount)
-        repository.add(newMeal)
+        do {
+            try repository.add(newMeal)
+        } catch {
+            storeError = error.localizedDescription
+            throw error
+        }
         refresh()
     }
 
@@ -44,7 +69,17 @@ public final class MealStore {
         logger.preview(food: food, amount: amount)
     }
 
-    private func refresh() {
-        meals = repository.allMeals().sorted { $0.createdAt > $1.createdAt }
+    /// Reloads meals from the repository. Clears `storeError` on success.
+    public func refresh() {
+        do {
+            meals = try repository.allMeals()
+            storeError = nil
+        } catch {
+            storeError = error.localizedDescription
+        }
+    }
+
+    public func clearError() {
+        storeError = nil
     }
 }

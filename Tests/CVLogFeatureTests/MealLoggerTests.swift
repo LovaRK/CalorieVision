@@ -39,6 +39,8 @@ final class MealLoggerTests: XCTestCase {
         XCTAssertNil(parseGrams(""))
         XCTAssertNil(parseGrams("-5"))
         XCTAssertNil(parseGrams("abc"))
+        XCTAssertNil(parseGrams(","))
+        XCTAssertNil(parseGrams("1,5000"))
     }
 
     func testParseGramsRejectsLoneDot() {
