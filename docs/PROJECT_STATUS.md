@@ -2,7 +2,7 @@
 
 - **Updated:** 2026-11-16 · **Commit:** `2c6fb04` · **Updated by:** Claude Code
 - Every agent: read this + `AGENTS.md` before starting. Update the tables when you finish a task (with evidence in `docs/AGENT_LOG.md`).
-- ⚠️ The original PRD is **not in the repo**. The requirement list below is reconstructed from the agreed capability plan. **Action (owner):** save the PRD as `docs/PRD.md`.
+- The reconstructed, shared product requirements are in `docs/PRD.md`. The capability table below remains the delivery-status source of truth.
 
 ## 1. Overall progress
 

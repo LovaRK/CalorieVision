@@ -26,3 +26,8 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
   - iOS build (iPhone 17 Simulator, iOS 27.2) → 0 Swift warnings
   - Hand-checked: 1½ katori dal = 228 g → 331 kcal; 250 g dal chawal → 295 kcal; template Lunch = 295 + 161 = 456 kcal
 - Not verified: barcode on a real iPhone; photo recognition on a real iPhone (Simulator can't run Apple's classifier)
+
+### 2026-11-16 01:00 · CLAIM · Codex
+- Task: Documentation — reconstruct and add the shared product requirements document
+- Branch: agent/codex/add-prd
+- Files: docs/PRD.md, docs/AGENT_LOG.md
