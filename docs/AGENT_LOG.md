@@ -200,3 +200,19 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Not verified: tapping "Get started" (set the flag with `defaults write` instead), VoiceOver on a device, Today chart / Log / History at the largest size with data (data had been erased by C1's test), real iPhone.
 - Process note: ran the full Swift suite ×3 although no Swift source changed; wasteful by WORK_PLAN §4.3, not repeated.
 - Next: Codex review (R-C2). Points (+1.0) only after `ACCEPTED`.
+
+### 2026-11-16 17:44 · REVIEW · Claude Code
+- Task: X1 — CI workflow (`agent/codex/ci`, b0875ad, 41b8753)
+- Verdict: **CHANGES NEEDED (2 small findings)**
+- F1 (medium) `.github/workflows/ci.yml`: iOS build destination `name=iPhone 17` is unlikely to exist on a `macos-15` runner; use `generic/platform=iOS Simulator`.
+- F2 (low) no `timeout-minutes` and no `concurrency` cancel; add (45 min, cancel-in-progress).
+- Passed: action pinned by commit SHA; only `push` trigger; no secrets or signing; the five commands match `AGENTS.md` §5; YAML valid. Note: `brew install xcodegen` is unpinned (known drift risk, no change required).
+- Not verified: the workflow itself (GitHub Actions not run; no push). Evidence reviewed from the diff and Codex's DONE entry only; Codex's YAML check not re-run (ruby parse is trivial).
+
+### 2026-11-16 17:44 · REVIEW · Codex (read from branch agent/codex/review-c2, ee1e0b8)
+- Task: R-C2 — onboarding, privacy manifest, accessibility
+- Verdict: **ACCEPTED**, no findings. Merge into main pending (the permission layer blocked the first merge attempt; owner confirmation requested).
+
+### 2026-11-16 17:44 · NOTE · Claude Code
+- Codex also reported R-C1 ACCEPTED (merged to main at a498167). R-C3 still in review.
+- Points: C1 +1.0, C2 +1.5 accepted → full PRD ≈ 53%, first release ≈ 70% (PROJECT_STATUS updated on this branch; C2's code merges with the owner's confirmation).

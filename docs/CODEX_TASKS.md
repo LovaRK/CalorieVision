@@ -51,3 +51,21 @@ Do one task at a time, in the order given. If blocked, park it (WORK_PLAN §4.8)
 - Check: does the privacy manifest match what the code actually uses (grep for UserDefaults, file timestamps, boot time, disk space APIs)? Does onboarding show again after the first finish? Is any claim in onboarding or ADR untrue (e.g. "no network")? Anything that traps a VoiceOver user?
 - Output as in R-C1, branch `agent/codex/review-c2`.
 
+## X6 — Import / restore the export file
+- Branch `agent/codex/import`. Touch `Sources/CVDomain` (pure import planning), `MealStore` (additive), `App/SettingsView.swift` (an "Import" row using `fileImporter`), tests, a short ADR.
+- Input: the JSON written by `UserDataExport` (ADR-017). Reject unknown `formatVersion` with a clear message; never partially import.
+- Rules: dry-run summary first ("12 meals, 2 templates, 1 favorite, goal not set"), then user confirms. Import adds meals whose IDs are not already present (never duplicates), templates and favorites likewise; the goal is imported only if the user has none. Saved results are used as-is (never recalculated); meals whose food snapshot is unusable are skipped and listed.
+- All or nothing in one transaction. Importing the same file twice changes nothing the second time.
+- Accept: round-trip test (export → erase → import → equal at millisecond precision), idempotence test, bad-file tests (wrong version, truncated JSON, wrong types), Simulator walk-through with a real file.
+
+## X7 — Custom household measures
+- Branch `agent/codex/custom-measures`. Touch `Sources/CVNutrition` and `Sources/CVPersistence` (migration **v5** `custom_serving`, append-only), `App/AmountEntryView.swift`, tests, ADR.
+- The user can add their own measure for a food ("my katori = 180 g", name + grams, 1–5,000 g) and use it like any serving. Stored locally, shown with the built-in measures (ADR-013), editable and deletable. Calculation stays `NutritionCalculator` with grams; Decimal only.
+- Custom measures survive reference-data updates (keyed by food id) and are included in the export format only via a new `formatVersion` (do not change version 1).
+- Accept: calculation tests (e.g. 1½ × 180 g), validation tests, migration test, Simulator walk-through; the erase test list (`SQLiteUserDataEraser.erasedTables`) updated so the drift test still passes.
+
+## Review fixes for X1 (from Claude's review)
+- F1 (medium): `-destination 'platform=iOS Simulator,name=iPhone 17'` will not exist on a `macos-15` runner. Use `-destination 'generic/platform=iOS Simulator'` (build only needs an SDK), keep the local `AGENTS.md` command unchanged.
+- F2 (low): add `timeout-minutes: 45` to the job and `concurrency` with `cancel-in-progress: true`; keep `on: push` (no secrets used).
+- Note (no change needed): `brew install xcodegen` is unpinned; acceptable for now, record it in the DONE entry as a known drift risk.
+
