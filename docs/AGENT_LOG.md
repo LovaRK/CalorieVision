@@ -323,3 +323,17 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 ### 2026-11-16 18:27 · NOTE · Claude Code (integrator)
 - Merged on main since the last note: X7 (57dbb62) and X6 (9e51465), both implemented by Claude after Codex had no commits on them. Points recomputed: full PRD ≈ 58%, first release ≈ 76%.
 - Codex reviews still owed: R-C3, R-C4, R-C5, R-C1b, R-X7, R-X6 (briefs in docs/CODEX_TASKS.md). Codex build tasks still open: X1 fixes, X2, X4, X5, X3.
+
+### 2026-11-16 18:28 · CLAIM · Claude Code
+- Task: X8 — one unreadable saved meal must not hide all meals (found during C5 testing); then X2/X4/X5/X3 as Codex stays idle
+- Branch: agent/claude/resilient-load (based on main 52348c4)
+- Files: Sources/CVDomain/MealRepository.swift, Sources/CVPersistence/SQLiteMealRepository.swift, MealStore.swift, tests, ADR-025
+- Reviewer: Codex
+
+### 2026-11-16 18:29 · DONE · Claude Code
+- Task: X8 — one unreadable saved meal must not hide all meals (ADR-025)
+- Branch: agent/claude/resilient-load (based on main 52348c4)
+- Files: `Sources/CVDomain/MealRepository.swift`, `Sources/CVPersistence/SQLiteMealRepository.swift`, `Sources/CVLogFeature/MealStore.swift`, tests `SQLiteMealRepositoryTests` (+2), new `ResilientLoadTests` (3), ADR-025, docs.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 169 / 0 failures (164 + 5 new), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS build → 0 Swift warnings.
+- Simulator (iPhone 17): inserted a row with id `damaged-row` and broken JSON next to the 5 real meals → launch shows the 5 meals' totals (1,356 kJ, 4 today) and chart with the banner "1 saved meal could not be read and is not shown. The rest of your history is safe. (id: damaged-row)"; the row was kept in the database, then removed by hand.
+- Not verified: History list screen (same data source), VoiceOver, real iPhone.

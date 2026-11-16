@@ -65,7 +65,9 @@ public final class MealStore {
         self.logger = logger
         self.now = now
         do {
-            self.meals = try repository.allMeals()
+            let loaded = try repository.loadMeals()
+            self.meals = loaded.meals
+            self.storeError = Self.unreadableMessage(loaded.unreadable)
         } catch {
             self.meals = []
             self.storeError = error.localizedDescription
@@ -266,11 +268,12 @@ public final class MealStore {
             throw error
         }
         do {
-            meals = try repository.allMeals()
+            let loaded = try repository.loadMeals()
+            meals = loaded.meals
             favoriteIDs = try memory.favoriteFoodIDs()
             templates = try memory.templates()
             dailyGoal = try goals.dailyGoal()
-            storeError = nil
+            storeError = Self.unreadableMessage(loaded.unreadable)
         } catch {
             storeError = error.localizedDescription
         }
@@ -483,11 +486,20 @@ public final class MealStore {
         }
     }
 
+    /// Shown when some saved meals could not be read; the rest of the history is intact (ADR-025).
+    public static func unreadableMessage(_ ids: [String]) -> String? {
+        guard !ids.isEmpty else { return nil }
+        let count = ids.count == 1 ? "1 saved meal" : "\(ids.count) saved meals"
+        return "\(count) could not be read and \(ids.count == 1 ? "is" : "are") not shown. "
+            + "The rest of your history is safe. (id: \(ids[0])\(ids.count > 1 ? ", …" : ""))"
+    }
+
     /// Reloads meals from the repository. Clears `storeError` on success.
     public func refresh() {
         do {
-            meals = try repository.allMeals()
-            storeError = nil
+            let loaded = try repository.loadMeals()
+            meals = loaded.meals
+            storeError = Self.unreadableMessage(loaded.unreadable)
         } catch {
             storeError = error.localizedDescription
         }

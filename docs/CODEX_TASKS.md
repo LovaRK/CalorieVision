@@ -111,3 +111,10 @@ Do one task at a time, in the order given. If blocked, park it (WORK_PLAN §4.8)
 - Check: can any file contents change an existing meal or goal? Can a hostile file (huge counts, absurd numbers, 10k meals) hang or crash the app? Is the preview text always truthful about what will happen? Security-scoped URL handling (start/stop access)?
 - Output as in R-C1, branch `agent/codex/review-x6`.
 
+## R-X8 — Review Claude's X8 (resilient history load)
+- Review branch `agent/claude/resilient-load` (read-only; diff `main...agent/claude/resilient-load`).
+- Scope: `MealRepository.loadMeals` + `MealLoadResult`, `SQLiteMealRepository.loadMeals`, `MealStore` (init, `refresh`, `applyImport`, `unreadableMessage`), tests (`SQLiteMealRepositoryTests`, `ResilientLoadTests`), ADR-025.
+- Re-run: `swift build --build-tests`, `swift test` once, iOS build (0 warnings).
+- Check: can a damaged row still leak into totals, trend, export or the widget? Is any code path still calling the strict `allMeals()` where the lenient one is needed (grep)? Is the banner wording safe and honest? Does a damaged row ever get overwritten or deleted by a later write?
+- Output as in R-C1, branch `agent/codex/review-x8`.
+

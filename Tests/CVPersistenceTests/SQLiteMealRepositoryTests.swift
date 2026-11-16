@@ -154,4 +154,42 @@ final class SQLiteMealRepositoryTests: XCTestCase {
             XCTAssertEqual(error as? SQLiteMealRepositoryError, .corruptRow(id: "not-a-uuid"))
         }
     }
+
+    // MARK: - ADR-025: one damaged row must not hide the rest
+
+    private func damage(ids: [UUID], with sql: (String) -> String) throws {
+        let queue = try DatabaseQueue(path: dbPath)
+        try queue.write { db in
+            for id in ids { try db.execute(sql: sql(id.uuidString)) }
+        }
+    }
+
+    func testLoadMealsSkipsDamagedRowsAndReportsThemWhileKeepingTheRest() throws {
+        let good = makeMeal()
+        let badID = makeMeal()
+        let badJSON = makeMeal()
+        for meal in [good, badID, badJSON] { try repository.add(meal) }
+        repository = nil
+        let queue = try DatabaseQueue(path: dbPath)
+        try queue.write { db in
+            try db.execute(sql: "UPDATE meal_entry SET id = 'not-a-uuid' WHERE id = ?", arguments: [badID.id.uuidString])
+            try db.execute(sql: "UPDATE meal_entry SET result = '{broken' WHERE id = ?", arguments: [badJSON.id.uuidString])
+        }
+        let reopened = try SQLiteMealRepository(path: dbPath)
+
+        let loaded = try reopened.loadMeals()
+        XCTAssertEqual(loaded.meals.map(\.id), [good.id])
+        XCTAssertEqual(Set(loaded.unreadable), ["not-a-uuid", badJSON.id.uuidString])
+        XCTAssertThrowsError(try reopened.allMeals(), "the strict call still fails, nothing is hidden by accident")
+        // The damaged rows are kept, not deleted.
+        XCTAssertEqual(try queue.read { try Int.fetchOne($0, sql: "SELECT COUNT(*) FROM meal_entry") }, 3)
+    }
+
+    func testLoadMealsWithNothingDamagedReportsNothing() throws {
+        let meal = makeMeal()
+        try repository.add(meal)
+        let loaded = try repository.loadMeals()
+        XCTAssertEqual(loaded.meals, [meal])
+        XCTAssertTrue(loaded.unreadable.isEmpty)
+    }
 }

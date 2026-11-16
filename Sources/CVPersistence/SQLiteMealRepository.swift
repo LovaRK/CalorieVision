@@ -54,6 +54,31 @@ public final class SQLiteMealRepository: MealRepository {
         }
     }
 
+    /// Loads every readable meal; rows that fail to decode are skipped and their ids reported, so one
+    /// damaged row never hides the rest of the history (ADR-025). The damaged row stays in the database.
+    public func loadMeals() throws -> MealLoadResult {
+        try queue.read { db in
+            let rows = try Row.fetchAll(
+                db,
+                sql: """
+                    SELECT id, food_snapshot, amount, result, created_at
+                    FROM meal_entry
+                    ORDER BY created_at DESC, rowid DESC
+                    """
+            )
+            var meals: [MealEntry] = []
+            var unreadable: [String] = []
+            for row in rows {
+                do {
+                    meals.append(try Self.meal(from: row))
+                } catch {
+                    unreadable.append((try? row.decode(String.self, forColumn: "id")) ?? "unknown")
+                }
+            }
+            return MealLoadResult(meals: meals, unreadable: unreadable)
+        }
+    }
+
     public func add(_ meal: MealEntry) throws {
         let encoder = JSONEncoder()
         let foodSnapshot = try encoder.encode(meal.food)
