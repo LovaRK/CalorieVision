@@ -49,21 +49,29 @@ private struct DailyGoalEditor: View {
     @State private var carbs = ""
     @State private var fat = ""
     @State private var error: String?
+
     var body: some View {
         NavigationStack {
             Form {
-            Section("Daily goals") {
-                TextField("Calories (kcal)", text: $kcal).keyboardType(.decimalPad)
-                TextField("Protein (g)", text: $protein).keyboardType(.decimalPad)
-                TextField("Carbs (g)", text: $carbs).keyboardType(.decimalPad)
-                TextField("Fat (g)", text: $fat).keyboardType(.decimalPad)
-            }
-            if let error { Text(error).foregroundStyle(.red) }
+                Section("Daily goals") {
+                    TextField("Calories (kcal)", text: $kcal).keyboardType(.decimalPad)
+                    TextField("Protein (g)", text: $protein).keyboardType(.decimalPad)
+                    TextField("Carbs (g)", text: $carbs).keyboardType(.decimalPad)
+                    TextField("Fat (g)", text: $fat).keyboardType(.decimalPad)
+                }
+                if let error {
+                    Text(error)
+                        .foregroundStyle(.red)
+                }
             }
             .navigationTitle("Daily Goals")
             .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-            ToolbarItem(placement: .confirmationAction) { Button("Save") { save() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") { save() }
+                }
             }
             .onAppear {
                 kcal = goal.kilocalories.map { "\($0)" } ?? ""
@@ -73,16 +81,25 @@ private struct DailyGoalEditor: View {
             }
         }
     }
+
     private func value(_ text: String) -> Decimal? {
         text.isEmpty ? nil : parseGrams(text).flatMap { $0 > 0 ? $0 : nil }
     }
+
     private func save() {
-        guard (kcal.isEmpty || value(kcal) != nil), (protein.isEmpty || value(protein) != nil), (carbs.isEmpty || value(carbs) != nil), (fat.isEmpty || value(fat) != nil) else {
+        let fields = [kcal, protein, carbs, fat]
+        guard fields.allSatisfy({ $0.isEmpty || value($0) != nil }) else {
             error = "Goals must be positive numbers."
             return
         }
+        let goal = DailyGoal(
+            kilocalories: value(kcal),
+            proteinGrams: value(protein),
+            carbohydratesGrams: value(carbs),
+            fatGrams: value(fat)
+        )
         do {
-            try store.saveDailyGoal(DailyGoal(kilocalories: value(kcal), proteinGrams: value(protein), carbohydratesGrams: value(carbs), fatGrams: value(fat)))
+            try store.saveDailyGoal(goal)
             dismiss()
         } catch {
             self.error = error.localizedDescription

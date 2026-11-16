@@ -105,3 +105,17 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Evidence: `swift test` → XCTest 90 executed, 0 failures; Swift Testing 29 + 20 passed, 1 benchmark skipped; iPhone 17 simulator build → BUILD SUCCEEDED, 0 Swift warnings.
 - Fixed: validation failures no longer populate `storeError`; invalid-goal test asserts no storage banner state; edited amount footer identifies the current meal; Edit Meal formatting improved.
 - Not verified: interactive simulator walkthrough of the revised validation banner and wording; real-iPhone checks.
+
+### 2026-11-16 16:40 · REVIEW · Claude Code
+- Task: Review of follow-up fixes on `agent/codex/review-fixes` (f2ac85f, 2726a42, 1e57ba3)
+- Re-ran evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 90 / 0 failures (storeError check added as an assertion inside an existing test, so the count is unchanged), Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS build → 0 Swift warnings.
+- Simulator: goal 100 kcal rejected in the form; after Cancel no app-wide storage banner; Today 456 / 1,800 kcal unchanged.
+- Fixed and verified: A (validation errors no longer set storeError), C (footer "Current amount for this meal." when editing — code reviewed).
+- Not fixed (3rd attempt): B formatting — `App/EditMealView.swift` still 6 lines > 120 chars, 7 semicolon-packed lines, broken indentation; `FoodPicker` untouched; TodayView indentation unchanged. Cosmetic only, no behaviour impact.
+- Verdict: **accepted for merge** once the cosmetic reformat is done (no behaviour change).
+
+### 2026-11-16 16:50 · DONE · Claude Code
+- Task: Cosmetic reformat of `App/EditMealView.swift` (incl. `FoodPicker`) and `DailyGoalEditor` in `App/TodayView.swift`; no behaviour change
+- Branch: agent/codex/review-fixes
+- Evidence: lines > 120 chars 0, semicolon-packed code lines 0 in both files; `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 90 / 0 failures, Swift Testing 29 + 1 + 20 passed; Python 12 OK; iOS build → 0 Swift warnings; Simulator: History → Edit opens Edit Meal (Roti, 2 × small, 161 kcal) as before.
+- Next: fast-forward `main` to this branch (owner approved "tidy and merge").
