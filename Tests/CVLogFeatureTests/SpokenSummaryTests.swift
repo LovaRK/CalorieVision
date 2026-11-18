@@ -38,6 +38,16 @@ final class SpokenSummaryTests: XCTestCase {
         XCTAssertEqual(store.spokenTodaySummary(), "You've had 250 kcal today in 1 meal.")
     }
 
+    func testPluralCountsUseDistinctLocalizedKeys() {
+        XCTAssertTrue(SpokenSummary.today(kilocalories: 1, mealCount: 1, goal: nil).contains("1 meal"))
+        XCTAssertTrue(SpokenSummary.today(kilocalories: 1, mealCount: 2, goal: nil).contains("2 meals"))
+    }
+
+    func testDecimalFormattingPreservesDecimalInput() {
+        XCTAssertEqual(MealFormatting.grams(Decimal(string: "12.5")!), "12.5 g")
+        XCTAssertEqual(MealFormatting.kcal(Decimal(string: "1234.5")!), "1,234")
+    }
+
     func testOverGoalIsStatedPlainly() throws {
         let store = try makeStore(goal: 500)
         try store.log(food: food, amount: .grams(650))
