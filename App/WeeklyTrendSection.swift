@@ -37,7 +37,7 @@ struct WeeklyTrendSection: View {
                 }
             }
         } header: {
-            Text("Last 7 days")
+            Text(String(localized: "Last 7 days", bundle: .main))
         } footer: {
             Text("Days with no meals show as not logged, not 0. The average counts only days you logged.")
         }
