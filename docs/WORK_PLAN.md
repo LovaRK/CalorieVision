@@ -69,3 +69,9 @@ Verdict line in the log: `ACCEPTED` / `CHANGES NEEDED (n findings)` / `REJECTED`
 
 - Points per task are in §2; the number reported is the PROJECT_STATUS full-PRD %.
 - Updated only when a reviewer logs `ACCEPTED`.
+
+## 7. Phase 5 (owner's instruction)
+
+- Verdict words are now `ACCEPTED`, `CHANGES_REQUESTED`, `BLOCKED` (older `CHANGES NEEDED` = `CHANGES_REQUESTED`).
+- Briefs and the push gate: `docs/briefs/PHASE-5-README.md`; `tools/ci-local.sh` is the pre-push gate; golden vectors are frozen by `docs/golden/nutrition-vectors.sha256`.
+

@@ -15,3 +15,9 @@ parse every number as an exact decimal string and reproduce each expected result
 - There are also a half-serving vector (1.5 servings) and a household-measure vector (`hm:katori-150ml`).
 - Every number is a decimal string; parse it with a decimal type, never a binary float.
 
+
+## Frozen
+
+`nutrition-vectors.sha256` pins the exact file. Changing a vector (or the rounding rule it encodes) is a product decision:
+it needs the owner's explicit approval, then the checksum is updated in the same commit (`shasum -a 256 nutrition-vectors.json > nutrition-vectors.sha256`).
+`tools/ci-local.sh` and CI both verify it.
