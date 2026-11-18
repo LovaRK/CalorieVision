@@ -17,20 +17,19 @@ public enum MealLoggingError: Error, Sendable, Equatable, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .timeInFuture:
-            return "A meal can't be logged for a time in the future."
+            return String(localized: "meal-error.time-in-future", defaultValue: "A meal can't be logged for a time in the future.", bundle: .module)
         case .timeTooOld:
-            return "Meals can be logged up to a year back."
+            return String(localized: "meal-error.time-too-old", defaultValue: "Meals can be logged up to a year back.", bundle: .module)
         case .foodNotFound:
-            return "This food is no longer in the food database, so it can't be logged again. Search for it instead."
+            return String(localized: "meal-error.food-not-found", defaultValue: "This food is no longer in the food database, so it can't be logged again. Search for it instead.", bundle: .module)
         case .userFoodsUnavailable:
-            return "Foods from labels can't be saved right now."
+            return String(localized: "meal-error.user-foods-unavailable", defaultValue: "Foods from labels can't be saved right now.", bundle: .module)
         case .templateNameMissing:
-            return "Give the template a name."
+            return String(localized: "meal-error.template-name-missing", defaultValue: "Give the template a name.", bundle: .module)
         case .templateEmpty:
-            return "Choose at least one meal for the template."
+            return String(localized: "meal-error.template-empty", defaultValue: "Choose at least one meal for the template.", bundle: .module)
         case .templateFoodsMissing(let names):
-            return "Nothing was logged. No longer in the food database: \(names.joined(separator: ", ")). "
-                + "Delete this template and make a new one."
+            return String(format: String(localized: "meal-error.template-foods-missing", defaultValue: "Nothing was logged. No longer in the food database: %@. Delete this template and make a new one.", bundle: .module), names.joined(separator: ", "))
         }
     }
 }

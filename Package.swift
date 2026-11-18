@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "CalorieVisionKit",
+    defaultLocalization: "en",
     platforms: [
         .iOS("18.0"),
         .macOS("15.0")
@@ -22,9 +23,17 @@ let package = Package(
     targets: [
         .target(name: "CVDomain"),
         .target(name: "CVNutrition", dependencies: ["CVDomain"]),
-        .target(name: "CVLogFeature", dependencies: ["CVDomain", "CVNutrition"]),
+        .target(
+            name: "CVLogFeature",
+            dependencies: ["CVDomain", "CVNutrition"],
+            resources: [.process("Resources")]
+        ),
         // Barcode + nutrition-label capture: pure parsing plus an Apple Vision adapter.
-        .target(name: "CVCapture", dependencies: ["CVDomain"]),
+        .target(
+            name: "CVCapture",
+            dependencies: ["CVDomain"],
+            resources: [.process("Resources")]
+        ),
         // Recognition cascade (PRD §11): stages, coordinator, Apple Vision classifier stage.
         .target(name: "CVRecognition", dependencies: ["CVDomain"]),
         .target(

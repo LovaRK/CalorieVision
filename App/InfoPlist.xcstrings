@@ -1,0 +1,78 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleName": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "CalorieVision"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CalorieVision"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CalorieVision"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "CalorieVision uses the camera to read barcodes and nutrition labels on food packets and to suggest foods from meal photos. Photos are processed on this iPhone and are not uploaded."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CalorieVision कैमरे से बारकोड और पोषण लेबल पढ़ता है तथा भोजन की तस्वीरों से भोजन सुझाता है। तस्वीरें इसी iPhone पर संसाधित होती हैं और अपलोड नहीं होतीं।"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CalorieVision కెమెరాతో బార్‌కోడ్‌లు, పోషకాహార లేబుల్‌లను చదివి భోజన చిత్రాల నుంచి ఆహారాలను సూచిస్తుంది. చిత్రాలు ఈ iPhone లోనే ప్రాసెస్ అవుతాయి; అప్‌లోడ్ కావు."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "CalorieVision can save the meals you log (calories, protein, carbs, fat, fiber) to Apple Health. It never reads your Health data."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CalorieVision आपके लॉग किए भोजन (कैलोरी, प्रोटीन, कार्ब्स, वसा, फाइबर) को Apple Health में सहेज सकता है। यह आपका Health डेटा कभी नहीं पढ़ता।"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CalorieVision మీరు లాగ్ చేసిన భోజనాలను (కేలరీలు, ప్రోటీన్, కార్బ్స్, కొవ్వు, ఫైబర్) Apple Health లో సేవ్ చేయగలదు. ఇది మీ Health డేటాను ఎప్పుడూ చదవదు."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

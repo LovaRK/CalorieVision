@@ -1,0 +1,900 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "%@ / %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ / %2$@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / %@"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / %@"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "%@ / %@ g": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ / %2$@ g"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / %@ g"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / %@ g"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "All data was deleted.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सारा डेटा हटा दिया गया।"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మొత్తం డేటా తొలగించబడింది."
+          }
+        }
+      }
+    },
+    "Apple Health access is off. Allow CalorieVision to write Dietary data in Settings › Health › Data Access.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Apple Health access is off. Allow CalorieVision to write Dietary data in Settings › Health › Data Access."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Apple Health access is off. Allow CalorieVision to write Dietary data in Settings › Health › Data Access."
+          }
+        }
+      }
+    },
+    "Apple Health sync stopped: %@": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Health सिंक रुक गया: %@"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Health సమకాలీకరణ ఆగిపోయింది: %@"
+          }
+        }
+      }
+    },
+    "As printed on the label": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लेबल पर जैसा छपा है"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "లేబుల్‌పై ముద్రించినట్లు"
+          }
+        }
+      }
+    },
+    "Barcodes can't be read on this device (for example the Simulator), so this food won't be linked to one.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Barcodes can't be read on this device (for example the Simulator), so this food won't be linked to one."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Barcodes can't be read on this device (for example the Simulator), so this food won't be linked to one."
+          }
+        }
+      }
+    },
+    "CalorieVision": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CalorieVision"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CalorieVision"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "extractionState": "stale",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रद्द करें"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "రద్దు చేయండి"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "Change this to log a meal you ate earlier. It counts toward that day.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले खाए भोजन को लॉग करने के लिए इसे बदलें। यह उसी दिन में गिना जाएगा।"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు ముందుగా తిన్న భోజనాన్ని లాగ్ చేయడానికి దీన్ని మార్చండి. అది ఆ రోజుకు లెక్కించబడుతుంది."
+          }
+        }
+      }
+    },
+    "Check every number against the label before saving.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहेजने से पहले हर संख्या को लेबल से मिलाएं।"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సేవ్ చేసే ముందు ప్రతి సంఖ్యను లేబుల్‌తో సరిచూసుకోండి."
+          }
+        }
+      }
+    },
+    "Days with no meals show as not logged, not 0. The average counts only days you logged.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Days with no meals show as not logged, not 0. The average counts only days you logged."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Days with no meals show as not logged, not 0. The average counts only days you logged."
+          }
+        }
+      }
+    },
+    "Delete": {
+      "extractionState": "stale",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हटाएं"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "తొలగించండి"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "Done": {
+      "extractionState": "stale",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पूर्ण"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పూర్తయింది"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "Energy was printed in kJ only; kcal was calculated as kJ ÷ 4.184.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Energy was printed in kJ only; kcal was calculated as kJ ÷ 4.184."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Energy was printed in kJ only; kcal was calculated as kJ ÷ 4.184."
+          }
+        }
+      }
+    },
+    "Enter a valid amount": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मान्य मात्रा दर्ज करें"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చెల్లుబాటు అయ్యే పరిమాణాన్ని నమోదు చేయండి"
+          }
+        }
+      }
+    },
+    "Get started": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुरू करें"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ప్రారంభించండి"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "Goals": {
+      "extractionState": "stale",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लक्ष्य"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "లక్ష్యాలు"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "Grams": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ग्राम"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "గ్రాములు"
+          }
+        }
+      }
+    },
+    "History": {
+      "extractionState": "stale",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इतिहास"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చరిత్ర"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "Katori, ½ cup and tablespoon weights are worked out from USDA's cup weight for this food (1 katori = 150 ml). Use grams if your bowl is a different size.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Katori, ½ cup and tablespoon weights are worked out from USDA's cup weight for this food (1 katori = 150 ml). Use grams if your bowl is a different size."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Katori, ½ cup and tablespoon weights are worked out from USDA's cup weight for this food (1 katori = 150 ml). Use grams if your bowl is a different size."
+          }
+        }
+      }
+    },
+    "Last 7 days": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछले 7 दिन"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "గత 7 రోజులు"
+          }
+        }
+      }
+    },
+    "Log": {
+      "extractionState": "stale",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉग करें"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "లాగ్ చేయండి"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "Log what you eat and see calories and macros against your goals.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Log what you eat and see calories and macros against your goals."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Log what you eat and see calories and macros against your goals."
+          }
+        }
+      }
+    },
+    "Meals you log appear here.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके लॉग किए भोजन यहां दिखते हैं।"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు లాగ్ చేసిన భోజనాలు ఇక్కడ కనిపిస్తాయి."
+          }
+        }
+      }
+    },
+    "My measures": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेरे माप"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "నా కొలతలు"
+          }
+        }
+      }
+    },
+    "Next time you scan this barcode, this food opens directly.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Next time you scan this barcode, this food opens directly."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Next time you scan this barcode, this food opens directly."
+          }
+        }
+      }
+    },
+    "Nothing logged in the last 7 days.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछले 7 दिनों में कुछ लॉग नहीं किया गया।"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "గత 7 రోజుల్లో ఏదీ లాగ్ చేయలేదు."
+          }
+        }
+      }
+    },
+    "Per 100 g": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रति 100 g"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 g కు"
+          }
+        }
+      }
+    },
+    "Per serving": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रति सर्विंग"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ప్రతి సర్వింగ్‌కు"
+          }
+        }
+      }
+    },
+    "Photograph the barcode, the nutrition table, or both. Everything is read on this iPhone; nothing is uploaded.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Photograph the barcode, the nutrition table, or both. Everything is read on this iPhone; nothing is uploaded."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Photograph the barcode, the nutrition table, or both. Everything is read on this iPhone; nothing is uploaded."
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गोपनीयता"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "గోప్యత"
+          }
+        }
+      }
+    },
+    "Save": {
+      "extractionState": "stale",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहेजें"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సేవ్ చేయండి"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "Saved": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सहेजा गया"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సేవ్ చేయబడింది"
+          }
+        }
+      }
+    },
+    "Search for the food or enter its nutrition label on your iPhone.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Search for the food or enter its nutrition label on your iPhone."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Search for the food or enter its nutrition label on your iPhone."
+          }
+        }
+      }
+    },
+    "Search for the food to log it on this Mac.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Search for the food to log it on this Mac."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Search for the food to log it on this Mac."
+          }
+        }
+      }
+    },
+    "Serving size (g)": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्विंग आकार (g)"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సర్వింగ్ పరిమాణం (g)"
+          }
+        }
+      }
+    },
+    "Servings": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्विंग"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సర్వింగ్‌లు"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "extractionState": "stale",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेटिंग्स"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సెట్టింగ్‌లు"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "Suggestions come from on-device image recognition and can be wrong. You choose the food and the amount; calories come from the food database.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Suggestions come from on-device image recognition and can be wrong. You choose the food and the amount; calories come from the food database."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Suggestions come from on-device image recognition and can be wrong. You choose the food and the amount; calories come from the food database."
+          }
+        }
+      }
+    },
+    "Take the photo from above, with the whole plate in view. Recognition runs on this iPhone; nothing is uploaded.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Take the photo from above, with the whole plate in view. Recognition runs on this iPhone; nothing is uploaded."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Take the photo from above, with the whole plate in view. Recognition runs on this iPhone; nothing is uploaded."
+          }
+        }
+      }
+    },
+    "Tap the food on your plate": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी प्लेट में भोजन पर टैप करें"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ప్లేట్‌లోని ఆహారాన్ని నొక్కండి"
+          }
+        }
+      }
+    },
+    "This cannot be undone.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसे पूर्ववत नहीं किया जा सकता।"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "దీన్ని తిరిగి మార్చలేరు."
+          }
+        }
+      }
+    },
+    "Today": {
+      "extractionState": "stale",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈరోజు"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "Totals update as you log, edit, or delete meals.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Totals update as you log, edit, or delete meals."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Totals update as you log, edit, or delete meals."
+          }
+        }
+      }
+    },
+    "Unable to calculate nutrition for this amount.": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस मात्रा के लिए पोषण की गणना नहीं हो सकी।"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ పరిమాణానికి పోషకాహారాన్ని లెక్కించలేకపోయాం."
+          }
+        }
+      }
+    },
+    "Units": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इकाइयां"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "యూనిట్లు"
+          }
+        }
+      }
+    },
+    "Weigh the food once on a kitchen scale and enter what one of your measure holds (1 to 5,000 g).": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Weigh the food once on a kitchen scale and enter what one of your measure holds (1 to 5,000 g)."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Weigh the food once on a kitchen scale and enter what one of your measure holds (1 to 5,000 g)."
+          }
+        }
+      }
+    },
+    "Welcome to": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका स्वागत है"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "స్వాగతం"
+          }
+        }
+      }
+    },
+    "Your data": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका डेटा"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ డేటా"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

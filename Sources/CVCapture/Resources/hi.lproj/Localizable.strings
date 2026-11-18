@@ -1,0 +1,5 @@
+/* Machine-drafted translation; pending native-speaker review. */
+"label-error.empty-name" = "इस भोजन का नाम दर्ज करें।";
+"label-error.missing-serving-size" = "लेबल पर छपा सर्विंग आकार ग्राम में दर्ज करें।";
+"label-error.negative-value" = "मान ऋणात्मक नहीं हो सकते।";
+"label-error.serving-too-large" = "सर्विंग आकार बहुत बड़ा लगता है (5000 g से अधिक)।";

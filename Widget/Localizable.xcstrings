@@ -1,0 +1,109 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "kcal": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "kcal"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "kcal"
+          }
+        }
+      }
+    },
+    "Last 7 days": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछले 7 दिन"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "గత 7 రోజులు"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "Nothing logged yet": {
+      "extractionState": "stale",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कुछ लॉग नहीं किया"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇంకా ఏదీ లాగ్ చేయలేదు"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "of %@ goal": {
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "new",
+            "value": "of %@ goal"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "new",
+            "value": "of %@ goal"
+          }
+        }
+      }
+    },
+    "Open CalorieVision to update": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट करने के लिए CalorieVision खोलें"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్‌డేట్ చేయడానికి CalorieVision తెరవండి"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    },
+    "Today": {
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈరోజు"
+          }
+        }
+      },
+      "comment": "Machine-drafted Hindi and Telugu; pending native-speaker review."
+    }
+  },
+  "version": "1.0"
+}

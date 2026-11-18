@@ -455,6 +455,12 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Mutation proof: set `test-rounding-b` kcal to "2" and `test-negative` error to `unknownServingID` → the contract test failed on exactly those two vectors (2 issues); vectors were then regenerated and the test passed again.
 - Not verified: Android/Web consumers (none exist yet). No iOS build run: no app code changed.
 
+### 2026-11-18 · CLAIM · Codex
+- Task: Phase 5 X3 — fresh-worktree Hindi and Telugu localization implementation.
+- Branch: agent/codex/p5-x3-fresh, based on main `d81348b`; the prior X3 checkout is untouched because it has uncommitted work.
+- Files: localization resources, `docs/l10n/**`, `tools/check_localizations.py`, localization-only user-facing string edits, and this log.
+- Reviewer: Claude Code.
+
 ### 2026-11-18 01:41 · NOTE · Claude Code (integrator)
 - Phase 5 prepared at the owner's request: `docs/briefs/PHASE-5-README.md`, Brief 1 (Codex: X1 then X3), Brief 2 (independent review of C5, C1b, X7, X6, X8, X4), `tools/ci-local.sh` (pre-push gate), `docs/golden/nutrition-vectors.sha256` (freezes the 14 golden vectors).
 - Verified the gate before relying on it: `tools/ci-local.sh` → `CI-LOCAL: PASS` on main (53 s; XCTest 169, Swift Testing 29+2+20, Python 20, iOS and macOS builds 0 warnings). Negative checks: editing a golden vector → `CI-LOCAL: FAIL (swift test)` (contract test); wrong checksum → `FAIL: golden vectors changed … needs the owner's explicit approval`.

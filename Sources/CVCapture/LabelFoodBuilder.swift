@@ -34,10 +34,10 @@ public enum LabelFoodError: Error, Equatable, LocalizedError {
 
     public var errorDescription: String? {
         switch self {
-        case .emptyName: return "Enter a name for this food."
-        case .missingServingSize: return "Enter the serving size in grams printed on the label."
-        case .negativeValue: return "Values can't be negative."
-        case .servingTooLarge: return "The serving size looks too large (over 5000 g)."
+        case .emptyName: return String(localized: "label-error.empty-name", defaultValue: "Enter a name for this food.", bundle: .module)
+        case .missingServingSize: return String(localized: "label-error.missing-serving-size", defaultValue: "Enter the serving size in grams printed on the label.", bundle: .module)
+        case .negativeValue: return String(localized: "label-error.negative-value", defaultValue: "Values can't be negative.", bundle: .module)
+        case .servingTooLarge: return String(localized: "label-error.serving-too-large", defaultValue: "The serving size looks too large (over 5000 g).", bundle: .module)
         }
     }
 }
