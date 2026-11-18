@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export valid calculator fixtures as platform-neutral decimal-string vectors."""
+"""Export calculator fixtures (results and rejected inputs) as platform-neutral decimal-string vectors."""
 import json
 from pathlib import Path
 
@@ -9,11 +9,15 @@ DESTINATION = ROOT / "docs/golden/nutrition-vectors.json"
 
 def main() -> None:
     source = json.loads(SOURCE.read_text(), parse_int=str, parse_float=str)
-    vectors = [
-        {"id": case_["food"]["id"]["rawValue"], "food": case_["food"],
-         "amount": case_["amount"], "expected": case_["expected"]}
-        for case_ in source["cases"] if "expected" in case_
-    ]
+    vectors = []
+    for case_ in source["cases"]:
+        vector = {"id": case_["food"]["id"]["rawValue"], "food": case_["food"], "amount": case_["amount"]}
+        if "expected" in case_:
+            vector["expected"] = case_["expected"]
+        else:
+            # Inputs every platform must reject: the code names the error, not a number.
+            vector["expectedError"] = case_["expectedError"]
+        vectors.append(vector)
     DESTINATION.parent.mkdir(parents=True, exist_ok=True)
     DESTINATION.write_text(json.dumps({"formatVersion": 1, "vectors": vectors}, indent=2) + "\n")
 

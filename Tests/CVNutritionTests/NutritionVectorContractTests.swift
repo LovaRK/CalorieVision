@@ -14,7 +14,9 @@ struct NutritionVectorContractTests {
         let id: String
         let food: RawFood
         let amount: RawAmount
-        let expected: RawExpected
+        /// Exactly one of `expected` (a result) or `expectedError` (an input every platform must reject).
+        let expected: RawExpected?
+        let expectedError: String?
 
         var testDescription: String { id }
     }
@@ -129,16 +131,31 @@ struct NutritionVectorContractTests {
 
     @Test(arguments: try loadVectors())
     private func recomputesEveryPublishedVector(_ vector: Vector) throws {
-        let result = try NutritionCalculator().calculate(
-            food: vector.food.foodRecord(),
-            amount: vector.amount.nutritionAmount()
-        )
-        let expectedKilocalories = try Self.decimal(vector.expected.kilocalories)
-        let expectedProtein = try Self.decimal(vector.expected.proteinGrams)
-        let expectedCarbohydrates = try Self.decimal(vector.expected.carbohydratesGrams)
-        let expectedFat = try Self.decimal(vector.expected.fatGrams)
-        let expectedFiber = try Self.decimal(vector.expected.fiberGrams)
-        let expectedGrams = try Self.decimal(vector.expected.gramsUsed)
+        let food = try vector.food.foodRecord()
+        let amount = try vector.amount.nutritionAmount()
+
+        if let expectedError = vector.expectedError {
+            #expect(vector.expected == nil, "a vector is either a result or a rejection, never both")
+            do {
+                _ = try NutritionCalculator().calculate(food: food, amount: amount)
+                Issue.record("\(vector.id) should have been rejected with \(expectedError)")
+            } catch let error as NutritionCalculatorError {
+                #expect(error.errorCode == expectedError)
+            }
+            return
+        }
+        guard let expected = vector.expected else {
+            Issue.record("\(vector.id) has neither expected nor expectedError")
+            return
+        }
+
+        let result = try NutritionCalculator().calculate(food: food, amount: amount)
+        let expectedKilocalories = try Self.decimal(expected.kilocalories)
+        let expectedProtein = try Self.decimal(expected.proteinGrams)
+        let expectedCarbohydrates = try Self.decimal(expected.carbohydratesGrams)
+        let expectedFat = try Self.decimal(expected.fatGrams)
+        let expectedFiber = try Self.decimal(expected.fiberGrams)
+        let expectedGrams = try Self.decimal(expected.gramsUsed)
 
         #expect(result.kilocalories == expectedKilocalories)
         #expect(result.proteinGrams == expectedProtein)

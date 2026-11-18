@@ -431,3 +431,12 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - F1 (medium): the contract has no rounding-boundary, half-serving or household-measure vectors, although PRD §8.1 and the task's purpose are exactly that Android/Web must reproduce the *rounding* behaviour. Add half-up boundary cases for kcal (x.5) and macros (x.x5), a 1.5-serving vector and a `hm:` household-measure vector, with expected values computed by hand.
 - F2 (low): the 3 invalid-amount cases in `golden_cases.json` are dropped by the exporter (`if "expected" in case`). Export them with an `expectedError` code so other platforms reject the same inputs.
 - Passed: all numbers are JSON decimal strings (only `formatVersion` is a number); 6 of 6 valid source cases exported; generator is deterministic; README states how to consume; the mutation check Codex logged is plausible and I re-checked that the source has 9 cases (6 valid, 3 error).
+
+### 2026-11-18 01:34 · DONE · Claude Code
+- Task: X2b — fix my two X2 review findings (F1 boundary/half-serving/household vectors, F2 rejected-input vectors)
+- Branch: agent/claude/x2b (based on main 678e02f)
+- Files: `Tests/CVNutritionTests/Fixtures/golden_cases.json` (+5 valid cases: 3 rounding-boundary, 1 half-serving, 1 household `hm:` measure), `tools/export_golden_vectors.py` (exports `expectedError` for rejected inputs), regenerated `docs/golden/nutrition-vectors.json` (6 → 14 vectors), `Tests/CVNutritionTests/NutritionVectorContractTests.swift` (handles `expectedError`), `docs/golden/README.md` (rounding rule and vector shape).
+- Expected values were computed by hand before running anything and then confirmed by the existing `GoldenTests` over the source fixture, which ran all 14 cases and passed (independent of the new contract test). They sit on the boundaries: 2.5 kcal → 3 and 0.25/0.45 g → 0.3/0.5 (banker's rounding would give 2, 0.2, 0.4), 0.15 → 0.2 with 0.14 → 0.1 just below, 0.25 g → "0.3" grams used, 1.5 × 40 g = 60 g, 1.5 × 150 g = 225 g.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 169 / 0 failures, Swift Testing 29 + 2 + 20 passed (the contract test now runs 14 vectors); Python 20 OK.
+- Mutation proof: set `test-rounding-b` kcal to "2" and `test-negative` error to `unknownServingID` → the contract test failed on exactly those two vectors (2 issues); vectors were then regenerated and the test passed again.
+- Not verified: Android/Web consumers (none exist yet). No iOS build run: no app code changed.

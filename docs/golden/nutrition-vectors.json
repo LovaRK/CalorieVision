@@ -186,6 +186,245 @@
         "fiberGrams": "0.0",
         "gramsUsed": "0.0"
       }
+    },
+    {
+      "id": "test-rounding-a",
+      "food": {
+        "id": {
+          "rawValue": "test-rounding-a"
+        },
+        "name": "test-rounding-a (TEST VALUE)",
+        "kilocaloriesPer100g": "50",
+        "proteinPer100g": "15",
+        "carbohydratesPer100g": "14",
+        "fatPer100g": "5",
+        "fiberPer100g": "4",
+        "servings": [],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "grams": "1"
+      },
+      "expected": {
+        "kilocalories": "1",
+        "proteinGrams": "0.2",
+        "carbohydratesGrams": "0.1",
+        "fatGrams": "0.1",
+        "fiberGrams": "0.0",
+        "gramsUsed": "1.0"
+      }
+    },
+    {
+      "id": "test-rounding-b",
+      "food": {
+        "id": {
+          "rawValue": "test-rounding-b"
+        },
+        "name": "test-rounding-b (TEST VALUE)",
+        "kilocaloriesPer100g": "250",
+        "proteinPer100g": "25",
+        "carbohydratesPer100g": "35",
+        "fatPer100g": "45",
+        "fiberPer100g": "5",
+        "servings": [],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "grams": "1"
+      },
+      "expected": {
+        "kilocalories": "3",
+        "proteinGrams": "0.3",
+        "carbohydratesGrams": "0.4",
+        "fatGrams": "0.5",
+        "fiberGrams": "0.1",
+        "gramsUsed": "1.0"
+      }
+    },
+    {
+      "id": "test-rounding-c",
+      "food": {
+        "id": {
+          "rawValue": "test-rounding-c"
+        },
+        "name": "test-rounding-c (TEST VALUE)",
+        "kilocaloriesPer100g": "100",
+        "proteinPer100g": "10",
+        "carbohydratesPer100g": "10",
+        "fatPer100g": "10",
+        "fiberPer100g": "10",
+        "servings": [],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "grams": "0.25"
+      },
+      "expected": {
+        "kilocalories": "0",
+        "proteinGrams": "0.0",
+        "carbohydratesGrams": "0.0",
+        "fatGrams": "0.0",
+        "fiberGrams": "0.0",
+        "gramsUsed": "0.3"
+      }
+    },
+    {
+      "id": "test-half-serving",
+      "food": {
+        "id": {
+          "rawValue": "test-half-serving"
+        },
+        "name": "test-half-serving (TEST VALUE)",
+        "kilocaloriesPer100g": "200",
+        "proteinPer100g": "8",
+        "carbohydratesPer100g": "30",
+        "fatPer100g": "5",
+        "fiberPer100g": "2",
+        "servings": [
+          {
+            "id": "piece",
+            "name": "1 piece",
+            "grams": "40"
+          }
+        ],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "servings": {
+          "count": "1.5",
+          "servingID": "piece"
+        }
+      },
+      "expected": {
+        "kilocalories": "120",
+        "proteinGrams": "4.8",
+        "carbohydratesGrams": "18.0",
+        "fatGrams": "3.0",
+        "fiberGrams": "1.2",
+        "gramsUsed": "60.0"
+      }
+    },
+    {
+      "id": "test-household",
+      "food": {
+        "id": {
+          "rawValue": "test-household"
+        },
+        "name": "test-household (TEST VALUE)",
+        "kilocaloriesPer100g": "145",
+        "proteinPer100g": "9",
+        "carbohydratesPer100g": "20",
+        "fatPer100g": "3",
+        "fiberPer100g": "5",
+        "servings": [
+          {
+            "id": "hm:katori-150ml",
+            "name": "1 katori (150 ml)",
+            "grams": "150"
+          }
+        ],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "servings": {
+          "count": "1.5",
+          "servingID": "hm:katori-150ml"
+        }
+      },
+      "expected": {
+        "kilocalories": "326",
+        "proteinGrams": "20.3",
+        "carbohydratesGrams": "45.0",
+        "fatGrams": "6.8",
+        "fiberGrams": "11.3",
+        "gramsUsed": "225.0"
+      }
+    },
+    {
+      "id": "test-negative",
+      "food": {
+        "id": {
+          "rawValue": "test-negative"
+        },
+        "name": "Any Food (TEST VALUE)",
+        "kilocaloriesPer100g": "200",
+        "proteinPer100g": "10",
+        "carbohydratesPer100g": "5",
+        "fatPer100g": "2",
+        "fiberPer100g": "1",
+        "servings": [],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "grams": "-5"
+      },
+      "expectedError": "negativeAmount"
+    },
+    {
+      "id": "test-unknown-serving",
+      "food": {
+        "id": {
+          "rawValue": "test-unknown-serving"
+        },
+        "name": "Any Food (TEST VALUE)",
+        "kilocaloriesPer100g": "200",
+        "proteinPer100g": "10",
+        "carbohydratesPer100g": "5",
+        "fatPer100g": "2",
+        "fiberPer100g": "1",
+        "servings": [
+          {
+            "id": "roti",
+            "name": "One Roti (TEST VALUE)",
+            "grams": "50"
+          }
+        ],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "servings": {
+          "count": "1",
+          "servingID": "does-not-exist"
+        }
+      },
+      "expectedError": "unknownServingID"
+    },
+    {
+      "id": "test-zero-count",
+      "food": {
+        "id": {
+          "rawValue": "test-zero-count"
+        },
+        "name": "Any Food (TEST VALUE)",
+        "kilocaloriesPer100g": "200",
+        "proteinPer100g": "10",
+        "carbohydratesPer100g": "5",
+        "fatPer100g": "2",
+        "fiberPer100g": "1",
+        "servings": [
+          {
+            "id": "roti",
+            "name": "One Roti (TEST VALUE)",
+            "grams": "50"
+          }
+        ],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "servings": {
+          "count": "0",
+          "servingID": "roti"
+        }
+      },
+      "expectedError": "nonPositiveServingCount"
     }
   ]
 }
