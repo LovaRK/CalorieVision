@@ -7,6 +7,15 @@ import CVDomain
 
 /// End-to-end: draw a label and a barcode into a bitmap, run real Apple Vision on it,
 /// and parse the result. No image files are committed; everything is generated here.
+///
+/// Skipped when the `CI` environment variable is set (GitHub Actions sets it): real Vision text and barcode
+/// recognition compiles a model for the Neural Engine, which hosted macOS VMs do not have
+/// (`e5rt_e5_compiler_compile call failed`). They still run on every real Mac, including `tools/ci-local.sh`
+/// locally. This is an environment limit, not a code bug; see docs/AGENT_LOG.md.
+@Suite(.enabled(
+    if: ProcessInfo.processInfo.environment["CI"] == nil,
+    "needs the Neural Engine; hosted CI VMs do not have one"
+))
 struct VisionImageScannerTests {
     private func dec(_ text: String) -> Decimal { Decimal(string: text)! }
 

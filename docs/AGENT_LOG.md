@@ -473,3 +473,6 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 
 ### 2026-11-18 · NOTE · Claude Code
 - Hosted run 44287538878 (Xcode 26.3) failed again at `App/HistoryView.swift:16:25` (the List row closure, not the string `+`). Owner chose to match the local toolchain: workflow now `runs-on: xcode-27` with Xcode_27.2.app (both confirmed in the runner-images xcode-27 readme). No app-code change. Fallback if this fails: extract `HistoryRow`.
+
+### 2026-11-18 · NOTE · Claude Code
+- Hosted run 44288344585 (xcode-27, Xcode 27.2): everything passed except the two `VisionImageScannerTests` (`e5rt_e5_compiler_compile call failed`, 11): Vision needs the Neural Engine, which GitHub's macOS VMs lack. Fix: the suite is skipped when `CI` is set (`@Suite(.enabled(if:))`), with the reason in the test file. **These two tests run only on real hardware** (every local `tools/ci-local.sh`); hosted CI does not cover real Vision OCR/barcode reading. Tests not deleted, no other check changed. Local: gate PASS (20 Swift Testing incl. both), and `CI=true swift test --filter VisionImageScannerTests` shows both skipped.
