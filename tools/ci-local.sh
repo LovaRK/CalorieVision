@@ -13,6 +13,7 @@ cd "$(dirname "$0")/.."
 IOS_DESTINATION="${IOS_DESTINATION:-generic/platform=iOS Simulator}"
 MAC_DESTINATION="${MAC_DESTINATION:-platform=macOS}"
 DD="${DERIVED_DATA:-$(mktemp -d "${TMPDIR:-/tmp}/cv-ci.XXXXXX")}"
+mkdir -p "$DD"
 APPS=1
 [ "${1:-}" = "--no-apps" ] && APPS=0
 FAILED=()

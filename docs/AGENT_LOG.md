@@ -460,3 +460,7 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Verified the gate before relying on it: `tools/ci-local.sh` → `CI-LOCAL: PASS` on main (53 s; XCTest 169, Swift Testing 29+2+20, Python 20, iOS and macOS builds 0 warnings). Negative checks: editing a golden vector → `CI-LOCAL: FAIL (swift test)` (contract test); wrong checksum → `FAIL: golden vectors changed … needs the owner's explicit approval`.
 - Facts that shape the plan: **no `origin` remote exists** (so hosted CI cannot run until the owner approves pushing and adds one), and `.github/workflows/ci.yml` exists only on the unreviewed branch `agent/codex/ci`, not on main. Hosted CI is therefore *not run*; X1 points wait for a green hosted run.
 - Progress stays 61%.
+
+### 2026-11-18 · DONE · Claude Code
+- Task: fix for the first hosted CI run (run 44284530108, failed in 13 s): `tools/ci-local.sh` wrote `build.log` into `$DERIVED_DATA` before that folder existed (CI sets it to a new path).
+- Fix: `mkdir -p "$DD"` after it is set. Verified with `DERIVED_DATA=/tmp/cvdd-test/sub tools/ci-local.sh --no-apps` → CI-LOCAL: PASS. My miss: the local gate always used its own temp folder, and the reviewers' runs did too, so none of us exercised the preset-folder path; hosted CI did.
