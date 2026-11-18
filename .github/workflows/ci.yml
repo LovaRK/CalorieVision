@@ -21,9 +21,10 @@ jobs:
       DERIVED_DATA: ${{ github.workspace }}/ci-artifacts
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      # macos-15 images provide this named Xcode; selecting it prevents default-image drift.
-      - name: Select Xcode 16.2
-        run: sudo xcode-select --switch /Applications/Xcode_16.2.app/Contents/Developer
+      # Swift 6.1+ is required (GRDB 7.12 declares tools-version 6.1; Xcode 16.x ships Swift 6.0).
+      # Xcode_26.3.app is on the macos-15 image; naming it prevents default-image drift.
+      - name: Select Xcode 26.3
+        run: sudo xcode-select --switch /Applications/Xcode_26.3.app/Contents/Developer
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Run local CI-equivalent gate

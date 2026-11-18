@@ -464,3 +464,6 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 ### 2026-11-18 · DONE · Claude Code
 - Task: fix for the first hosted CI run (run 44284530108, failed in 13 s): `tools/ci-local.sh` wrote `build.log` into `$DERIVED_DATA` before that folder existed (CI sets it to a new path).
 - Fix: `mkdir -p "$DD"` after it is set. Verified with `DERIVED_DATA=/tmp/cvdd-test/sub tools/ci-local.sh --no-apps` → CI-LOCAL: PASS. My miss: the local gate always used its own temp folder, and the reviewers' runs did too, so none of us exercised the preset-folder path; hosted CI did.
+
+### 2026-11-18 · NOTE · Claude Code
+- Hosted run 44285178298 failed at the gate: Xcode 16.2 (Swift 6.0) cannot resolve GRDB 7.12 (tools-version 6.1). Not an image-missing problem. Workflow now selects Xcode 26.3 (present on macos-15 image 20261104.0514).
