@@ -476,3 +476,8 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 
 ### 2026-11-18 · NOTE · Claude Code
 - Hosted run 44288344585 (xcode-27, Xcode 27.2): everything passed except the two `VisionImageScannerTests` (`e5rt_e5_compiler_compile call failed`, 11): Vision needs the Neural Engine, which GitHub's macOS VMs lack. Fix: the suite is skipped when `CI` is set (`@Suite(.enabled(if:))`), with the reason in the test file. **These two tests run only on real hardware** (every local `tools/ci-local.sh`); hosted CI does not cover real Vision OCR/barcode reading. Tests not deleted, no other check changed. Local: gate PASS (20 Swift Testing incl. both), and `CI=true swift test --filter VisionImageScannerTests` shows both skipped.
+
+### 2026-11-18 · NOTE · Claude Code (integrator)
+- **X1 hosted CI: GREEN.** Run https://github.com/LovaRK/CalorieVision/actions/runs/44293190010 on `59ab61b` (runner `xcode-27`, Xcode 27.2): package build 0 warnings, XCTest 169, Swift Testing 29+2+20, Python, frozen vectors, iOS build and macOS build 0 warnings; unsigned macOS app and logs uploaded.
+- Path to green (four failed runs): missing log folder in `ci-local.sh` (my bug); Xcode 16.2 too old for GRDB 7.12; Xcode 26.3 could not type-check `HistoryView`; two Neural-Engine Vision tests skipped on CI (they run only on real hardware).
+- Points: X1 +1.0 → **62%**. Still open: X3, X6 re-review, X8/X4 verdicts, device test, native-speaker review.
