@@ -370,3 +370,16 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Findings: none. `LogLastMealAgainIntent` calls `requestConfirmation` before `MealStore.relog`; both intent `perform` methods are `@MainActor`, so they cannot concurrently mutate the shared store. `AppComposition.shared` retains the former SQLite/in-memory fallback, persistence message, eraser, widget publish and Health sync hook. In-memory fallback works through the same store. `SpokenSummary` uses saved `Decimal` results; zero, singular/plural, no-goal and neutral over-goal sentences are covered by unit tests.
 - Evidence: `swift build --build-tests` → 0 warnings; `swift test` → XCTest 169 executed / 0 failures; Swift Testing 29 tests in 5 suites, 20 tests in 6 suites passed; `xcodegen generate && xcodebuild -project CalorieVision.xcodeproj -scheme CalorieVision -destination 'platform=iOS Simulator,name=iPhone 17' build` → BUILD SUCCEEDED, 0 Swift warnings. The count exceeds the original brief's 118 because later merged work adds tests.
 - Verdict: **ACCEPTED**. Not simulator-verified: Siri/Shortcuts phrase execution is unavailable here; the iOS build confirmed both intent metadata phrases are extracted.
+
+### 2026-11-17 · CLAIM · Codex
+- Task: R-C4 — read-only review of earlier meal logging on `agent/claude/log-earlier`.
+- Branch: agent/codex/review-c4.
+- Files to edit: `docs/AGENT_LOG.md` only (review verdict).
+
+### 2026-11-17 · REVIEW · Codex
+- Task: R-C4 — `agent/claude/log-earlier` commit `8c33429` (now integrated on main through `72a46cc`).
+- Findings: none.
+- Checked: `MealStore.validatedTime` is the single write-path gate. New times more than 60 seconds in the future or 366 days back are rejected; tolerated forward clock drift is clamped to `now`; `log` adds only after validation; `edit` validates only a changed timestamp, keeping old meals editable. The UI picker aligns with the 60-second future tolerance. All current template and Siri/relog paths use `log` without a time and therefore still get `now`. Tests cover future rejection, 60-second clamp, one-year boundary, unchanged old meal edits, day/trend placement, identity, and Health rewrite planning. No Double/Float was added to the changed amount/nutrition path.
+- DST/midnight: C4 delegates date grouping to the existing calendar-based `todaySummary`/`weeklyTrend` behavior; its explicit Asia/Kolkata prior-day test confirms the intended local-day boundary. No separate DST regression was added here, but the pre-existing weekly-trend DST test remains green.
+- Evidence re-run on the integrated current tree (the original review branch was pruned after merge): `swift build --build-tests` → 0 warnings; `swift test` → XCTest 169 executed / 0 failures; Swift Testing 29 tests in 5 suites and 20 tests in 6 suites passed; `xcodegen generate && xcodebuild -project CalorieVision.xcodeproj -scheme CalorieVision -destination 'platform=iOS Simulator,name=iPhone 17' build` → BUILD SUCCEEDED, 0 Swift warnings. Counts exceed C4's historical 122-XCTest baseline because later merged tasks add tests.
+- Verdict: **ACCEPTED**.
