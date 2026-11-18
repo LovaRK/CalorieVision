@@ -417,3 +417,17 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Added `CalorieVisionMac`, reusing the same local store, meal logging, search, history, Today, goals, settings, export and import views. Packet scanning and meal-photo recognition are explicit macOS stubs that direct the user to Search/iPhone; no iPhone camera implementation was implied.
 - Evidence: `swift build --build-tests` → 0 warnings; `swift test` → XCTest 169 executed / 0 failures; Swift Testing 29 tests in 5 suites and 20 tests in 6 suites passed; `python3 -I -m unittest discover -s tools/etl/tests` → Ran 20 tests, OK; iPhone 17 `xcodebuild` → BUILD SUCCEEDED, 0 Swift warnings; `xcodebuild -project CalorieVision.xcodeproj -scheme CalorieVisionMac -destination 'platform=macOS' build` → BUILD SUCCEEDED, 0 Swift warnings.
 - Not verified: hands-on macOS launch/logging and VoiceOver; no real iPhone or Mac hardware check.
+
+### 2026-11-18 01:32 · REVIEW · Claude Code
+- Task: X5 — macOS target (`agent/codex/macos` f07b1bd), merged with current main via scratch branch `agent/claude/integrate-x5` (only conflict: the shared log).
+- Verdict: **ACCEPTED** (one finding, fixed by me: F1 no ADR for the macOS decisions → ADR-026 written; status table was not updated → updated).
+- Re-ran on the merged tree: `swift build --build-tests` → 0 warnings; `swift test` ×3 → XCTest 169 / 0 failures, Swift Testing 29 + 2 + 20 passed; Python 20 OK; iOS build (iPhone 17) → 0 Swift warnings; `xcodebuild -scheme CalorieVisionMac -destination 'platform=macOS'` → BUILD SUCCEEDED, 0 Swift warnings.
+- Hands-on: launched the built Mac app; process stayed up, no crash report; screenshot shows a native window with Today / Log / History tabs, Settings and Goals buttons, the 7-day section and totals. `HKHealthStore.isHealthDataAvailable()` is false on this Mac, so the Health toggle correctly does not appear. Not exercised: clicking through Log/Save/History, Import/Export file panels on macOS, VoiceOver.
+- Notes: unsandboxed + ad-hoc signed (dev only, documented in ADR-026); no CI job builds the Mac scheme (add to X1 when it is fixed).
+
+### 2026-11-18 01:32 · REVIEW · Claude Code
+- Task: X2 — golden vectors (`agent/codex/golden-vectors`, on main as 49a69f1). Note: the log shows a "REVIEW · Codex" entry on Codex's own X2; the queue rules require the *other* agent to review, so this is the review of record.
+- Verdict: **CHANGES NEEDED (2 findings, both mine to fix as a small follow-up X2b since Codex moved on to X3)**.
+- F1 (medium): the contract has no rounding-boundary, half-serving or household-measure vectors, although PRD §8.1 and the task's purpose are exactly that Android/Web must reproduce the *rounding* behaviour. Add half-up boundary cases for kcal (x.5) and macros (x.x5), a 1.5-serving vector and a `hm:` household-measure vector, with expected values computed by hand.
+- F2 (low): the 3 invalid-amount cases in `golden_cases.json` are dropped by the exporter (`if "expected" in case`). Export them with an `expectedError` code so other platforms reject the same inputs.
+- Passed: all numbers are JSON decimal strings (only `formatVersion` is a number); 6 of 6 valid source cases exported; generator is deterministic; README states how to consume; the mutation check Codex logged is plausible and I re-checked that the source has 9 cases (6 valid, 3 error).
