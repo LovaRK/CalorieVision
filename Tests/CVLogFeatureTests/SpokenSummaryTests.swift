@@ -1,7 +1,7 @@
 import Foundation
 import XCTest
 import CVDomain
-import CVLogFeature
+@testable import CVLogFeature
 
 /// ADR-019. Food is 100 kcal per 100 g (TEST VALUE), so grams logged = kcal.
 @MainActor
@@ -50,7 +50,7 @@ final class SpokenSummaryTests: XCTestCase {
 
     func testMissingTranslationUsesEnglishFallback() {
         XCTAssertEqual(
-            String(localized: "test.missing-translation", defaultValue: "English fallback", bundle: Bundle(for: Self.self)),
+            SpokenSummary.localizedForTesting("test.english-only-fallback", locale: Locale(identifier: "hi")),
             "English fallback"
         )
     }

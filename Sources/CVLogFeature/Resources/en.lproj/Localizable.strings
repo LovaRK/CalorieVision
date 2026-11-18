@@ -14,3 +14,4 @@
 "spoken.logged-again" = "Logged %@ again: %@ kcal.";
 "spoken.confirm-again" = "Log %@ again (%@, %@ kcal)?";
 "spoken.nothing-to-log" = "There is no earlier meal to log again.";
+"test.english-only-fallback" = "English fallback";

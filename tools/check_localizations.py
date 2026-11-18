@@ -15,7 +15,7 @@ STRING_TABLES = [
     for target in ("CVLogFeature", "CVCapture")
     for language in ("en.lproj", "hi.lproj", "te.lproj")
 ]
-UNCHANGED_TRANSLATED_KEYS = {"%@ · %@", "%@ / %@", "%@ / %@ g", "CalorieVision"}
+UNCHANGED_TRANSLATED_VALUES = {"%@ · %@", "%@ / %@", "%@ / %@ g", "CalorieVision"}
 MACHINE_DRAFT_MARKER = "Machine-drafted translation; pending native-speaker review."
 
 def fail(message: str) -> None:
@@ -29,6 +29,7 @@ for catalog in CATALOGS:
         fail(f"cannot read {catalog.relative_to(ROOT)}: {error}")
     for key, value in strings.items():
         localizations = value.get("localizations", {})
+        english = localizations.get("en", {}).get("stringUnit", {}).get("value", key)
         for language in ("hi", "te"):
             unit = localizations.get(language, {}).get("stringUnit", {})
             state = unit.get("state")
@@ -37,7 +38,7 @@ for catalog in CATALOGS:
                 continue
             if state != "translated" or not translated:
                 fail(f"{catalog.relative_to(ROOT)}:{key} lacks {language}")
-            if translated == key and key not in UNCHANGED_TRANSLATED_KEYS:
+            if translated == english and english not in UNCHANGED_TRANSLATED_VALUES:
                 fail(f"{catalog.relative_to(ROOT)}:{key} falsely marks English as {language}")
 
 for table in STRING_TABLES:

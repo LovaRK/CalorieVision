@@ -3,6 +3,10 @@ import CVDomain
 
 /// Sentences Siri and Shortcuts say or show (ADR-019). Plain facts from saved results; no advice.
 public enum SpokenSummary {
+    static func localizedForTesting(_ key: String, locale: Locale) -> String {
+        String(localized: String.LocalizationValue(key), bundle: .module, locale: locale)
+    }
+
     public static func today(kilocalories: Decimal, mealCount: Int, goal: Decimal?) -> String {
         guard mealCount > 0 else { return String(localized: "spoken.none-today", defaultValue: "You haven't logged anything today.", bundle: .module) }
         let meals = String.localizedStringWithFormat(String(localized: mealCount == 1 ? "spoken.meal.one" : "spoken.meal.many", defaultValue: mealCount == 1 ? "%d meal" : "%d meals", bundle: .module), mealCount)
