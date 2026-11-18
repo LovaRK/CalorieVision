@@ -397,3 +397,11 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Evidence: `python3 tools/export_golden_vectors.py` regenerated the checked-in file; decimal payload assertion → `vectors=6; all nutrition payload numbers are decimal strings`; `swift build --build-tests` → 0 warnings; `swift test` → XCTest 169 executed / 0 failures; Swift Testing 29 tests in 5 suites, 2 tests in 2 suites (golden fixture + vector contract), and 20 tests in 6 suites passed; `python3 -I -m unittest discover -s tools/etl/tests` → Ran 20 tests, OK; `xcodegen generate && xcodebuild -project CalorieVision.xcodeproj -scheme CalorieVision -destination 'platform=iOS Simulator,name=iPhone 17' build` → BUILD SUCCEEDED, 0 Swift warnings.
 - Files changed: `docs/golden/nutrition-vectors.json`, `Tests/CVNutritionTests/NutritionVectorContractTests.swift`, `docs/AGENT_LOG.md`. The existing generator and README were already committed on main by the earlier X4 integration and are used unchanged.
 - Not verified: no simulator interaction is applicable because this is a documentation/test contract with no UI change; Android/Web consumers need their own platform checks.
+
+### 2026-11-17 · REVIEW · Codex
+- Task: X2 — platform-neutral nutrition golden vectors, commit `40d7b21` on `agent/codex/golden-vectors`.
+- Findings: none.
+- Checked: generator output byte-matches the committed JSON; six vectors retain all nutrition payload values as strings; no `Double`/`Float` path was introduced; `NutritionVectorContractTests` routes every value through `Decimal` and `NutritionCalculator`.
+- Mutation proof: changing the first expected kilocalories value from `300` to `301` made `NutritionVectorContractTests` fail at its expected-value assertion; the test fixture was restored afterward.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` → XCTest 169 executed / 0 failures; Swift Testing 29 tests in 5 suites, 2 tests in 2 suites, and 20 tests in 6 suites passed; `python3 -I -m unittest discover -s tools/etl/tests` → Ran 20 tests, OK.
+- Verdict: **ACCEPTED**.
