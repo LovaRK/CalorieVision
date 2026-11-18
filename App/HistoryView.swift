@@ -19,10 +19,9 @@ struct HistoryView: View {
                 HStack {
                     VStack(alignment: .leading) {
                         Text(meal.food.name)
-                        Text(
-                            MealFormatting.amount(meal.amount, food: meal.food, units: store.displayUnits)
-                                + " · " + store.displayUnits.energy(meal.result.kilocalories)
-                        )
+                        let amount = MealFormatting.amount(meal.amount, food: meal.food, units: store.displayUnits)
+                        let energy = store.displayUnits.energy(meal.result.kilocalories)
+                        Text("\(amount) · \(energy)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         Text(MealFormatting.time(meal.createdAt))

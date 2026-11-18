@@ -201,7 +201,8 @@ struct LogFlowView: View {
         guard let kcal = store.templateKilocalories(template) else {
             return foods + "\nSome foods are no longer in the food database."
         }
-        return foods + "\n" + store.displayUnits.energy(kcal) + " with today's food data"
+        let energy = store.displayUnits.energy(kcal)
+        return "\(foods)\n\(energy) with today's food data"
     }
 
     private func log(_ template: MealTemplate) {

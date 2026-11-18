@@ -467,3 +467,6 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 
 ### 2026-11-18 · NOTE · Claude Code
 - Hosted run 44285178298 failed at the gate: Xcode 16.2 (Swift 6.0) cannot resolve GRDB 7.12 (tools-version 6.1). Not an image-missing problem. Workflow now selects Xcode 26.3 (present on macos-15 image 20261104.0514).
+
+### 2026-11-18 · NOTE · Claude Code
+- Hosted run 44286349712 (Xcode 26.3): package build/test/Python/vectors/xcodegen passed; iOS and macOS builds failed at `App/HistoryView.swift:16` ("unable to type-check this expression in reasonable time", chained `+` with a function call). Fix: build the strings in `let`s / interpolation in `HistoryView.swift` and `LogFlowView.swift:204` (the other chained `+` with calls). Remaining `+` uses in `App/` are literal-only or two operands. Local gate PASS on Xcode 27.2; Xcode 26.3 is proven only by the next hosted run.
