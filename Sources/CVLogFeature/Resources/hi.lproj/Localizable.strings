@@ -1,3 +1,4 @@
+/* Machine-drafted translation; pending native-speaker review. */
 "meal-error.time-in-future" = "भविष्य के समय के लिए भोजन लॉग नहीं किया जा सकता।";
 "meal-error.time-too-old" = "भोजन को एक वर्ष पहले तक लॉग किया जा सकता है।";
 "meal-error.food-not-found" = "यह भोजन अब खाद्य डेटाबेस में नहीं है, इसलिए इसे फिर से लॉग नहीं किया जा सकता। इसके बजाय इसे खोजें।";

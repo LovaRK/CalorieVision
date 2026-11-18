@@ -6,13 +6,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "kcal"
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "kcal"
           }
         }
@@ -58,13 +58,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "of %@ goal"
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "of %@ goal"
           }
         }

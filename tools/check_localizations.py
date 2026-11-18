@@ -15,6 +15,8 @@ STRING_TABLES = [
     for target in ("CVLogFeature", "CVCapture")
     for language in ("en.lproj", "hi.lproj", "te.lproj")
 ]
+UNCHANGED_TRANSLATED_KEYS = {"%@ · %@", "%@ / %@", "%@ / %@ g", "CalorieVision"}
+MACHINE_DRAFT_MARKER = "Machine-drafted translation; pending native-speaker review."
 
 def fail(message: str) -> None:
     print(f"LOCALIZATION CHECK: FAIL: {message}")
@@ -29,12 +31,20 @@ for catalog in CATALOGS:
         localizations = value.get("localizations", {})
         for language in ("hi", "te"):
             unit = localizations.get(language, {}).get("stringUnit", {})
-            if unit.get("state") != "translated" or not unit.get("value", "").strip():
+            state = unit.get("state")
+            translated = unit.get("value", "").strip()
+            if state == "new":
+                continue
+            if state != "translated" or not translated:
                 fail(f"{catalog.relative_to(ROOT)}:{key} lacks {language}")
+            if translated == key and key not in UNCHANGED_TRANSLATED_KEYS:
+                fail(f"{catalog.relative_to(ROOT)}:{key} falsely marks English as {language}")
 
 for table in STRING_TABLES:
     if not table.is_file():
         fail(f"missing package table {table.relative_to(ROOT)}")
+    if table.parent.name in {"hi.lproj", "te.lproj"} and MACHINE_DRAFT_MARKER not in table.read_text():
+        fail(f"{table.relative_to(ROOT)} lacks machine-draft review marker")
     for line in table.read_text().splitlines():
         if line.startswith('"') and '" = ""' in line:
             fail(f"empty value in {table.relative_to(ROOT)}")

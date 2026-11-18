@@ -92,13 +92,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Apple Health access is off. Allow CalorieVision to write Dietary data in Settings › Health › Data Access."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Apple Health access is off. Allow CalorieVision to write Dietary data in Settings › Health › Data Access."
           }
         }
@@ -143,13 +143,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Barcodes can't be read on this device (for example the Simulator), so this food won't be linked to one."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Barcodes can't be read on this device (for example the Simulator), so this food won't be linked to one."
           }
         }
@@ -229,13 +229,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Days with no meals show as not logged, not 0. The average counts only days you logged."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Days with no meals show as not logged, not 0. The average counts only days you logged."
           }
         }
@@ -282,13 +282,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Energy was printed in kJ only; kcal was calculated as kJ ÷ 4.184."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Energy was printed in kJ only; kcal was calculated as kJ ÷ 4.184."
           }
         }
@@ -386,13 +386,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Katori, ½ cup and tablespoon weights are worked out from USDA's cup weight for this food (1 katori = 150 ml). Use grams if your bowl is a different size."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Katori, ½ cup and tablespoon weights are worked out from USDA's cup weight for this food (1 katori = 150 ml). Use grams if your bowl is a different size."
           }
         }
@@ -438,13 +438,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Log what you eat and see calories and macros against your goals."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Log what you eat and see calories and macros against your goals."
           }
         }
@@ -489,13 +489,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Next time you scan this barcode, this food opens directly."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Next time you scan this barcode, this food opens directly."
           }
         }
@@ -557,13 +557,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Photograph the barcode, the nutrition table, or both. Everything is read on this iPhone; nothing is uploaded."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Photograph the barcode, the nutrition table, or both. Everything is read on this iPhone; nothing is uploaded."
           }
         }
@@ -626,13 +626,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Search for the food or enter its nutrition label on your iPhone."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Search for the food or enter its nutrition label on your iPhone."
           }
         }
@@ -643,13 +643,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Search for the food to log it on this Mac."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Search for the food to log it on this Mac."
           }
         }
@@ -712,13 +712,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Suggestions come from on-device image recognition and can be wrong. You choose the food and the amount; calories come from the food database."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Suggestions come from on-device image recognition and can be wrong. You choose the food and the amount; calories come from the food database."
           }
         }
@@ -729,13 +729,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Take the photo from above, with the whole plate in view. Recognition runs on this iPhone; nothing is uploaded."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Take the photo from above, with the whole plate in view. Recognition runs on this iPhone; nothing is uploaded."
           }
         }
@@ -798,13 +798,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Totals update as you log, edit, or delete meals."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Totals update as you log, edit, or delete meals."
           }
         }
@@ -849,13 +849,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Weigh the food once on a kitchen scale and enter what one of your measure holds (1 to 5,000 g)."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
+            "state": "new",
             "value": "Weigh the food once on a kitchen scale and enter what one of your measure holds (1 to 5,000 g)."
           }
         }

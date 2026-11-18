@@ -48,6 +48,13 @@ final class SpokenSummaryTests: XCTestCase {
         XCTAssertEqual(MealFormatting.kcal(Decimal(string: "1234.5")!), "1,234")
     }
 
+    func testMissingTranslationUsesEnglishFallback() {
+        XCTAssertEqual(
+            String(localized: "test.missing-translation", defaultValue: "English fallback", bundle: Bundle(for: Self.self)),
+            "English fallback"
+        )
+    }
+
     func testOverGoalIsStatedPlainly() throws {
         let store = try makeStore(goal: 500)
         try store.log(food: food, amount: .grams(650))
