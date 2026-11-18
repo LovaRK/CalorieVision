@@ -248,7 +248,12 @@ public final class MealStore {
     /// Reads an export file and works out what importing it would add. Changes nothing.
     public func previewImport(_ data: Data) throws -> UserDataImportPlan {
         guard importer != nil else { throw UserDataImportError.unavailable }
-        let export = try UserDataExport.parse(data)
+        return try previewImport(try UserDataExport.parse(data))
+    }
+
+    /// Same, for an export already read and checked (the Settings screen does that off the main actor).
+    public func previewImport(_ export: UserDataExport) throws -> UserDataImportPlan {
+        guard importer != nil else { throw UserDataImportError.unavailable }
         return UserDataImportPlan(
             export: export,
             existingMealIDs: Set(meals.map(\.id)),
