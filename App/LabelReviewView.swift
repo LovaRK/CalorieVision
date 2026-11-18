@@ -50,7 +50,9 @@ struct LabelReviewView: View {
         Form {
             Section {
                 TextField("Product name (e.g. Brand Marie biscuits)", text: $name)
+                    #if !os(macOS)
                     .textInputAutocapitalization(.words)
+                    #endif
                 if let barcode {
                     LabeledContent("Barcode", value: barcode.description)
                 }
@@ -72,7 +74,7 @@ struct LabelReviewView: View {
                     Text("Serving size (g)")
                     Spacer()
                     TextField(basis == .perServing ? "Required" : "Optional", text: $servingText)
-                        .keyboardType(.decimalPad)
+                        .decimalKeyboard()
                         .multilineTextAlignment(.trailing)
                         .frame(maxWidth: 140)
                 }
@@ -86,7 +88,7 @@ struct LabelReviewView: View {
                         Text(field.rawValue)
                         Spacer()
                         TextField(readFields.contains(field) ? "" : "Not read — enter", text: binding(for: field))
-                            .keyboardType(.decimalPad)
+                            .decimalKeyboard()
                             .multilineTextAlignment(.trailing)
                             .frame(maxWidth: 140)
                     }
@@ -156,6 +158,8 @@ struct LabelReviewView: View {
     }
 
     private func hideKeyboard() {
+        #if os(iOS)
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        #endif
     }
 }

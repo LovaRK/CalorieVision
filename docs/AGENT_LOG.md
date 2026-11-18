@@ -405,3 +405,15 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Mutation proof: changing the first expected kilocalories value from `300` to `301` made `NutritionVectorContractTests` fail at its expected-value assertion; the test fixture was restored afterward.
 - Evidence: `swift build --build-tests` → 0 warnings; `swift test` → XCTest 169 executed / 0 failures; Swift Testing 29 tests in 5 suites, 2 tests in 2 suites, and 20 tests in 6 suites passed; `python3 -I -m unittest discover -s tools/etl/tests` → Ran 20 tests, OK.
 - Verdict: **ACCEPTED**.
+
+- Task: X5 — macOS target reusing the core and shared views; camera/photo capture may be a clear stub.
+- Branch: agent/codex/macos (worktree `CalorieVision-codex-x5`, based on main e36d42a).
+- Files: `project.yml`, macOS compatibility guards/stubs in `App/`, macOS-only app entry if required, ADR/status/log.
+- Reviewer: Claude Code.
+
+### 2026-11-17 · DONE · Codex
+- Task: X5 — macOS target.
+- Branch: agent/codex/macos; commit follows this entry.
+- Added `CalorieVisionMac`, reusing the same local store, meal logging, search, history, Today, goals, settings, export and import views. Packet scanning and meal-photo recognition are explicit macOS stubs that direct the user to Search/iPhone; no iPhone camera implementation was implied.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` → XCTest 169 executed / 0 failures; Swift Testing 29 tests in 5 suites and 20 tests in 6 suites passed; `python3 -I -m unittest discover -s tools/etl/tests` → Ran 20 tests, OK; iPhone 17 `xcodebuild` → BUILD SUCCEEDED, 0 Swift warnings; `xcodebuild -project CalorieVision.xcodeproj -scheme CalorieVisionMac -destination 'platform=macOS' build` → BUILD SUCCEEDED, 0 Swift warnings.
+- Not verified: hands-on macOS launch/logging and VoiceOver; no real iPhone or Mac hardware check.
