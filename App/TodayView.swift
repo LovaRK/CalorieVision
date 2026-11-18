@@ -28,12 +28,21 @@ struct TodayView: View {
             }
             .navigationTitle("Today")
             .toolbar {
+                #if os(macOS)
+                ToolbarItem {
+                    Button("Settings", systemImage: "gearshape") { showingSettings = true }
+                }
+                ToolbarItem {
+                    Button("Goals", systemImage: "target") { editingGoals = true }
+                }
+                #else
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Settings", systemImage: "gearshape") { showingSettings = true }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Goals", systemImage: "target") { editingGoals = true }
                 }
+                #endif
             }
             .sheet(isPresented: $showingSettings) { SettingsView() }
             .sheet(isPresented: $editingGoals) { DailyGoalEditor(goal: store.dailyGoal) }
@@ -124,10 +133,10 @@ private struct DailyGoalEditor: View {
         NavigationStack {
             Form {
                 Section("Daily goals") {
-                    TextField("Calories (kcal)", text: $kcal).keyboardType(.decimalPad)
-                    TextField("Protein (g)", text: $protein).keyboardType(.decimalPad)
-                    TextField("Carbs (g)", text: $carbs).keyboardType(.decimalPad)
-                    TextField("Fat (g)", text: $fat).keyboardType(.decimalPad)
+                    goalField("Calories (kcal)", text: $kcal)
+                    goalField("Protein (g)", text: $protein)
+                    goalField("Carbs (g)", text: $carbs)
+                    goalField("Fat (g)", text: $fat)
                 }
                 if let error {
                     Text(error)
@@ -154,6 +163,14 @@ private struct DailyGoalEditor: View {
 
     private func value(_ text: String) -> Decimal? {
         text.isEmpty ? nil : parseGrams(text).flatMap { $0 > 0 ? $0 : nil }
+    }
+
+    private func goalField(_ title: String, text: Binding<String>) -> some View {
+        #if os(macOS)
+        TextField(title, text: text)
+        #else
+        TextField(title, text: text).decimalKeyboard()
+        #endif
     }
 
     private func save() {

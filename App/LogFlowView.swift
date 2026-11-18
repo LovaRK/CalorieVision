@@ -76,6 +76,24 @@ struct LogFlowView: View {
             }
             .navigationTitle("Choose Food")
             .toolbar {
+                #if os(macOS)
+                ToolbarItem {
+                    Button {
+                        photoContext = nil
+                        showRecognize = true
+                    } label: {
+                        Label("Photo of a meal", systemImage: "camera.viewfinder")
+                    }
+                }
+                ToolbarItem {
+                    Button {
+                        photoContext = nil
+                        showScan = true
+                    } label: {
+                        Label("Scan a packet", systemImage: "barcode.viewfinder")
+                    }
+                }
+                #else
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Button {
                         photoContext = nil
@@ -90,6 +108,7 @@ struct LogFlowView: View {
                         Label("Scan a packet", systemImage: "barcode.viewfinder")
                     }
                 }
+                #endif
             }
             .sheet(isPresented: $showScan) {
                 ScanView { food in
@@ -107,7 +126,11 @@ struct LogFlowView: View {
                     }
                 )
             }
+            #if os(macOS)
+            .searchable(text: $searchText, prompt: "Search foods")
+            #else
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search foods")
+            #endif
             .task(id: searchText) {
                 results = store.searchFoods(searchText)
             }

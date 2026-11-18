@@ -67,7 +67,7 @@ struct AmountEntryView: View {
             switch mode {
             case .grams:
                 TextField("Grams", text: $gramsText)
-                    .keyboardType(.decimalPad)
+                    .decimalKeyboard()
                     .focused($isGramsFocused)
             case .servings:
                 Section {
@@ -122,7 +122,7 @@ struct AmountEntryView: View {
             }
         }
         .navigationTitle(food.name)
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
         .onAppear(perform: setUp)
         .sheet(isPresented: $addingMeasure) {
             AddMeasureSheet(food: food) { measure in
@@ -132,6 +132,17 @@ struct AmountEntryView: View {
             }
         }
         .toolbar {
+            #if os(macOS)
+            ToolbarItem {
+                let isFavorite = store.isFavorite(food.id)
+                Button {
+                    store.setFavorite(food, !isFavorite)
+                } label: {
+                    Label(isFavorite ? "Remove from favorites" : "Add to favorites",
+                          systemImage: isFavorite ? "star.fill" : "star")
+                }
+            }
+            #else
             ToolbarItem(placement: .topBarTrailing) {
                 let isFavorite = store.isFavorite(food.id)
                 Button {
@@ -141,10 +152,13 @@ struct AmountEntryView: View {
                           systemImage: isFavorite ? "star.fill" : "star")
                 }
             }
+            #endif
+            #if os(iOS)
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
                 Button("Done") { isGramsFocused = false }
             }
+            #endif
         }
     }
 
@@ -210,7 +224,7 @@ private struct AddMeasureSheet: View {
             Form {
                 Section {
                     TextField("Name, e.g. my katori", text: $name)
-                    TextField("Weight in grams", text: $gramsText).keyboardType(.decimalPad)
+                    TextField("Weight in grams", text: $gramsText).decimalKeyboard()
                 } footer: {
                     Text("Weigh the food once on a kitchen scale and enter what one of your measure holds (1 to 5,000 g).")
                 }
@@ -219,7 +233,7 @@ private struct AddMeasureSheet: View {
                 }
             }
             .navigationTitle("My measure")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) { Button("Save") { save() } }

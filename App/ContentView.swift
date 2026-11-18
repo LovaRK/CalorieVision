@@ -6,6 +6,15 @@ struct ContentView: View {
     @AppStorage("onboarding.completed") private var onboardingCompleted = false
 
     var body: some View {
+        onboarding(tabs)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if let message = store.storeError {
+                StorageWarningBanner(message: message) { store.clearError() }
+            }
+        }
+    }
+
+    private var tabs: some View {
         TabView {
             TodayView()
                 .tabItem { Label("Today", systemImage: "chart.bar.fill") }
@@ -14,15 +23,21 @@ struct ContentView: View {
             HistoryView()
                 .tabItem { Label("History", systemImage: "clock") }
         }
-        .fullScreenCover(isPresented: Binding(get: { !onboardingCompleted }, set: { _ in })) {
+    }
+
+    #if os(macOS)
+    private func onboarding<Content: View>(_ content: Content) -> some View {
+        content.sheet(isPresented: Binding(get: { !onboardingCompleted }, set: { _ in })) {
             OnboardingView { onboardingCompleted = true }
         }
-        .safeAreaInset(edge: .top, spacing: 0) {
-            if let message = store.storeError {
-                StorageWarningBanner(message: message) { store.clearError() }
-            }
+    }
+    #else
+    private func onboarding<Content: View>(_ content: Content) -> some View {
+        content.fullScreenCover(isPresented: Binding(get: { !onboardingCompleted }, set: { _ in })) {
+            OnboardingView { onboardingCompleted = true }
         }
     }
+    #endif
 }
 
 /// One-line warning shown when meals can't be saved or loaded.

@@ -383,3 +383,16 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - DST/midnight: C4 delegates date grouping to the existing calendar-based `todaySummary`/`weeklyTrend` behavior; its explicit Asia/Kolkata prior-day test confirms the intended local-day boundary. No separate DST regression was added here, but the pre-existing weekly-trend DST test remains green.
 - Evidence re-run on the integrated current tree (the original review branch was pruned after merge): `swift build --build-tests` → 0 warnings; `swift test` → XCTest 169 executed / 0 failures; Swift Testing 29 tests in 5 suites and 20 tests in 6 suites passed; `xcodegen generate && xcodebuild -project CalorieVision.xcodeproj -scheme CalorieVision -destination 'platform=iOS Simulator,name=iPhone 17' build` → BUILD SUCCEEDED, 0 Swift warnings. Counts exceed C4's historical 122-XCTest baseline because later merged tasks add tests.
 - Verdict: **ACCEPTED**.
+
+### 2026-11-17 · CLAIM · Codex
+- Task: X5 — macOS target reusing the core and shared views; camera/photo capture may be a clear stub.
+- Branch: agent/codex/macos (worktree `CalorieVision-codex-x5`, based on main e36d42a).
+- Files: `project.yml`, macOS compatibility guards/stubs in `App/`, macOS-only app entry if required, ADR/status/log.
+- Reviewer: Claude Code.
+
+### 2026-11-17 · DONE · Codex
+- Task: X5 — macOS target.
+- Branch: agent/codex/macos; commit follows this entry.
+- Added `CalorieVisionMac`, reusing the same local store, meal logging, search, history, Today, goals, settings, export and import views. Packet scanning and meal-photo recognition are explicit macOS stubs that direct the user to Search/iPhone; no iPhone camera implementation was implied.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` → XCTest 169 executed / 0 failures; Swift Testing 29 tests in 5 suites and 20 tests in 6 suites passed; `python3 -I -m unittest discover -s tools/etl/tests` → Ran 20 tests, OK; iPhone 17 `xcodebuild` → BUILD SUCCEEDED, 0 Swift warnings; `xcodebuild -project CalorieVision.xcodeproj -scheme CalorieVisionMac -destination 'platform=macOS' build` → BUILD SUCCEEDED, 0 Swift warnings.
+- Not verified: hands-on macOS launch/logging and VoiceOver; no real iPhone or Mac hardware check.

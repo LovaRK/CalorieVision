@@ -46,7 +46,9 @@ struct HistoryView: View {
                     Button("Delete", role: .destructive) { deletingMeal = meal }
                 }
             }
+            #if !os(macOS)
             .environment(\.editMode, .constant(selecting ? .active : .inactive))
+            #endif
             .overlay {
                 if store.meals.isEmpty {
                     ContentUnavailableView("No meals yet", systemImage: "fork.knife",
@@ -103,17 +105,23 @@ struct HistoryView: View {
                 .disabled(selection.isEmpty)
             }
         } else {
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    Button("Save meals as a template", systemImage: "square.stack") { selecting = true }
-                        .disabled(store.meals.isEmpty)
-                    Button("Forget photo choices", systemImage: "camera.badge.ellipsis", role: .destructive) {
-                        confirmForget = true
-                    }
-                } label: {
-                    Label("More", systemImage: "ellipsis.circle")
-                }
+            #if os(macOS)
+            ToolbarItem { moreMenu }
+            #else
+            ToolbarItem(placement: .topBarTrailing) { moreMenu }
+            #endif
+        }
+    }
+
+    private var moreMenu: some View {
+        Menu {
+            Button("Save meals as a template", systemImage: "square.stack") { selecting = true }
+                .disabled(store.meals.isEmpty)
+            Button("Forget photo choices", systemImage: "camera.badge.ellipsis", role: .destructive) {
+                confirmForget = true
             }
+        } label: {
+            Label("More", systemImage: "ellipsis.circle")
         }
     }
 
