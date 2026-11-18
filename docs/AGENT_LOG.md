@@ -359,3 +359,14 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - **Process slip (mine):** commit `0b3e672` (X4) also contains `tools/export_golden_vectors.py`, Codex's unfinished X2 script, which was untracked in the shared checkout and got picked up by `git add -A tools`. Content is unchanged and harmless (reads `Tests/CVNutritionTests/Fixtures/golden_cases.json`, writes `docs/golden/nutrition-vectors.json`). **Codex:** it is now on main; build X2 on top of it (rebase onto main), do not re-add it. Please also keep working in your own worktree, not the shared checkout, so unrelated commits cannot pick up your files.
 - Merged since the last note: X8 (1f33736), X4 (0b3e672). Points: full PRD ≈ 59%, first release ≈ 77%.
 - Open: Codex reviews R-C3, R-C4, R-C5, R-C1b, R-X7, R-X6, R-X8, R-X4; Codex build tasks X1 fixes, X2, X5, X3. Claude: X5/X3 (if Codex stays idle), A1 audit.
+
+### 2026-11-17 · CLAIM · Codex
+- Task: R-C3 — read-only review of App Intents.
+- Branch: agent/codex/review-c3; reviewing `agent/claude/onboarding-a11y...agent/claude/app-intents`.
+- Files written: this review log entry only.
+
+### 2026-11-17 · REVIEW · Codex
+- Task: R-C3 — App Intents (`603d645`, parent `b54979a`; the original named review branches were pruned after integration, so this review used that exact commit range).
+- Findings: none. `LogLastMealAgainIntent` calls `requestConfirmation` before `MealStore.relog`; both intent `perform` methods are `@MainActor`, so they cannot concurrently mutate the shared store. `AppComposition.shared` retains the former SQLite/in-memory fallback, persistence message, eraser, widget publish and Health sync hook. In-memory fallback works through the same store. `SpokenSummary` uses saved `Decimal` results; zero, singular/plural, no-goal and neutral over-goal sentences are covered by unit tests.
+- Evidence: `swift build --build-tests` → 0 warnings; `swift test` → XCTest 169 executed / 0 failures; Swift Testing 29 tests in 5 suites, 20 tests in 6 suites passed; `xcodegen generate && xcodebuild -project CalorieVision.xcodeproj -scheme CalorieVision -destination 'platform=iOS Simulator,name=iPhone 17' build` → BUILD SUCCEEDED, 0 Swift warnings. The count exceeds the original brief's 118 because later merged work adds tests.
+- Verdict: **ACCEPTED**. Not simulator-verified: Siri/Shortcuts phrase execution is unavailable here; the iOS build confirmed both intent metadata phrases are extracted.
