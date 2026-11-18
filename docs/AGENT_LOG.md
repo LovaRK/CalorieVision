@@ -384,6 +384,20 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Evidence re-run on the integrated current tree (the original review branch was pruned after merge): `swift build --build-tests` → 0 warnings; `swift test` → XCTest 169 executed / 0 failures; Swift Testing 29 tests in 5 suites and 20 tests in 6 suites passed; `xcodegen generate && xcodebuild -project CalorieVision.xcodeproj -scheme CalorieVision -destination 'platform=iOS Simulator,name=iPhone 17' build` → BUILD SUCCEEDED, 0 Swift warnings. Counts exceed C4's historical 122-XCTest baseline because later merged tasks add tests.
 - Verdict: **ACCEPTED**.
 
+### 2026-11-18 · CLAIM · Codex
+- Task: Phase 5 X1 — CI fixes, shared local gate, macOS build and retained artifacts.
+- Branch: agent/codex/p5-x1 (rebased CI workflow onto main c952858).
+- Files: `.github/workflows/ci.yml`, `docs/AGENT_LOG.md` only; CI invokes the owned `tools/ci-local.sh` unchanged.
+- Reviewer: Claude Code.
+
+### 2026-11-18 · DONE · Codex
+- Task: Phase 5 X1 — CI fixes and artifact retention.
+- Branch / commits: agent/codex/p5-x1, commit follows this entry; rebased from `agent/codex/ci` onto main c952858.
+- Files changed: `.github/workflows/ci.yml`, `docs/AGENT_LOG.md`. The workflow now invokes `tools/ci-local.sh` with generic iOS/macOS destinations, uses a 45-minute timeout and cancelling concurrency group, pins checkout/upload actions, selects Xcode 16.2, and retains gate logs plus an unsigned zipped macOS app for 14 days.
+- Evidence: clean `tools/ci-local.sh` ran package build (0 warnings), XCTest 169 / 0 failures, Swift Testing 29 + 2 + 20, Python 20 OK, frozen vectors OK, iOS and macOS builds succeeded with 0 warnings. YAML parsed with required settings present. Local artifact command: `ditto -c -k --sequesterRsrc --keepParent …/CalorieVisionMac.app /tmp/CalorieVisionMac-unsigned.zip`.
+- Negative tests: injected `#warning` → `CI-LOCAL: FAIL (swift build: 5 warning(s))`; changed an XCTest expectation → `CI-LOCAL: FAIL (swift test)`; changed expected vector 300→301 in a disposable worktree → `CI-LOCAL: FAIL (swift test)`. Each probe was restored/removed.
+- Not run: hosted CI — no `origin` remote exists and pushing is not approved. Known risk: macos-15 may not retain `/Applications/Xcode_16.2.app`; hosted run will surface this rather than silently using another toolchain.
+
 ### 2026-11-17 · CLAIM · Codex
 - Task: X2 — generated, decimal-string nutrition golden vectors and contract test.
 - Branch: agent/codex/golden-vectors (worktree `CalorieVision-codex-x2`, rebased onto main 72ba3f5).
