@@ -383,3 +383,17 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - DST/midnight: C4 delegates date grouping to the existing calendar-based `todaySummary`/`weeklyTrend` behavior; its explicit Asia/Kolkata prior-day test confirms the intended local-day boundary. No separate DST regression was added here, but the pre-existing weekly-trend DST test remains green.
 - Evidence re-run on the integrated current tree (the original review branch was pruned after merge): `swift build --build-tests` → 0 warnings; `swift test` → XCTest 169 executed / 0 failures; Swift Testing 29 tests in 5 suites and 20 tests in 6 suites passed; `xcodegen generate && xcodebuild -project CalorieVision.xcodeproj -scheme CalorieVision -destination 'platform=iOS Simulator,name=iPhone 17' build` → BUILD SUCCEEDED, 0 Swift warnings. Counts exceed C4's historical 122-XCTest baseline because later merged tasks add tests.
 - Verdict: **ACCEPTED**.
+
+### 2026-11-17 · CLAIM · Codex
+- Task: X2 — generated, decimal-string nutrition golden vectors and contract test.
+- Branch: agent/codex/golden-vectors (worktree `CalorieVision-codex-x2`, rebased onto main 72ba3f5).
+- Files: `tools/export_golden_vectors.py`, `docs/golden/`, `Tests/CVNutritionTests/`.
+- Reviewer: Claude Code.
+
+### 2026-11-17 · DONE · Codex
+- Task: X2 — platform-neutral nutrition golden vectors.
+- Branch: agent/codex/golden-vectors (based on main 72ba3f5); commit follows this entry.
+- Added generated `docs/golden/nutrition-vectors.json` with 6 valid calculator cases. Every nutrition payload number is a JSON decimal string; its format version is the only JSON number. `NutritionVectorContractTests` decodes strings directly to `Decimal` and recomputes each vector through `NutritionCalculator`, so a changed input or expected value fails the test.
+- Evidence: `python3 tools/export_golden_vectors.py` regenerated the checked-in file; decimal payload assertion → `vectors=6; all nutrition payload numbers are decimal strings`; `swift build --build-tests` → 0 warnings; `swift test` → XCTest 169 executed / 0 failures; Swift Testing 29 tests in 5 suites, 2 tests in 2 suites (golden fixture + vector contract), and 20 tests in 6 suites passed; `python3 -I -m unittest discover -s tools/etl/tests` → Ran 20 tests, OK; `xcodegen generate && xcodebuild -project CalorieVision.xcodeproj -scheme CalorieVision -destination 'platform=iOS Simulator,name=iPhone 17' build` → BUILD SUCCEEDED, 0 Swift warnings.
+- Files changed: `docs/golden/nutrition-vectors.json`, `Tests/CVNutritionTests/NutritionVectorContractTests.swift`, `docs/AGENT_LOG.md`. The existing generator and README were already committed on main by the earlier X4 integration and are used unchanged.
+- Not verified: no simulator interaction is applicable because this is a documentation/test contract with no UI change; Android/Web consumers need their own platform checks.

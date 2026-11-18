@@ -1,0 +1,191 @@
+{
+  "formatVersion": 1,
+  "vectors": [
+    {
+      "id": "test-raw-food",
+      "food": {
+        "id": {
+          "rawValue": "test-raw-food"
+        },
+        "name": "Raw Food (TEST VALUE)",
+        "kilocaloriesPer100g": "200",
+        "proteinPer100g": "20",
+        "carbohydratesPer100g": "10",
+        "fatPer100g": "4",
+        "fiberPer100g": "2",
+        "servings": [],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "grams": "150"
+      },
+      "expected": {
+        "kilocalories": "300",
+        "proteinGrams": "30.0",
+        "carbohydratesGrams": "15.0",
+        "fatGrams": "6.0",
+        "fiberGrams": "3.0",
+        "gramsUsed": "150.0"
+      }
+    },
+    {
+      "id": "test-cooked-rice",
+      "food": {
+        "id": {
+          "rawValue": "test-cooked-rice"
+        },
+        "name": "Cooked Rice (TEST VALUE)",
+        "kilocaloriesPer100g": "130",
+        "proteinPer100g": "2.7",
+        "carbohydratesPer100g": "28",
+        "fatPer100g": "0.3",
+        "fiberPer100g": "0.4",
+        "servings": [],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "grams": "200"
+      },
+      "expected": {
+        "kilocalories": "260",
+        "proteinGrams": "5.4",
+        "carbohydratesGrams": "56.0",
+        "fatGrams": "0.6",
+        "fiberGrams": "0.8",
+        "gramsUsed": "200.0"
+      }
+    },
+    {
+      "id": "test-roti",
+      "food": {
+        "id": {
+          "rawValue": "test-roti"
+        },
+        "name": "Roti (TEST VALUE)",
+        "kilocaloriesPer100g": "300",
+        "proteinPer100g": "9",
+        "carbohydratesPer100g": "46.5",
+        "fatPer100g": "1.6",
+        "fiberPer100g": "4.8",
+        "servings": [
+          {
+            "id": "roti",
+            "name": "One Roti (TEST VALUE)",
+            "grams": "50"
+          }
+        ],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "servings": {
+          "count": "2",
+          "servingID": "roti"
+        }
+      },
+      "expected": {
+        "kilocalories": "300",
+        "proteinGrams": "9.0",
+        "carbohydratesGrams": "46.5",
+        "fatGrams": "1.6",
+        "fiberGrams": "4.8",
+        "gramsUsed": "100.0"
+      }
+    },
+    {
+      "id": "test-packaged",
+      "food": {
+        "id": {
+          "rawValue": "test-packaged"
+        },
+        "name": "Packaged Item (TEST VALUE)",
+        "kilocaloriesPer100g": "588",
+        "proteinPer100g": "25",
+        "carbohydratesPer100g": "20",
+        "fatPer100g": "50",
+        "fiberPer100g": "6",
+        "servings": [
+          {
+            "id": "tbsp",
+            "name": "Tablespoon (TEST VALUE)",
+            "grams": "16"
+          }
+        ],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "servings": {
+          "count": "1",
+          "servingID": "tbsp"
+        }
+      },
+      "expected": {
+        "kilocalories": "94",
+        "proteinGrams": "4.0",
+        "carbohydratesGrams": "3.2",
+        "fatGrams": "8.0",
+        "fiberGrams": "1.0",
+        "gramsUsed": "16.0"
+      }
+    },
+    {
+      "id": "test-chana-masala",
+      "food": {
+        "id": {
+          "rawValue": "test-chana-masala"
+        },
+        "name": "Chana Masala (TEST VALUE)",
+        "kilocaloriesPer100g": "210",
+        "proteinPer100g": "8.4",
+        "carbohydratesPer100g": "18",
+        "fatPer100g": "11",
+        "fiberPer100g": "6.5",
+        "servings": [],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "grams": "250"
+      },
+      "expected": {
+        "kilocalories": "525",
+        "proteinGrams": "21.0",
+        "carbohydratesGrams": "45.0",
+        "fatGrams": "27.5",
+        "fiberGrams": "16.3",
+        "gramsUsed": "250.0"
+      }
+    },
+    {
+      "id": "test-zero",
+      "food": {
+        "id": {
+          "rawValue": "test-zero"
+        },
+        "name": "Any Food (TEST VALUE)",
+        "kilocaloriesPer100g": "200",
+        "proteinPer100g": "10",
+        "carbohydratesPer100g": "5",
+        "fatPer100g": "2",
+        "fiberPer100g": "1",
+        "servings": [],
+        "sourceProvenance": "TEST VALUE",
+        "databaseVersion": "test-1.0.0"
+      },
+      "amount": {
+        "grams": "0"
+      },
+      "expected": {
+        "kilocalories": "0",
+        "proteinGrams": "0.0",
+        "carbohydratesGrams": "0.0",
+        "fatGrams": "0.0",
+        "fiberGrams": "0.0",
+        "gramsUsed": "0.0"
+      }
+    }
+  ]
+}
