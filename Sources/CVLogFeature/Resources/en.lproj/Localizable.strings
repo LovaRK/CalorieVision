@@ -5,3 +5,12 @@
 "meal-error.template-name-missing" = "Give the template a name.";
 "meal-error.template-empty" = "Choose at least one meal for the template.";
 "meal-error.template-foods-missing" = "Nothing was logged. No longer in the food database: %@. Delete this template and make a new one.";
+"spoken.none-today" = "You haven't logged anything today.";
+"spoken.meal.one" = "%d meal";
+"spoken.meal.many" = "%d meals";
+"spoken.today.no-goal" = "You've had %@ kcal today in %@.";
+"spoken.today.goal" = "You've had %@ of %@ kcal today in %@.";
+"spoken.today.over" = " That's %@ kcal over your goal.";
+"spoken.logged-again" = "Logged %@ again: %@ kcal.";
+"spoken.confirm-again" = "Log %@ again (%@, %@ kcal)?";
+"spoken.nothing-to-log" = "There is no earlier meal to log again.";

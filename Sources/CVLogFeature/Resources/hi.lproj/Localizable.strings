@@ -5,3 +5,12 @@
 "meal-error.template-name-missing" = "टेम्पलेट को नाम दें।";
 "meal-error.template-empty" = "टेम्पलेट के लिए कम से कम एक भोजन चुनें।";
 "meal-error.template-foods-missing" = "कोई भोजन लॉग नहीं हुआ। अब खाद्य डेटाबेस में नहीं है: %@। इस टेम्पलेट को हटाकर नया बनाएं।";
+"spoken.none-today" = "आज आपने कुछ भी लॉग नहीं किया है।";
+"spoken.meal.one" = "%d भोजन";
+"spoken.meal.many" = "%d भोजन";
+"spoken.today.no-goal" = "आज आपने %@ kcal, %@ में लिया है।";
+"spoken.today.goal" = "आज आपने %@ में से %@ kcal, %@ में लिया है।";
+"spoken.today.over" = " यह आपके लक्ष्य से %@ kcal अधिक है।";
+"spoken.logged-again" = "%@ फिर से लॉग किया गया: %@ kcal।";
+"spoken.confirm-again" = "%@ को फिर से लॉग करें (%@, %@ kcal)?";
+"spoken.nothing-to-log" = "फिर से लॉग करने के लिए कोई पुराना भोजन नहीं है।";

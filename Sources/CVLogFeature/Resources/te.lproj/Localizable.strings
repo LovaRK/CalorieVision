@@ -5,3 +5,12 @@
 "meal-error.template-name-missing" = "టెంప్లేట్‌కు పేరు ఇవ్వండి.";
 "meal-error.template-empty" = "టెంప్లేట్ కోసం కనీసం ఒక భోజనాన్ని ఎంచుకోండి.";
 "meal-error.template-foods-missing" = "ఏ భోజనం లాగ్ కాలేదు. ఇక ఆహార డేటాబేస్‌లో లేదు: %@. ఈ టెంప్లేట్‌ను తొలగించి కొత్తది చేయండి.";
+"spoken.none-today" = "ఈరోజు మీరు ఏదీ లాగ్ చేయలేదు.";
+"spoken.meal.one" = "%d భోజనం";
+"spoken.meal.many" = "%d భోజనాలు";
+"spoken.today.no-goal" = "ఈరోజు మీరు %@ kcal, %@ లో తీసుకున్నారు.";
+"spoken.today.goal" = "ఈరోజు మీరు %@ లో %@ kcal, %@ లో తీసుకున్నారు.";
+"spoken.today.over" = " ఇది మీ లక్ష్యం కంటే %@ kcal ఎక్కువ.";
+"spoken.logged-again" = "%@ మళ్లీ లాగ్ చేయబడింది: %@ kcal.";
+"spoken.confirm-again" = "%@ ను మళ్లీ లాగ్ చేయాలా (%@, %@ kcal)?";
+"spoken.nothing-to-log" = "మళ్లీ లాగ్ చేయడానికి మునుపటి భోజనం లేదు.";
