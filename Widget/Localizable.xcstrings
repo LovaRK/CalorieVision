@@ -1,0 +1,10 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Today" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "आज" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "ఈరోజు" } } } },
+    "Open CalorieVision to update" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "अपडेट करने के लिए CalorieVision खोलें" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "అప్‌డేట్ చేయడానికి CalorieVision తెరవండి" } } } },
+    "Nothing logged yet" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "अभी कुछ लॉग नहीं किया" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "ఇంకా ఏదీ లాగ్ చేయలేదు" } } } },
+    "Last 7 days" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "पिछले 7 दिन" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "గత 7 రోజులు" } } } }
+  },
+  "version" : "1.0"
+}

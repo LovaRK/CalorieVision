@@ -1,0 +1,4 @@
+"label-error.empty-name" = "ఈ ఆహారానికి పేరు నమోదు చేయండి.";
+"label-error.missing-serving-size" = "లేబుల్‌పై ఉన్న సర్వింగ్ పరిమాణాన్ని గ్రాములలో నమోదు చేయండి.";
+"label-error.negative-value" = "విలువలు రుణాత్మకంగా ఉండకూడదు.";
+"label-error.serving-too-large" = "సర్వింగ్ పరిమాణం చాలా పెద్దదిగా ఉంది (5000 g కంటే ఎక్కువ).";

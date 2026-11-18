@@ -1,0 +1,4 @@
+"label-error.empty-name" = "Enter a name for this food.";
+"label-error.missing-serving-size" = "Enter the serving size in grams printed on the label.";
+"label-error.negative-value" = "Values can't be negative.";
+"label-error.serving-too-large" = "The serving size looks too large (over 5000 g).";

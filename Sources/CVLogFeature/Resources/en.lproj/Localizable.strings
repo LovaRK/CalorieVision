@@ -1,0 +1,7 @@
+"meal-error.time-in-future" = "A meal can't be logged for a time in the future.";
+"meal-error.time-too-old" = "Meals can be logged up to a year back.";
+"meal-error.food-not-found" = "This food is no longer in the food database, so it can't be logged again. Search for it instead.";
+"meal-error.user-foods-unavailable" = "Foods from labels can't be saved right now.";
+"meal-error.template-name-missing" = "Give the template a name.";
+"meal-error.template-empty" = "Choose at least one meal for the template.";
+"meal-error.template-foods-missing" = "Nothing was logged. No longer in the food database: %@. Delete this template and make a new one.";

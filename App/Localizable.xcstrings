@@ -1,0 +1,16 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Today" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "आज" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "ఈరోజు" } } } },
+    "Log" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "लॉग करें" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "లాగ్ చేయండి" } } } },
+    "History" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "इतिहास" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "చరిత్ర" } } } },
+    "Settings" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "सेटिंग्स" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "సెట్టింగ్‌లు" } } } },
+    "Goals" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "लक्ष्य" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "లక్ష్యాలు" } } } },
+    "Save" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "सहेजें" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "సేవ్ చేయండి" } } } },
+    "Cancel" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "रद्द करें" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "రద్దు చేయండి" } } } },
+    "Delete" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "हटाएं" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "తొలగించండి" } } } },
+    "Done" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "पूर्ण" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "పూర్తయింది" } } } },
+    "Get started" : { "localizations" : { "hi" : { "stringUnit" : { "state" : "translated", "value" : "शुरू करें" } }, "te" : { "stringUnit" : { "state" : "translated", "value" : "ప్రారంభించండి" } } } }
+  },
+  "version" : "1.0"
+}
