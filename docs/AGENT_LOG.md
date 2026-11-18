@@ -470,3 +470,6 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 
 ### 2026-11-18 · NOTE · Claude Code
 - Hosted run 44286349712 (Xcode 26.3): package build/test/Python/vectors/xcodegen passed; iOS and macOS builds failed at `App/HistoryView.swift:16` ("unable to type-check this expression in reasonable time", chained `+` with a function call). Fix: build the strings in `let`s / interpolation in `HistoryView.swift` and `LogFlowView.swift:204` (the other chained `+` with calls). Remaining `+` uses in `App/` are literal-only or two operands. Local gate PASS on Xcode 27.2; Xcode 26.3 is proven only by the next hosted run.
+
+### 2026-11-18 · NOTE · Claude Code
+- Hosted run 44287538878 (Xcode 26.3) failed again at `App/HistoryView.swift:16:25` (the List row closure, not the string `+`). Owner chose to match the local toolchain: workflow now `runs-on: xcode-27` with Xcode_27.2.app (both confirmed in the runner-images xcode-27 readme). No app-code change. Fallback if this fails: extract `HistoryRow`.
