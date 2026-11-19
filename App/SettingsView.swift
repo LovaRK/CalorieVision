@@ -123,13 +123,23 @@ struct SettingsView: View {
     private func preview(_ result: Result<URL, Error>) {
         importMessage = nil
         importError = nil
-        do {
-            let url = try result.get()
-            let scoped = url.startAccessingSecurityScopedResource()
-            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-            pendingImport = try store.previewImport(try Data(contentsOf: url))
-        } catch {
+        let url: URL
+        do { url = try result.get() } catch {
             importError = error.localizedDescription
+            return
+        }
+        // Read and decode off the main actor, with the size limit applied before the file is loaded.
+        Task {
+            do {
+                let export = try await Task.detached(priority: .userInitiated) { () throws -> UserDataExport in
+                    let scoped = url.startAccessingSecurityScopedResource()
+                    defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+                    return try UserDataExport.readImportFile(at: url)
+                }.value
+                pendingImport = try store.previewImport(export)
+            } catch {
+                importError = error.localizedDescription
+            }
         }
     }
 

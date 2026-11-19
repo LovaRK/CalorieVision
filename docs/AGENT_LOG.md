@@ -487,3 +487,11 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - **X1 hosted CI: GREEN.** Run https://github.com/LovaRK/CalorieVision/actions/runs/44293190010 on `59ab61b` (runner `xcode-27`, Xcode 27.2): package build 0 warnings, XCTest 169, Swift Testing 29+2+20, Python, frozen vectors, iOS build and macOS build 0 warnings; unsigned macOS app and logs uploaded.
 - Path to green (four failed runs): missing log folder in `ci-local.sh` (my bug); Xcode 16.2 too old for GRDB 7.12; Xcode 26.3 could not type-check `HistoryView`; two Neural-Engine Vision tests skipped on CI (they run only on real hardware).
 - Points: X1 +1.0 → **62%**. Still open: X3, X6 re-review, X8/X4 verdicts, device test, native-speaker review.
+
+### 2026-11-18 · DONE · Claude Code
+- Task: Phase 5 fix for the X6 blocking finding (hostile import files). Re-review requested from the independent reviewer.
+- Branch: agent/claude/p5-fix-x6 (based on main d81348b).
+- Changes: `UserDataExport.parse` rejects data over 50 MB and exports over 100,000 meals / 2,000 templates / 50,000 favorites with a new `UserDataImportError.tooLarge`; new `readImportFile(at:)` checks file size before reading and reads at most limit+1 bytes; Settings now reads and decodes in a detached task (off the main actor) and calls new `MealStore.previewImport(_ export:)`. Deeply nested JSON is rejected as unreadable by the decoder's own depth cap (tested at depth 100,000).
+- Tests: 5 new in `UserDataImportTests` (oversized data, oversized sparse file, deep nesting, too many favorites, at-limit export still imports). `tools/ci-local.sh` → CI-LOCAL: PASS (0 warnings; iOS and macOS builds).
+- Not verified: a real picked 50 MB file in the simulator UI; limits are my judgement, not measured against a real 10-year export.
+

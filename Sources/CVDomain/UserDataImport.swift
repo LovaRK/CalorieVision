@@ -4,6 +4,7 @@ public enum UserDataImportError: Error, Equatable, LocalizedError {
     case unreadable
     case unsupportedVersion(Int)
     case unavailable
+    case tooLarge
 
     public var errorDescription: String? {
         switch self {
@@ -13,13 +14,23 @@ public enum UserDataImportError: Error, Equatable, LocalizedError {
             return "This export is from a newer version of CalorieVision (format \(version)). Update the app and try again. Nothing was imported."
         case .unavailable:
             return "Your data isn't being saved on this device right now, so nothing can be imported."
+        case .tooLarge:
+            return "This file is much larger than a CalorieVision export can be, so it was not opened. Nothing was imported."
         }
     }
 }
 
 extension UserDataExport {
+    /// Limits applied before anything is decoded or stored (hostile or damaged files). A real export of
+    /// 10 years at 10 meals a day is ~36,500 meals and well under 40 MB.
+    public static let maxImportBytes = 50 * 1024 * 1024
+    public static let maxImportMeals = 100_000
+    public static let maxImportTemplates = 2_000
+    public static let maxImportFavorites = 50_000
+
     /// Reads an export file. Anything that is not a version this app understands is rejected whole.
     public static func parse(_ data: Data) throws -> UserDataExport {
+        guard data.count <= maxImportBytes else { throw UserDataImportError.tooLarge }
         let probe: Int
         do {
             probe = try JSONDecoder().decode(VersionProbe.self, from: data).formatVersion
@@ -27,11 +38,27 @@ extension UserDataExport {
             throw UserDataImportError.unreadable
         }
         guard probe == currentFormatVersion else { throw UserDataImportError.unsupportedVersion(probe) }
+        let export: UserDataExport
         do {
-            return try decode(data)
+            export = try decode(data)
         } catch {
             throw UserDataImportError.unreadable
         }
+        guard export.meals.count <= maxImportMeals, export.templates.count <= maxImportTemplates,
+              export.favoriteFoodIDs.count <= maxImportFavorites
+        else { throw UserDataImportError.tooLarge }
+        return export
+    }
+
+    /// Reads a chosen file without loading more than the size limit; safe to call off the main actor.
+    public static func readImportFile(at url: URL) throws -> UserDataExport {
+        let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+        guard size <= maxImportBytes else { throw UserDataImportError.tooLarge }
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        // One byte past the limit catches a file that grew or lied about its size.
+        let data = try handle.read(upToCount: maxImportBytes + 1) ?? Data()
+        return try parse(data)
     }
 
     private struct VersionProbe: Decodable { let formatVersion: Int }

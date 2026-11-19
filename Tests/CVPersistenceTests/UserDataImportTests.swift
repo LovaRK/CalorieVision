@@ -186,4 +186,51 @@ final class UserDataImportTests: XCTestCase {
         XCTAssertEqual(empty.summary, "Nothing new to import. 3 meals are already here and stay unchanged.")
         XCTAssertTrue(empty.isEmpty)
     }
+
+    // MARK: - Hostile input limits (Phase 5 X6 fix)
+
+    func testOversizedDataIsRejectedBeforeDecoding() {
+        let big = Data(count: UserDataExport.maxImportBytes + 1)
+        XCTAssertThrowsError(try UserDataExport.parse(big)) {
+            XCTAssertEqual($0 as? UserDataImportError, .tooLarge)
+        }
+    }
+
+    func testOversizedFileIsRejectedWithoutReadingIt() throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let url = directory.appending(path: "big.json")
+        FileManager.default.createFile(atPath: url.path(percentEncoded: false), contents: nil)
+        let handle = try FileHandle(forWritingTo: url)
+        try handle.truncate(atOffset: UInt64(UserDataExport.maxImportBytes + 1)) // sparse, instant
+        try handle.close()
+        XCTAssertThrowsError(try UserDataExport.readImportFile(at: url)) {
+            XCTAssertEqual($0 as? UserDataImportError, .tooLarge)
+        }
+    }
+
+    func testDeeplyNestedJSONIsRejectedAsUnreadable() {
+        let depth = 100_000
+        let json = String(repeating: "[", count: depth) + String(repeating: "]", count: depth)
+        XCTAssertThrowsError(try UserDataExport.parse(Data(json.utf8))) {
+            XCTAssertEqual($0 as? UserDataImportError, .unreadable)
+        }
+    }
+
+    func testTooManyFavoritesIsRejected() throws {
+        let ids = (0...UserDataExport.maxImportFavorites).map { FoodID("f\($0)") }
+        let export = UserDataExport(
+            exportedAt: Date(), meals: [], templates: [], favoriteFoodIDs: ids, dailyGoal: DailyGoal()
+        )
+        XCTAssertThrowsError(try UserDataExport.parse(try export.jsonData())) {
+            XCTAssertEqual($0 as? UserDataImportError, .tooLarge)
+        }
+    }
+
+    func testExportAtTheLimitStillImports() throws {
+        let ids = (0..<UserDataExport.maxImportFavorites).map { FoodID("f\($0)") }
+        let export = UserDataExport(
+            exportedAt: Date(), meals: [], templates: [], favoriteFoodIDs: ids, dailyGoal: DailyGoal()
+        )
+        XCTAssertEqual(try UserDataExport.parse(try export.jsonData()).favoriteFoodIDs.count, ids.count)
+    }
 }
