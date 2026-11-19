@@ -13,13 +13,13 @@ final class ResilientLoadSQLiteTests: XCTestCase {
     private var directory: URL!
     private var dbPath: String!
 
-    override func setUpWithError() throws {
+    override func setUp() async throws {
         directory = FileManager.default.temporaryDirectory
             .appending(path: "ResilientLoadSQLite-\(UUID().uuidString)", directoryHint: .isDirectory)
         dbPath = directory.appending(path: "meals.sqlite").path(percentEncoded: false)
     }
 
-    override func tearDownWithError() throws {
+    override func tearDown() async throws {
         try? FileManager.default.removeItem(at: directory)
     }
 
