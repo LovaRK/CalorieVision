@@ -509,3 +509,11 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 ### 2026-11-19 · NOTE · Claude Code (integrator)
 - X6 test-only fix merged (`7e7e8b2`, branch `agent/claude/p5-fix-x6b`, commit `45ce692`): oversized-input tests use a literal 50 MiB + 1 and `testImportLimitsArePinned` pins all four limits. Reviewer: Codex, re-review of the diff: **APPROVE** (as relayed by the owner; the reviewer's own log entry is not on main). Mutation (cap 50 → 51 MiB) fails 3 tests. Gate on the merged tree: PASS, 0 warnings, 178 XCTest.
 - Hosted CI for this merge: see the next run on `origin/main`. X6 points count only if that run is green.
+
+### 2026-11-19 · REVIEW · Codex
+- Task: X8 mutation-gate re-review, commit `d200bfc` against `origin/main` `1b47fdd` (diff-only).
+- Verdict: **APPROVED**. The only commit diff is `Tests/CVPersistenceTests/ResilientLoadSQLiteTests.swift`; no product code changed.
+- Checked: tests use a real file-backed `SQLiteMealRepository`; seed two good rows plus a non-UUID id and broken result JSON; assert readable meals, both damaged ids, real `MealStore` banner (either first id), and all four retained rows.
+- Evidence: `swift test --filter ResilientLoadSQLiteTests` → 3/3 passed; `swift test --filter SQLiteMealRepositoryTests` → 11/11 passed; `tools/ci-local.sh` → PASS, 0 warnings (180 XCTest; Swift Testing 29+0+2+0+20; iOS and macOS builds).
+- Failure probe: temporarily rethrew each row-decode error in the real SQLite loader; the direct real-repository test, real-MealStore banner test, and existing `SQLiteMealRepositoryTests.testLoadMealsSkipsDamagedRowsAndReportsThemWhileKeepingTheRest` failed. Restored; focused suites passed again.
+- Hosted CI: not run.
