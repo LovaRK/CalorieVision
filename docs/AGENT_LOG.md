@@ -505,3 +505,7 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Changes: `UserDataExport.parse` rejects data over 50 MB and exports over 100,000 meals / 2,000 templates / 50,000 favorites with a new `UserDataImportError.tooLarge`; new `readImportFile(at:)` checks file size before reading and reads at most limit+1 bytes; Settings now reads and decodes in a detached task (off the main actor) and calls new `MealStore.previewImport(_ export:)`. Deeply nested JSON is rejected as unreadable by the decoder's own depth cap (tested at depth 100,000).
 - Tests: 5 new in `UserDataImportTests` (oversized data, oversized sparse file, deep nesting, too many favorites, at-limit export still imports). `tools/ci-local.sh` → CI-LOCAL: PASS (0 warnings; iOS and macOS builds).
 - Not verified: a real picked 50 MB file in the simulator UI; limits are my judgement, not measured against a real 10-year export.
+
+### 2026-11-19 · NOTE · Claude Code (integrator)
+- X6 test-only fix merged (`7e7e8b2`, branch `agent/claude/p5-fix-x6b`, commit `45ce692`): oversized-input tests use a literal 50 MiB + 1 and `testImportLimitsArePinned` pins all four limits. Reviewer: Codex, re-review of the diff: **APPROVE** (as relayed by the owner; the reviewer's own log entry is not on main). Mutation (cap 50 → 51 MiB) fails 3 tests. Gate on the merged tree: PASS, 0 warnings, 178 XCTest.
+- Hosted CI for this merge: see the next run on `origin/main`. X6 points count only if that run is green.
