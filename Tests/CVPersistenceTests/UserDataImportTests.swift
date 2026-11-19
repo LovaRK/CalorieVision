@@ -189,8 +189,16 @@ final class UserDataImportTests: XCTestCase {
 
     // MARK: - Hostile input limits (Phase 5 X6 fix)
 
+    /// The limits are part of the safety contract; changing one must be a deliberate edit of this test too.
+    func testImportLimitsArePinned() {
+        XCTAssertEqual(UserDataExport.maxImportBytes, 50 * 1024 * 1024)
+        XCTAssertEqual(UserDataExport.maxImportMeals, 100_000)
+        XCTAssertEqual(UserDataExport.maxImportTemplates, 2_000)
+        XCTAssertEqual(UserDataExport.maxImportFavorites, 50_000)
+    }
+
     func testOversizedDataIsRejectedBeforeDecoding() {
-        let big = Data(count: UserDataExport.maxImportBytes + 1)
+        let big = Data(count: 50 * 1024 * 1024 + 1) // literal: must not follow the constant
         XCTAssertThrowsError(try UserDataExport.parse(big)) {
             XCTAssertEqual($0 as? UserDataImportError, .tooLarge)
         }
@@ -201,7 +209,7 @@ final class UserDataImportTests: XCTestCase {
         let url = directory.appending(path: "big.json")
         FileManager.default.createFile(atPath: url.path(percentEncoded: false), contents: nil)
         let handle = try FileHandle(forWritingTo: url)
-        try handle.truncate(atOffset: UInt64(UserDataExport.maxImportBytes + 1)) // sparse, instant
+        try handle.truncate(atOffset: UInt64(50 * 1024 * 1024 + 1)) // sparse, instant
         try handle.close()
         XCTAssertThrowsError(try UserDataExport.readImportFile(at: url)) {
             XCTAssertEqual($0 as? UserDataImportError, .tooLarge)
