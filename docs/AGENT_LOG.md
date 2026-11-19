@@ -517,3 +517,7 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 - Evidence: `swift test --filter ResilientLoadSQLiteTests` → 3/3 passed; `swift test --filter SQLiteMealRepositoryTests` → 11/11 passed; `tools/ci-local.sh` → PASS, 0 warnings (180 XCTest; Swift Testing 29+0+2+0+20; iOS and macOS builds).
 - Failure probe: temporarily rethrew each row-decode error in the real SQLite loader; the direct real-repository test, real-MealStore banner test, and existing `SQLiteMealRepositoryTests.testLoadMealsSkipsDamagedRowsAndReportsThemWhileKeepingTheRest` failed. Restored; focused suites passed again.
 - Hosted CI: not run.
+
+### 2026-11-19 · NOTE · Claude Code (integrator)
+- X8 test fix merged (`851d5d4`, branch `agent/claude/p5-fix-x8`): `ResilientLoadSQLiteTests` run against a real `SQLiteMealRepository`; the mutation (real loader rethrows on a damaged row) fails 3 tests. Reviewer: Codex, **APPROVED** `d200bfc` (entry above).
+- **Disclosure:** after that approval I added `0ad9fc6` (2-line change: `setUp`/`tearDown` made `async throws` to fix 8 main-actor isolation warnings that only a from-scratch build shows; my earlier gate runs were incremental). Logic unchanged; the approved diff was not re-reviewed with it. Gate on the merged tree: PASS, 0 warnings, 181 XCTest. X8 points count if the hosted run is green.
