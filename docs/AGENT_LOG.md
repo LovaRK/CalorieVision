@@ -521,3 +521,27 @@ Shared ledger for all agents. Newest entry at the bottom. Never edit or delete o
 ### 2026-11-19 · NOTE · Claude Code (integrator)
 - X8 test fix merged (`851d5d4`, branch `agent/claude/p5-fix-x8`): `ResilientLoadSQLiteTests` run against a real `SQLiteMealRepository`; the mutation (real loader rethrows on a damaged row) fails 3 tests. Reviewer: Codex, **APPROVED** `d200bfc` (entry above).
 - **Disclosure:** after that approval I added `0ad9fc6` (2-line change: `setUp`/`tearDown` made `async throws` to fix 8 main-actor isolation warnings that only a from-scratch build shows; my earlier gate runs were incremental). Logic unchanged; the approved diff was not re-reviewed with it. Gate on the merged tree: PASS, 0 warnings, 181 XCTest. X8 points count if the hosted run is green.
+
+### 2026-11-19 · REVIEW · Codex (independent Phase 5 reviewer; relayed by the owner, logged by the integrator)
+- Item: X4 — more curated Indian foods, commit `0b3e672`, ~02:50 EST. Verdict: **APPROVED**.
+- Findings: none. Native-speaker review of the transliterations remains a separate, unperformed gate.
+- Tests: Python ETL 20 OK; `tools/ci-local.sh` PASS, 0 warnings. DB comparison: 12,863 foods unchanged, 30,189 servings unchanged, 0 nutrition-field changes.
+- Probe: an invalid `fdc_id` caused 3 seed-integrity failures; reverted.
+- Hosted CI: not run by the reviewer (the later hosted runs on `main` are green).
+
+### 2026-11-19 · REVIEW · Codex (independent Phase 5 reviewer; relayed by the owner, logged by the integrator)
+- Item: X6 test-only fix — branch `agent/claude/p5-fix-x6b` (commit `45ce692`), ~03:01 EST. Verdict: **APPROVED**. (This follows the earlier CHANGES_REQUESTED on the size-cap test.)
+- Findings: none.
+- Tests: `swift test --filter UserDataImportTests` 16/16; `tools/ci-local.sh` PASS, 0 warnings, 178 XCTest.
+- Probe: raising `maxImportBytes` to 51 MiB failed exactly 3 tests; restored 16/16.
+- Hosted CI: not run by the reviewer (the later hosted run 44532584033 on `a9489a4` is green).
+
+### 2026-11-19 · REVIEW · Codex (independent Phase 5 reviewer; relayed by the owner, logged by the integrator)
+- Item: X8 2-line isolation fix — commit `0ad9fc6`, ~08:34 EST. Verdict: **APPROVED**. (Closes the disclosure that this change followed the earlier approval of `d200bfc`.)
+- Findings: none.
+- Tests: `tools/ci-local.sh` PASS, 0 warnings, 181 XCTest, iOS and macOS builds.
+- Hosted CI: not run by the reviewer (the later hosted run 44534261702 on `65c2a70` is green).
+- Not on main: the reviewers' own log entries for these three live in their worktrees; these entries are the owner's relay.
+
+### 2026-11-19 · NOTE · Claude Code (integrator)
+- All six Brief 2 items now have an independent APPROVE: C5, C1b, X7, X6 (hardening + test fix), X8 (+ isolation fix), X4. Points: X6 (+0.5) and X4 (+1.0) were already counted in the 62.6 at merge time; they are now verified, not newly earned. X8 is a bug fix and adds no points. **Full PRD stays ~63% (62.6); first release stays ~77%.** Phase 5 is complete except what needs the owner: real-device test, native-speaker Hindi/Telugu review, signing, product decisions.
